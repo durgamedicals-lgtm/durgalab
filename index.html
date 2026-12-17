@@ -21,19 +21,11 @@
     body { margin: 0; background: var(--bg); color: var(--text); }
     .hidden { display: none !important; }
 
-    /* Brand Images (Exact logo & Telugu name) */
-    .brand-logo-img {
-      height: 58px; width: auto; object-fit: contain; display: inline-block; vertical-align: middle;
-    }
-    .brand-name-img {
-      height: 44px; width: auto; object-fit: contain; display: block;
-    }
-    .report-logo-img {
-      height: 54px; width: auto; object-fit: contain;
-    }
-    .report-name-img {
-      height: 42px; width: auto; object-fit: contain;
-    }
+    /* Brand Images */
+    .brand-logo-img { height: 58px; width: auto; object-fit: contain; display: inline-block; vertical-align: middle; }
+    .brand-name-img { height: 44px; width: auto; object-fit: contain; display: block; }
+    .report-logo-img { height: 54px; width: auto; object-fit: contain; }
+    .report-name-img { height: 42px; width: auto; object-fit: contain; }
 
     /* Login Screen */
     #login-screen {
@@ -66,7 +58,7 @@
     }
     .sync-badge.offline { background: #fef3c7; color: #92400e; }
 
-    /* Navigation */
+    /* Navigation: Home, Account, Bill & Report, Referrals, Finance */
     .home-nav {
       display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px;
       background: var(--blue); align-items: center;
@@ -155,8 +147,8 @@
 
     /* Test Checkbox Picker */
     .test-picker {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-      gap: 8px; max-height: 260px; overflow-y: auto; border: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 8px; max-height: 280px; overflow-y: auto; border: 1px solid var(--border);
       padding: 10px; border-radius: 6px; background: #f8fafc; margin-bottom: 12px;
     }
     .test-chip {
@@ -195,7 +187,7 @@
       background: none; color: #000; border: none; border-bottom: 2px solid #000;
       padding: 6px 4px; font-size: 12.5px;
     }
-    .report-table td { border: none; padding: 4px; vertical-align: top; }
+    .report-table td { border: none; padding: 3.5px 4px; vertical-align: top; }
     .panel-heading {
       font-weight: 800; text-decoration: underline; padding: 8px 0 3px !important; font-size: 13px;
     }
@@ -220,9 +212,7 @@
       display: flex; align-items: flex-start; justify-content: center;
       overflow-y: auto; padding: 24px 12px; z-index: 9999;
     }
-    .modal-box {
-      background: #fff; border-radius: 10px; padding: 16px; max-width: 900px; width: 100%;
-    }
+    .modal-box { background: #fff; border-radius: 10px; padding: 16px; max-width: 900px; width: 100%; }
 
     /* Print Media */
     @page { size: A4; margin: 6mm; }
@@ -230,12 +220,7 @@
       body { background: #fff; }
       .no-print, .app-header, .home-nav, .sub-tabs { display: none !important; }
       .container { max-width: 100%; margin: 0; padding: 0; }
-      .report-sheet {
-        border: 2px solid #0077b6;
-        width: 100%;
-        min-height: 282mm;
-        margin: 0;
-      }
+      .report-sheet { border: 2px solid #0077b6; width: 100%; min-height: 282mm; margin: 0; }
     }
   </style>
 </head>
@@ -343,9 +328,12 @@
       </div>
 
       <div id="sub-tests" class="card hidden">
-        <h3 id="test-form-title">Add New Test</h3>
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h3 id="test-form-title" style="margin:0;">Add New Test</h3>
+          <button class="btn btn-outline btn-sm" onclick="reloadUploadedTests()">Load All Latest Uploaded Tests</button>
+        </div>
         <input type="hidden" id="edit-test-index" value="-1" />
-        <div class="grid-2">
+        <div class="grid-2" style="margin-top:10px;">
           <div><label>Test Name</label><input id="new-test-name" placeholder="e.g. LIVER FUNCTION TEST" /></div>
           <div><label>Price (₹)</label><input type="number" id="new-test-price" value="150" /></div>
         </div>
@@ -591,114 +579,15 @@
     badge.className = "sync-badge" + (online ? "" : " offline");
   }
 
-  // ==================== DEFAULT TESTS (NO CATEGORY TAGS) ====================
+  // ==================== ALL UPLOADED TESTS (NO CATEGORY TAGS) ====================
+  const TESTS_VERSION = 4;
   const DEFAULT_TESTS = [
     {
       id: "bilirubin", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
       params: [
-        { name: "S Bilirubin Total", units: "mg/dL", range: "0.1-1.2", method: "DCA" },
-        { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0-0.3", method: "DCA" },
-        { name: "S Bilirubin Indirect", units: "mg/dL", range: "0.2-0.7", method: "calculated" }
-      ], note: ""
-    },
-    {
-      id: "lft", name: "LIVER FUNCTION TEST", price: 450,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "S Bilirubin Total", units: "mg/dL", range: "0.1-1.2", method: "DCA" },
-        { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0-0.3", method: "DCA" },
-        { name: "S Bilirubin Indirect", units: "mg/dL", range: "0.2-0.7", method: "calculated" },
-        { name: "Total Proteins", units: "g/dL", range: "5.7-8.0", method: "Biuret" },
-        { name: "Albumin", units: "g/dL", range: "3.5-5.0", method: "Bromocresol Green Dye" },
-        { name: "Globulin", units: "g/dL", range: "2.0-3.5", method: "calculated" },
-        { name: "A/G Ratio", units: "", range: "1.1-2.1", method: "calculated" },
-        { name: "SGOT", units: "U/L", range: "5-40", method: "IFCC, Kinetic - uv method" },
-        { name: "SGPT", units: "U/L", range: "7-56", method: "IFCC, Kinetic - uv method" },
-        { name: "SGOT / SGPT RATIO", units: "ratio", range: "0.7-1.4", method: "calculated" },
-        { name: "Alkaline Phosphate", units: "U/L", range: "40-144", method: "IFCC, Kinetic - pNPP" }
-      ], note: ""
-    },
-    {
-      id: "rft", name: "RENAL FUNCTION TEST", price: 350,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "S Urea", units: "mg/dL", range: "19-43", method: "Urease - GLDH" },
-        { name: "BUN (Blood Urea Nitrogen)", units: "mg/dL", range: "9-20", method: "calculated" },
-        { name: "S Creatinine", units: "mg/dL", range: "0.6-1.3", method: "Jaffe's" },
-        { name: "S uric Acid", units: "mg/dL", range: "2.4-7.0", method: "Urease - Tinder" },
-        { name: "BUN / CREATININE RATIO", units: "mg/dl", range: "5-20", method: "calculated" },
-        { name: "Serum Calcium", units: "mg/dL", range: "8.5-10.5", method: "O-Cresolphthalein Complexone - OCPC" }
-      ], note: ""
-    },
-    {
-      id: "lipid", name: "LIPID PROFILE", price: 400,
-      params: [
-        { name: "Primary Sample type", units: "", range: "", method: "", def: "serum" },
-        { name: "Total Choleserol", units: "mg/dL", range: "0-200", method: "tinder's" },
-        { name: "Triglycerides", units: "mg/dL", range: "10-150", method: "GPO Tinder's" },
-        { name: "HDL Cholesterol", units: "mg/dL", range: "40-60", method: "Enzymatic" },
-        { name: "VLDL Cholesterol", units: "mg/dL", range: "02-40", method: "calculated" },
-        { name: "LDL Cholesterol", units: "mg/dL", range: "0-100", method: "calculated" },
-        { name: "CHOL / HDL RATIO", units: "ratio", range: "0.0-5.0", method: "calculated" },
-        { name: "LDL / HDL RATIO", units: "ratio", range: "0-3.5", method: "calculated" }
-      ], note: ""
-    },
-    {
-      id: "electrolytes", name: "SERUM ELECTROLYTES", price: 300,
-      params: [
-        { name: "Primary Sample type", units: "", range: "", method: "", def: "Serum" },
-        { name: "Sodium", units: "mmol/l", range: "135-145", method: "colorimetric" },
-        { name: "Potassium", units: "mEq/l", range: "3.5-5.1", method: "Colorimetric" },
-        { name: "Chlorides", units: "mEq/l", range: "98-107", method: "MTC" }
-      ], note: ""
-    },
-    {
-      id: "calcium", name: "SERUM CALCIUM", price: 150,
-      params: [
-        { name: "Primary sample type", units: "", range: "", method: "", def: "Serum" },
-        { name: "Serum Calcium", units: "mg/dL", range: "8.5-10.5", method: "O-Cresolphthalein Complexone - OCPC" }
-      ], note: ""
-    },
-    {
-      id: "hba1c", name: "HbA1C ; GLYCOSYLATED HEMOGLOBIN", price: 450,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "EDTA WHOLE BLOOD" },
-        { name: "Glycosylated Hb (HbA1C)", units: "%", range: "4.0-5.6", method: "HPCL" },
-        { name: "Estimated Average Glucose", units: "", range: "", method: "Calculated" }
-      ],
-      note: "Guidance For Known Diabetes:\nGood Control: Below 6.5% | Fairly Good Control: 6.5 – 7.9% | Poor Control: >/= 8.0%"
-    },
-    {
-      id: "ogtt", name: "ORAL GLUCOSE TOLERANCE TEST (OGTT)", price: 250,
-      params: [
-        { name: "Primary sample type", units: "", range: "", method: "", def: "Serum" },
-        { name: "FASTING", units: "mg/dL", range: "0-100", method: "" },
-        { name: "1 HOUR", units: "mg/dL", range: "0-190", method: "" },
-        { name: "2 HOURS", units: "mg/dl", range: "0-150", method: "" }
-      ],
-      note: "The diagnosis of diabetes requireds a fasting plasma glucose of > or = 126 mg/dL, or a random /2hr post glucose value of > or = 200 mg/dL on atleat 2 occasions"
-    },
-    {
-      id: "cbc", name: "CBC (COMPLETE BLOOD COUNT)", price: 250,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Whole Blood" },
-        { name: "Haemoglobin", units: "gms", range: "12.0-17.0", method: "" },
-        { name: "WBC count", units: "cells/µL", range: "4000-11000", method: "" },
-        { name: "RBC count", units: "M/µL", range: "4.5-5.5", method: "" },
-        { name: "HCT", units: "%", range: "36-52", method: "" },
-        { name: "MCV", units: "fL", range: "80-100", method: "" },
-        { name: "MCH", units: "pg", range: "27-33", method: "" },
-        { name: "MCHC", units: "g/dL", range: "31-36", method: "" },
-        { name: "R DW-CV", units: "%", range: "11.5-14.5", method: "" },
-        { name: "R DW-SD", units: "fL", range: "37.0-54.0", method: "" },
-        { name: "Platelet count", units: "Lakhs/µL", range: "1.5-4.5", method: "" },
-        { name: "MPV", units: "fL", range: "7.5-11.5", method: "" },
-        { name: "PDW", units: "%", range: "10.0-17.0", method: "" },
-        { name: "Neutrophils", units: "%", range: "50-70", method: "Differential count" },
-        { name: "Lymphocytes", units: "%", range: "20-40", method: "Differential count" },
-        { name: "Eosinophils", units: "%", range: "01-05", method: "Differential count" },
-        { name: "Monocytes", units: "%", range: "02-08", method: "Differential count" },
-        { name: "Basophils", units: "%", range: "00-01", method: "Differential count" }
+        { name: "S Bilirubin Total", units: "mg/dL", range: "0.1 – 1.2 mg/dL", method: "DCA" },
+        { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0 – 0.3 mg/dL", method: "DCA" },
+        { name: "S Bilirubin Indirect", units: "mg/dL", range: "0.2 – 0.7 mg/dL", method: "calculated" }
       ], note: ""
     },
     {
@@ -710,51 +599,179 @@
       ], note: ""
     },
     {
-      id: "hb", name: "HAEMOGLOBIN (Hb)", price: 60,
+      id: "fbs_ppbs", name: "BLOOD SUGAR", price: 80,
+      params: [
+        { name: "Priamary Sample type", units: "", range: "", method: "", def: "Serum" },
+        { name: "Fasting Blood Sugar", units: "mg/dL", range: "70 – 110 mg/dL", method: "Tinder's" },
+        { name: "Post Prandial Blood Sugar", units: "mg/dL", range: "80 – 160 mg/dL", method: "Tinder's" }
+      ], note: ""
+    },
+    {
+      id: "cbc", name: "CBC (COMPLETE BLOOD COUNT)", price: 250,
       params: [
         { name: "Primary Sample Type", units: "", range: "", method: "", def: "Whole Blood" },
-        { name: "Haemoglobin", units: "gms", range: "11.5-16.0", method: "" }
+        { name: "Haemoglobin", units: "gms", range: "Male: 13.5 – 17.0 gms | Female: 12.0 – 15 gms", method: "" },
+        { name: "WBC count", units: "cells/ µL", range: "4,000-11,000 cells/ µL", method: "" },
+        { name: "RBC count", units: "M/ µL", range: "4.5-5.5 M/ µL", method: "" },
+        { name: "HCT", units: "%", range: "Female: 36 – 48 | Male: 40 – 52", method: "" },
+        { name: "MCV", units: "fL", range: "80 – 100 fl", method: "" },
+        { name: "MCH", units: "pg", range: "27 – 33 pg", method: "" },
+        { name: "MCHC", units: "g/dL", range: "31 – 36 g/dL", method: "" },
+        { name: "R DW-CV", units: "%", range: "11.5 – 14.5 %", method: "" },
+        { name: "R DW-SD", units: "fL", range: "37.0 – 54.0 fL", method: "" },
+        { name: "Platelet count", units: "Lakhs/ µL", range: "1.5 – 4.5 Lakhs/ µL", method: "" },
+        { name: "MPV", units: "fL", range: "7.5 – 11.5 fL", method: "" },
+        { name: "PDW", units: "%", range: "10.0 – 17.0 %", method: "" },
+        { name: "Neutrophils", units: "%", range: "50 – 70 %", method: "Differential count" },
+        { name: "Lymphocytes", units: "%", range: "20 – 40 %", method: "Differential count" },
+        { name: "Eosinophils", units: "%", range: "01 – 05 %", method: "Differential count" },
+        { name: "Monocytes", units: "%", range: "02 – 08 %", method: "Differential count" },
+        { name: "Basophils", units: "%", range: "00 – 01 %", method: "Differential count" }
+      ], note: ""
+    },
+    {
+      id: "chikungunya", name: "CHICKUN GUNYA", price: 250,
+      params: [
+        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
+        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC MEDHOD" },
+        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC MEDHOD" }
+      ],
+      note: "INTERPRETATION:\nIgM - / IgG - : No infection\nIgM - / IgG + : Past infection\nIgM + / IgG - : Acute or recent infection\nIgM + / IgG + : Recent or past infection\n\nNOTE:\n1. Positive results in serum indicate ongoing or recent infection by Chikungunya virus causing rash, fever, and severe joint pain (arthralgia).\n2. Negative results are seen in the absence of Chikungunya virus infection. However, it does not rule out the disease.\n3. False positive results may be seen due to cross reactivity with other mosquito borne diseases like Dengue and Zika.\n4. False-negative results may be due to early collection or immunosuppression.\nRapid card test is just a screening test. To confirm the infection go for more reliable tests like PCR or ELISA."
+    },
+    {
+      id: "crp", name: "C-REACTIVE PROTEIN", price: 200,
+      params: [
+        { name: "Primary Sample type", units: "", range: "", method: "", def: "Serum" },
+        { name: "C-REACTIVE PROTEIN", units: "mg/L", range: "0.0 - 5.0 mg/L", method: "IMMUNO TURBIDOMETRIC METHOD" }
+      ],
+      note: "NOTE:\nC-reactive protein (CRP) is an acute phase protein produced by the liver in response to inflammation. Normal CRP levels are usually less than 1 mg/L. Elevated CRP levels are seen in bacterial infections, autoimmune disorders, and other inflammatory conditions."
+    },
+    {
+      id: "dengue", name: "DENGUE ANTIBODIES", price: 450,
+      params: [
+        { name: "Primary sample type", units: "", range: "", method: "", def: "Serum" },
+        { name: "NS1 (Non-Structural Protein 1)", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" },
+        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" },
+        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" }
+      ],
+      note: "Interpretation Table:\nNS1-/IgM-/IgG- : No dengue infection / very early stage\nNS1+/IgM-/IgG- : Early acute dengue infection\nNS1+/IgM+/IgG- : Acute dengue infection (early phase)\nNS1-/IgM+/IgG- : Recent primary dengue infection\nNS1-/IgM+/IgG+ : Secondary dengue infection\nNS1-/IgM-/IgG+ : Past dengue infection\nNS1+/IgM-/IgG+ : Early secondary dengue infection\nNS1+/IgM+/IgG+ : Active secondary dengue infection\n\nNote: Dengue is transmitted by Aedes mosquitoes. NS1 is detectable day 1–5. IgM appears after 4–5 days. Confirmation by ELISA or PCR is recommended."
+    },
+    {
+      id: "electrolytes", name: "SERUM ELECTROLYTES", price: 300,
+      params: [
+        { name: "Primary Sample type", units: "", range: "", method: "", def: "Serum" },
+        { name: "Sodium", units: "mmol/l", range: "135 – 145 mmol/L", method: "colorimetric" },
+        { name: "Potassium", units: "mEq/l", range: "3.5 – 5.1 mEq/l", method: "Colorimetric" },
+        { name: "Chlorides", units: "mEq/l", range: "98 – 107 mEq/l", method: "MTC" }
       ], note: ""
     },
     {
       id: "esr", name: "ESR (WESTERGREN)", price: 80,
       params: [
         { name: "Primary sample type", units: "", range: "", method: "", def: "EDTA WHOLE BLOOD" },
-        { name: "ESR (WESTERGREN)", units: "mm/hour", range: "0-20", method: "erythrocyte sedimentation ratio" }
+        { name: "ESR (WESTERGREN)", units: "mm / hour", range: "Male: 0-15 | Female: 0-20 mm/hour", method: "erythrocyte sedimentation ratio" }
       ],
-      note: "Male: 0-15 mm / hour | Female: 0-20 mm / hour\nNB: Very high (>100) ESR is found in autoimmune disease, malignancy, acute post-trauma, and serious infection. A false high ESR can occur if the ambient temperature is unusually high."
+      note: "Note (ESR Test):\nESR is a non-specific test used to detect inflammation in the body. Increased ESR may be seen in infections, inflammatory conditions, autoimmune diseases, and some malignancies.\nNB: Very high (>100) ESR is found in autoimmune disease, malignancy, acute post-trauma, and serious infection."
     },
     {
-      id: "fbs_ppbs", name: "BLOOD SUGAR (FBS & PPBS)", price: 80,
+      id: "hb", name: "HAEMOGLOBIN", price: 60,
       params: [
-        { name: "Priamary Sample type", units: "", range: "", method: "", def: "Serum" },
-        { name: "Fasting Blood Sugar", units: "mg/dL", range: "70-110", method: "Tinder's" },
-        { name: "Post Prandial Blood Sugar", units: "mg/dL", range: "80-160", method: "Tinder's" }
+        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Whole Blood" },
+        { name: "Haemoglobin", units: "gms", range: "Male: 13.5 – 16.0 gms | Female: 11.5 – 15 gms", method: "" }
       ], note: ""
+    },
+    {
+      id: "hba1c", name: "HbA1C ; GLYCOSYLATED HEMOGLOBIN", price: 450,
+      params: [
+        { name: "Primary Sample Type", units: "", range: "", method: "", def: "EDTA WHOLE BLOOD" },
+        { name: "Glycosylated Hb (HbA1C)", units: "%", range: "4.0–5.6 Normal | 5.7–6.4 Prediabetes | >=6.5 Diabetes", method: "HPCL" },
+        { name: "Estimated Average Glucose", units: "", range: "", method: "Calculated" }
+      ],
+      note: "Guidance For Known Diabetes:\nGood Control: Below 6.5 %\nFairly Good Control: 6.5 – 7.9 %\nPoor Control: >/= 8.0 %"
+    },
+    {
+      id: "viral", name: "HIV, HBsAg, HCV, VDRL", price: 400,
+      params: [
+        { name: "HIV", units: "", range: "", method: "RAPID KIT" },
+        { name: "HBsAG", units: "", range: "", method: "RAPID KIT" },
+        { name: "HCV (Anti – HCV)", units: "", range: "", method: "RAPID KIT" },
+        { name: "VDRL / SYPHILLIS", units: "", range: "", method: "RAPID KIT" }
+      ],
+      note: "Interpretation:\nHIV: Non-reactive/Negative – No detectable antibodies/antigen.\nHBsAg: Non-reactive/Negative – No evidence of current HBV infection.\nHCV (Anti-HCV): Non-reactive/Negative – No detectable antibodies to HCV.\nVDRL/SYPHILLIS: Non-reactive/Negative – No serological evidence of syphilis."
+    },
+    {
+      id: "lipid", name: "LIPID PROFILE", price: 400,
+      params: [
+        { name: "Primary Sample type", units: "", range: "", method: "", def: "serum" },
+        { name: "Total Choleserol", units: "mg/dL", range: "< 200 mg/dL", method: "tinder's" },
+        { name: "Triglycerides", units: "mg/dL", range: "10 – 150 mg/dL", method: "GPO Tinder's" },
+        { name: "HDL Cholesterol", units: "mg/dL", range: "40 - 60 mg/dL", method: "Enzymatic" },
+        { name: "VLDL Cholesterol", units: "mg/dL", range: "02 – 40 mg/dL", method: "calculated" },
+        { name: "LDL Cholesterol", units: "mg/dL", range: "< 100 mg/dL", method: "calculated" },
+        { name: "CHOL / HDL RATIO", units: "ratio", range: "0.0 – 5.0", method: "calculated" },
+        { name: "LDL / HDL RATIO", units: "ratio", range: "< 3.5", method: "calculated" }
+      ], note: ""
+    },
+    {
+      id: "lft", name: "LIVER FUNCTION TEST", price: 450,
+      params: [
+        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
+        { name: "S Bilirubin Total", units: "mg/dL", range: "0.1 – 1.2 mg/dL", method: "DCA" },
+        { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0 – 0.3 mg/dL", method: "DCA" },
+        { name: "S Bilirubin Indirect", units: "mg/dL", range: "0.2 – 0.7 mg/dL", method: "calculated" },
+        { name: "Total Proteins", units: "g/dL", range: "5.7 – 8.0 g/dL", method: "Biuret" },
+        { name: "Albumin", units: "g/dL", range: "3.5 – 5.0 g/dL", method: "Bromocresol Green Dye" },
+        { name: "Globulin", units: "g/dL", range: "2.0 – 3.5 g/dL", method: "calculated" },
+        { name: "A/G Ratio", units: "", range: "1.1 – 2.1", method: "calculated" },
+        { name: "SGOT", units: "U/L", range: "Infant: 15–60 | Adult: 05–40 U/L", method: "IFCC, Kinetic – uv method" },
+        { name: "SGPT", units: "U/L", range: "Male: 07–56 | Female: 07–40 U/L", method: "IFCC, Kinetic – uv method" },
+        { name: "SGOT / SGPT RATIO", units: "ratio", range: "0.7 – 1.4", method: "calculated" },
+        { name: "Alkaline Phosphate", units: "U/L", range: "Male: 44–144 | Female: 40–140 U/L", method: "IFCC, Kinetic - pNPP" }
+      ], note: ""
+    },
+    {
+      id: "ogtt", name: "ORAL GLUCOSE TOLERANCE TEST (OGTT)", price: 250,
+      params: [
+        { name: "Primary sample type", units: "", range: "", method: "", def: "Serum" },
+        { name: "FASTING", units: "mg/dL", range: "< 100", method: "" },
+        { name: "1 HOUR", units: "mg/dL", range: "< 190", method: "" },
+        { name: "2 HOURS", units: "mg/dl", range: "< 150", method: "" }
+      ],
+      note: "NOTE:\nNormal: Fasting 70-100 | Post 75g 70-140\nImpaired fasting glucose: Fasting 101-125 | Post 75g 70-140\nImpaired Glucose tolerance: Fasting 70-100 | Post 75g 141-199\nPre-Diabetes: Fasting 101-125 | Post 75g 141-199\nDiabetes mellitus: Fasting >126 | Post 75g >200\nDiagnosis requires fasting >=126 mg/dL or 2hr post glucose >=200 mg/dL on at least 2 occasions."
+    },
+    {
+      id: "rf", name: "RHEUMATOID FACTOR QUANTITATIVE", price: 250,
+      params: [
+        { name: "Primary sample", units: "", range: "", method: "", def: "Serum" },
+        { name: "RHEUMATOID FACTOR QUANTITATIVE", units: "IU/Ml", range: "0 - 14", method: "Turbi Latex" }
+      ],
+      note: "NOTE:\nClinical significance: Most patients with rheumatoid arthritis and Sjögren's syndrome have elevated levels of RF. RF may also be elevated in scleroderma, dermatomyositis, Waldenström's disease, sarcoidosis, and systemic lupus erythematosus."
     },
     {
       id: "rbs", name: "RANDOM BLOOD SUGAR", price: 50,
       params: [
         { name: "Primary sample type", units: "", range: "", method: "", def: "Serum" },
-        { name: "RANDOM BLOOD SUGAR", units: "mg/dL", range: "80-140", method: "Tinder's" }
+        { name: "RANDOM BLOOD SUGAR", units: "mg/dL", range: "80 – 140 mg/dL", method: "Tinder's" }
       ], note: ""
     },
     {
-      id: "widal", name: "Widal Test", price: 100,
+      id: "rft", name: "RENAL FUNCTION TEST", price: 350,
       params: [
-        { name: "Salmonella Typhi - O", units: "dil", range: "", method: "", def: "1 : 160" },
-        { name: "Salmonella Typhi - H", units: "dil", range: "", method: "", def: "1 : 80" },
-        { name: "Salmonella Typhi - AH", units: "dil", range: "", method: "", def: "1 : 40" },
-        { name: "Salmonella Typhi - BH", units: "dil", range: "", method: "", def: "1 : 20" }
+        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
+        { name: "S Urea", units: "mg/dL", range: "19 – 43", method: "Urease – GLDH" },
+        { name: "BUN (Blood Urea Nitrogen)", units: "mg/dL", range: "9 – 20", method: "calculated" },
+        { name: "S Creatinine", units: "mg/dL", range: "Male: 0.8–1.3 | Female: 0.6–1.1 mg/dL", method: "Jaffe's" },
+        { name: "S uric Acid", units: "mg/dL", range: "Male: 3.4–7.0 | Female: 2.4–5.7 mg/dL", method: "Urease – Tinder" },
+        { name: "BUN / CREATININE RATIO", units: "mg/dl", range: "5 – 20", method: "calculated" },
+        { name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "O-Cresolphthalein Complexone - OCPC" }
       ], note: ""
     },
     {
-      id: "malaria", name: "Malaria Test (card method)", price: 150,
+      id: "calcium", name: "SERUM CALCIUM", price: 150,
       params: [
-        { name: "PLASMODIUM FALCIPARUM - PF", units: "", range: "", method: "" },
-        { name: "PLASMODIUM VIVAX - PV", units: "", range: "", method: "" }
-      ],
-      note: "*NOTE: Four species of Plasmodium parasites are responsible for human malaria infections: P. falciparum, P. vivax, P. ovale, and P. malariae. Early detection and differentiation of malaria are important due to the risk of cerebral malaria and drug resistance, especially in P. falciparum.\nTest Utility: Qualitative detection of P. falciparum HRP-2 and P. vivax pLDH in whole blood.\nLimitations: A negative result does not rule out infection with P. ovale or P. malariae."
+        { name: "Primary sample type", units: "", range: "", method: "", def: "Serum" },
+        { name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "O-Cresolphthalein Complexone - OCPC" }
+      ], note: ""
     },
     {
       id: "typhi", name: "SALMONELLA TYPHI (TYPHI DOT)", price: 200,
@@ -762,59 +779,14 @@
         { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
         { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
       ],
-      note: "Interpretation:\nIgM+ / IgG-: Acute / recent infection | IgM+ / IgG+: Active (mid-stage) infection | IgM- / IgG+: Past or late infection | IgM- / IgG-: No typhoid infection (negative)"
-    },
-    {
-      id: "chikungunya", name: "CHICKUN GUNYA", price: 250,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
-        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
-      ],
-      note: "INTERPRETATION:\nIgM - / IgG -: No infection | IgM - / IgG +: Past infection | IgM + / IgG -: Acute or recent infection | IgM + / IgG +: Recent or past infection\nRapid card test is just a screening test. To confirm the infection go for more reliable tests like PCR or ELISA."
-    },
-    {
-      id: "dengue", name: "DENGUE ANTIBODIES", price: 450,
-      params: [
-        { name: "Primary sample type", units: "", range: "", method: "", def: "Serum" },
-        { name: "NS1 (Non-Structural Protein 1)", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
-        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
-        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
-      ],
-      note: "NS1 antigen is detectable in early phase (day 1-5 of fever). IgM antibodies appear after 4-5 days, indicating recent infection. IgG antibodies suggest past or secondary infection. Confirmation by ELISA or PCR is recommended."
-    },
-    {
-      id: "crp", name: "C-REACTIVE PROTEIN", price: 200,
-      params: [
-        { name: "Primary Sample type", units: "", range: "", method: "", def: "Serum" },
-        { name: "C-REACTIVE PROTEIN", units: "mg/L", range: "0.0-5.0", method: "IMMUNO TURBIDOMETRIC METHOD" }
-      ],
-      note: "NOTE: C-reactive protein (CRP) is an acute phase protein produced by the liver in response to inflammation. Normal CRP levels are usually less than 1 mg/L. Elevated CRP levels are seen in bacterial infections, autoimmune disorders, and other inflammatory conditions."
-    },
-    {
-      id: "rf", name: "RHEUMATOID FACTOR QUANTITATIVE", price: 250,
-      params: [
-        { name: "Primary sample", units: "", range: "", method: "", def: "Serum" },
-        { name: "RHEUMATOID FACTOR QUANTITATIVE", units: "IU/Ml", range: "0-14", method: "Turbi Latex" }
-      ],
-      note: "NOTE: Most patients with rheumatoid arthritis and Sjögren's syndrome have elevated levels of RF. RF may also be elevated in scleroderma, dermatomyositis, Waldenström's disease, sarcoidosis, and systemic lupus erythematosus."
-    },
-    {
-      id: "viral", name: "HIV / HBsAg / HCV / VDRL", price: 400,
-      params: [
-        { name: "HIV", units: "", range: "", method: "RAPID KIT" },
-        { name: "HBsAG", units: "", range: "", method: "RAPID KIT" },
-        { name: "HCV (Anti-HCV)", units: "", range: "", method: "RAPID KIT" },
-        { name: "VDRL / SYPHILLIS", units: "", range: "", method: "RAPID KIT" }
-      ],
-      note: "Interpretation:\nNon-reactive / Negative: No detectable antibodies/antigen at time of testing. Reactive results should be confirmed with appropriate confirmatory tests."
+      note: "Interpretation:\nPositive / Negative : Acute / recent infection\nPositive / Positive : Active (mid-stage) infection\nNegative / Positive : Past or late infection\nNegative / Negative : No typhoid infection (negative)\n\nNote: Typhi Dot is a rapid serological test for typhoid fever caused by Salmonella typhi. Results should be correlated with clinical findings."
     },
     {
       id: "urine_routine", name: "URINE ROUTINE EXAMINATION", price: 100,
       params: [
         { name: "COLOUR", units: "", range: "PALE YELLOW", method: "PHYSICAL EXAMINATION" },
-        { name: "SPECIFIC GRAVITY", units: "", range: "1.005-1.020", method: "PHYSICAL EXAMINATION" },
-        { name: "PH", units: "", range: "5-7", method: "PHYSICAL EXAMINATION" },
+        { name: "SPECIFIC GRAVITY", units: "", range: "1.005 – 1.020", method: "PHYSICAL EXAMINATION" },
+        { name: "PH", units: "", range: "5 - 7", method: "PHYSICAL EXAMINATION" },
         { name: "BLOOD", units: "", range: "ABSENT", method: "PHYSICAL EXAMINATION" },
         { name: "PROTEIN/ ALBUMIN", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
         { name: "SUGAR/ GLUCOSE", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
@@ -824,8 +796,8 @@
         { name: "NITRITE", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
         { name: "LEUKOCYTES", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
         { name: "R.B.C (Red Blood Cells)", units: "/HPF", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
-        { name: "PUS CELLS", units: "/HPF", range: "0-5", method: "MICROSCOPIC EXAMINATION" },
-        { name: "EPITHELIAL CELLS", units: "/HPF", range: "0-4", method: "MICROSCOPIC EXAMINATION" },
+        { name: "PUS CELLS", units: "/HPF", range: "0 - 5", method: "MICROSCOPIC EXAMINATION" },
+        { name: "EPITHELIAL CELLS", units: "/HPF", range: "0 - 4", method: "MICROSCOPIC EXAMINATION" },
         { name: "CRISTALS", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
         { name: "BACTERIA", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
         { name: "AMORPHOUS DEPOSITS", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" }
@@ -840,14 +812,31 @@
       ], note: ""
     },
     {
+      id: "malaria", name: "Malaria Test (card method)", price: 150,
+      params: [
+        { name: "PLASMODIUM FALCIPARUM – PF", units: "", range: "", method: "" },
+        { name: "PLASMODIUM VIVAX - PV", units: "", range: "", method: "" }
+      ],
+      note: "*NOTE: Four species of Plasmodium parasites are responsible for human malaria infections: P. falciparum, P. vivax, P. ovale, and P. malariae. Early detection and differentiation of malaria are important due to the risk of cerebral malaria and drug resistance, especially in P. falciparum.\nTest Utility: Qualitative detection of P. falciparum HRP-2 and P. vivax pLDH in whole blood. Can detect and differentiate P. falciparum and P. vivax and identify mixed infections.\nLimitations: A negative result does not rule out infection with P. ovale or P. malariae. Results should be correlated with clinical findings."
+    },
+    {
+      id: "widal", name: "Widal Test", price: 100,
+      params: [
+        { name: "Salmonella Typhi - O", units: "dil", range: "", method: "", def: "1 : 160" },
+        { name: "Salmonella Typhi - H", units: "dil", range: "", method: "", def: "1 : 80" },
+        { name: "Salmonella Typhi - AH", units: "dil", range: "", method: "", def: "1 : 40" },
+        { name: "Salmonella Typhi - BH", units: "dil", range: "", method: "", def: "1 : 20" }
+      ], note: ""
+    },
+    {
       id: "semen", name: "SEMEN ANALYSIS", price: 300,
       params: [
-        { name: "Volume", units: "ml", range: "2-6 ml", method: "", def: "2 ml" },
+        { name: "Volume", units: "ml", range: "2 – 6 ml", method: "", def: "2 ml" },
         { name: "Colour", units: "", range: "", method: "", def: "WHITE" },
         { name: "Appearance", units: "", range: "", method: "", def: "OPALESCENT" },
         { name: "Consistance", units: "", range: "", method: "", def: "VISCOUS" },
-        { name: "Liquification Time", units: "min", range: "15-30 min", method: "", def: "20" },
-        { name: "PH", units: "", range: "0->7.2", method: "", def: "7.4" },
+        { name: "Liquification Time", units: "min", range: "15 – 30 min", method: "", def: "20" },
+        { name: "PH", units: "", range: "0 - > 7.2", method: "", def: "7.4" },
         { name: "Grade A (Fast Progressive)", units: "%", range: "30 <", method: "Motility Grade", def: "20" },
         { name: "Grade B (Slow Progressive)", units: "%", range: "", method: "Motility Grade", def: "25" },
         { name: "Grade C (Non Progressive)", units: "%", range: "", method: "Motility Grade", def: "20" },
@@ -856,8 +845,8 @@
         { name: "Sperm Count", units: "millions/ml", range: "16 <", method: "", def: "21" },
         { name: "Normal forms", units: "%", range: "", method: "Morphology", def: "50%" },
         { name: "Atypical forms", units: "%", range: "", method: "Morphology", def: "50%" },
-        { name: "Pus Cells", units: "cells/Hpf", range: "0-1", method: "", def: "02" },
-        { name: "Epithilial Cells", units: "/Hpf", range: "0-2", method: "", def: "01" },
+        { name: "Pus Cells", units: "cells/Hpf", range: "0 – 1", method: "", def: "02" },
+        { name: "Epithilial Cells", units: "/Hpf", range: "0 - 2", method: "", def: "01" },
         { name: "RBC", units: "", range: "", method: "", def: "ABSENT" }
       ], note: ""
     }
@@ -870,8 +859,9 @@
   };
 
   // ==================== STATE (LOCAL + FIREBASE SYNC) ====================
-  const DB_KEY = "durga_lab_db_v3";
+  const DB_KEY = "durga_lab_db_v4";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
+    testsVersion: TESTS_VERSION,
     auth: { user: "admin", pass: "durga123" },
     logoData: "",
     doctors: ["SELF", "DR. RAMESH", "DR. SURESH"],
@@ -902,6 +892,15 @@
     reader.readAsDataURL(file);
   }
 
+  function reloadUploadedTests() {
+    if (!confirm("Replace current test list with all 25 latest uploaded tests?")) return;
+    db.tests = JSON.parse(JSON.stringify(DEFAULT_TESTS));
+    db.testsVersion = TESTS_VERSION;
+    saveDB();
+    refreshUI();
+    alert("All 25 latest uploaded tests loaded and synced!");
+  }
+
   function saveDB() {
     localStorage.setItem(DB_KEY, JSON.stringify(db));
     if (fbRef) {
@@ -917,15 +916,18 @@
     fbRef.on("value", snap => {
       const remote = snap.val();
       if (remote) {
+        const useNewTests = !remote.testsVersion || remote.testsVersion < TESTS_VERSION;
         db = {
+          testsVersion: TESTS_VERSION,
           auth: remote.auth || { user: "admin", pass: "durga123" },
           logoData: remote.logoData || "",
           doctors: remote.doctors || ["SELF"],
-          tests: remote.tests || DEFAULT_TESTS,
+          tests: useNewTests ? DEFAULT_TESTS : (remote.tests || DEFAULT_TESTS),
           reports: remote.reports || [],
           expenses: remote.expenses || {}
         };
         localStorage.setItem(DB_KEY, JSON.stringify(db));
+        if (useNewTests) fbRef.set(db);
         applyLogoEverywhere();
         refreshUI();
       } else {
@@ -1023,9 +1025,7 @@
     if (!val || !range) return false;
     const num = parseFloat(val);
     const m = range.match(/([\d.]+)\s*[-–]\s*([\d.]+)/);
-    if (!isNaN(num) && m) {
-      return num < parseFloat(m[1]) || num > parseFloat(m[2]);
-    }
+    if (!isNaN(num) && m) return num < parseFloat(m[1]) || num > parseFloat(m[2]);
     return false;
   }
 
@@ -1249,15 +1249,8 @@
       }
     });
     return {
-      id: "r_" + Date.now(),
-      billNo,
-      patient,
-      age,
-      gender,
-      doctor,
-      price,
-      testIds: selectedIds,
-      values,
+      id: "r_" + Date.now(), billNo, patient, age, gender, doctor, price,
+      testIds: selectedIds, values,
       sampleDate: document.getElementById("rep-sample-date").value,
       issueDate: document.getElementById("rep-issue-date").value,
       createdAt: new Date().toISOString()
@@ -1291,6 +1284,32 @@
     renderReportPreview();
   }
 
+  function autoCalcValues(tid) {
+    const v = activeDraft.values[tid];
+    if (!v) return;
+    if (tid === "rft" && v["S Urea"]) {
+      const u = parseFloat(v["S Urea"]);
+      if (!isNaN(u)) v["BUN (Blood Urea Nitrogen)"] = (u / 2.14).toFixed(1);
+    }
+    if (tid === "lft" && v["Total Proteins"] && v["Albumin"]) {
+      const tp = parseFloat(v["Total Proteins"]), alb = parseFloat(v["Albumin"]);
+      if (!isNaN(tp) && !isNaN(alb)) {
+        const glob = tp - alb;
+        v["Globulin"] = glob.toFixed(2);
+        if (glob > 0) v["A/G Ratio"] = (alb / glob).toFixed(2);
+      }
+    }
+    if (tid === "lipid" && v["Triglycerides"]) {
+      const tg = parseFloat(v["Triglycerides"]);
+      if (!isNaN(tg)) {
+        const vldl = tg / 5;
+        v["VLDL Cholesterol"] = vldl.toFixed(1);
+        const tc = parseFloat(v["Total Choleserol"]), hdl = parseFloat(v["HDL Cholesterol"]);
+        if (!isNaN(tc) && !isNaN(hdl)) v["LDL Cholesterol"] = (tc - hdl - vldl).toFixed(1);
+      }
+    }
+  }
+
   function renderReportEntryForm() {
     if (!activeDraft) {
       document.getElementById("report-entry-form").innerHTML = "<p>Create a New Bill first to enter report values.</p>";
@@ -1318,6 +1337,7 @@
   function updateDraftVal(tid, pname, val) {
     if (!activeDraft.values[tid]) activeDraft.values[tid] = {};
     activeDraft.values[tid][pname] = val;
+    autoCalcValues(tid);
     renderReportPreview();
   }
 
