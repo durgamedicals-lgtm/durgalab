@@ -172,7 +172,7 @@
       display: flex; flex-direction: column; gap: 18px; align-items: center;
     }
 
-    /* Official Printable Report Letterhead — SKY BLUE, 8pt, COMPACT, WATERMARK */
+    /* Official Printable Report Letterhead — SKY BLUE, 9pt (+1pt), COMPACT, WATERMARK */
     .report-sheet {
       position: relative;
       background: #fff;
@@ -182,7 +182,7 @@
       max-width: 100%;
       height: 288mm;
       color: #000;
-      font-size: 8pt;
+      font-size: 9pt;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -210,6 +210,7 @@
     .report-logo-img { height: 76px; width: auto; object-fit: contain; flex-shrink: 0; }
     .report-name-img { height: 62px; width: auto; object-fit: contain; }
     .report-lab-name { font-size: 48px; font-weight: 800; color: var(--red); line-height: 1.0; }
+    /* Address kept unchanged at 7.5pt */
     .report-address-box {
       text-align: justify;
       text-align-last: justify;
@@ -219,38 +220,39 @@
       color: #0f172a;
       max-width: 195px;
     }
-    .report-phone { text-align: center; font-size: 9.5pt; font-weight: 800; color: #0284c7; margin-top: 2px; }
+    /* Phone number changed to RED */
+    .report-phone { text-align: center; font-size: 9.5pt; font-weight: 800; color: #c1121f; margin-top: 2px; }
 
     /* Patient details: NORMAL side headings, BOLD ONLY entered values, vertical ":" */
     .report-patient {
       display: grid; grid-template-columns: 1fr 1fr; gap: 2px 12px;
-      font-size: 8pt; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid #000;
+      font-size: 9pt; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid #000;
     }
     .pd-row { display: grid; grid-template-columns: 120px 10px 1fr; align-items: baseline; }
     .pd-row .pd-label { white-space: nowrap; font-weight: 400; }
     .pd-row .pd-colon { text-align: center; font-weight: 400; }
     .pd-row .pd-val { font-weight: 800; text-transform: uppercase; }
 
-    .report-table { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 8pt; }
+    .report-table { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 9pt; }
     .report-table th {
       background: none; color: #000; border: none; border-bottom: 2px solid #000;
-      padding: 3px 3px; font-size: 8pt; font-weight: 700; text-align: left;
+      padding: 3px 3px; font-size: 9pt; font-weight: 700; text-align: left;
     }
-    .report-table td { border: none; padding: 1.5px 3px; vertical-align: top; font-size: 8pt; line-height: 1.22; }
+    .report-table td { border: none; padding: 1.8px 3px; vertical-align: top; font-size: 9pt; line-height: 1.24; }
     .cat-heading {
       text-align: center !important;
       font-weight: 800;
       text-decoration: underline;
       padding: 6px 0 2px !important;
-      font-size: 8.5pt;
+      font-size: 9.5pt;
       letter-spacing: 0.4px;
     }
     .panel-heading {
-      font-weight: 800; text-decoration: underline; padding: 4px 0 1px !important; font-size: 8pt;
+      font-weight: 800; text-decoration: underline; padding: 4px 0 1px !important; font-size: 9pt;
     }
     .sample-type-row td {
       font-style: italic;
-      font-size: 7.5pt;
+      font-size: 8.5pt;
       color: #1e293b;
       padding: 1px 3px 6px !important;
     }
@@ -259,37 +261,38 @@
 
     /* Interpretation Table — MAX 50% WIDTH */
     .interp-table {
-      width: 50%; max-width: 50%; border-collapse: collapse; margin-top: 3px; font-size: 7.5pt;
+      width: 50%; max-width: 50%; border-collapse: collapse; margin-top: 3px; font-size: 8.5pt;
     }
     .interp-table th, .interp-table td {
-      border: 1.2px solid #0ea5e9; padding: 2px 4px; text-align: left; font-size: 7.5pt; line-height: 1.2;
+      border: 1.2px solid #0ea5e9; padding: 2px 4px; text-align: left; font-size: 8.5pt; line-height: 1.2;
     }
     .interp-table th { background: #e0f2fe; font-weight: 700; }
 
     .report-note-box {
       margin-top: 3px; padding: 3px 6px; border: 1.2px solid #38bdf8;
-      background: #f0f9ff; font-size: 7.5pt; line-height: 1.22; white-space: pre-wrap;
+      background: #f0f9ff; font-size: 8.5pt; line-height: 1.24; white-space: pre-wrap;
     }
     .note-red-title { color: #c1121f; font-weight: 800; text-transform: uppercase; }
 
     /* Bottom Wrap */
     .report-bottom-wrap { margin-top: auto; padding-top: 4px; }
-    .end-of-report { text-align: center; font-weight: 700; margin: 2px 0 4px; letter-spacing: 0.4px; font-size: 8pt; }
+    .end-of-report { text-align: center; font-weight: 700; margin: 2px 0 4px; letter-spacing: 0.4px; font-size: 9pt; }
     .sig-qr-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 2px 4px 4px; }
     .qr-box { display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .qr-box canvas, .qr-box img { width: 58px !important; height: 58px !important; }
-    .qr-caption { font-size: 7pt; color: #334155; font-weight: 600; }
+    .qr-caption { font-size: 7.5pt; color: #334155; font-weight: 600; }
     .sig-box {
       text-align: center; min-width: 130px; padding-top: 24px;
-      border-top: 1.2px solid #000; font-size: 8.5pt; font-weight: 800; color: #000;
+      border-top: 1.2px solid #000; font-size: 9.5pt; font-weight: 800; color: #000;
     }
+    /* Footer Email & Phone changed to RED */
     .report-footer {
       border-top: 3px solid #38bdf8; padding-top: 3px;
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-      font-size: 8pt; font-weight: 700; color: #0284c7;
+      font-size: 9pt; font-weight: 700; color: #c1121f;
     }
     .report-footer .page-no { text-align: center; color: #000; font-weight: 700; }
-    .report-footer .foot-right { text-align: right; }
+    .report-footer .foot-right { text-align: right; color: #c1121f; }
 
     /* Mobile QR View Screen */
     #mobile-report-view { max-width: 820px; margin: 12px auto; padding: 10px; }
@@ -356,7 +359,7 @@
     </div>
     <div class="hdr-right">
       <div># NEAR RTC BUS STAND, MAIN ROAD,<br>KAMBADUR, ANANTAPUR, AP (515765)</div>
-      <div><b>Ph:</b> 93539 45456 | <b>Email:</b> durga.lab456@gmail.com</div>
+      <div><b>Ph:</b> <span style="color:#c1121f;">93539 45456</span> | <b>Email:</b> <span style="color:#c1121f;">durga.lab456@gmail.com</span></div>
       <div>
         <span class="live-time" id="live-clock"></span>
         <span class="sync-badge offline" id="sync-status">Connecting...</span>
@@ -661,7 +664,7 @@
   }
 
   // ==================== DEFAULT TESTS ====================
-  const TESTS_VERSION = 11;
+  const TESTS_VERSION = 12;
   const DEFAULT_TESTS = [
     {
       id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
@@ -915,7 +918,7 @@
   ];
 
   // ==================== STATE ====================
-  const DB_KEY = "durga_lab_db_v11";
+  const DB_KEY = "durga_lab_db_v12";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
@@ -951,7 +954,7 @@
   function formatInterpTableHtml(table) {
     if (!table || !table.length) return "";
     const rows = table.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("");
-    return `<div style="margin-top:4px;"><span class="note-red-title" style="font-size:7.5pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
+    return `<div style="margin-top:4px;"><span class="note-red-title" style="font-size:8.5pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
   }
 
   // BOLD if POSITIVE/REACTIVE OR numeric value is BELOW/ABOVE reference range (supports gender ranges)
@@ -1513,7 +1516,7 @@
     activeDraft.values[tid][pname] = val; autoCalcValues(tid); renderReportPreview();
   }
 
-  // Real pixel-height measurement pagination (packs complete tests accurately with zero wasted gaps)
+  // Accurate pixel-height measurement pagination (separate limits for middle vs last page)
   function renderReportIntoContainer(reportData, container) {
     if (!reportData || !container) { if (container) container.innerHTML = ""; return; }
     const logoSrc = db.logoData || "logo.jpg";
@@ -1556,38 +1559,44 @@
       testBlocks.push(html);
     });
 
+    // Measure real pixel height of a standalone test table (accurate across all browsers)
     const measure = document.createElement("div");
     measure.className = "report-sheet";
-    measure.style.cssText = "position:fixed; left:-9999px; top:0; visibility:hidden; height:288mm;";
+    measure.style.cssText = "position:fixed; left:-9999px; top:0; visibility:hidden; height:288mm; display:block;";
     measure.innerHTML = `
-      <div class="report-body-wrap">
-        ${buildReportHeaderHtml(reportData)}
-        <table class="report-table"><tbody id="m-tbody"></tbody></table>
-      </div>
-      ${buildReportFooterHtml(1, 1, true, "m-qr")}`;
+      <div class="m-hdr">${buildReportHeaderHtml(reportData)}</div>
+      <table class="report-table"><tbody id="m-tbody"></tbody></table>
+      <div class="m-ftr-mid">${buildReportFooterHtml(1, 2, false, "m-qr-mid")}</div>
+      <div class="m-ftr-last">${buildReportFooterHtml(1, 1, true, "m-qr-last")}</div>`;
     document.body.appendChild(measure);
 
-    const hdrEl = measure.querySelector(".report-body-wrap");
-    const hdrHeight = hdrEl.scrollHeight;
-    const ftrHeight = measure.querySelector(".report-bottom-wrap").offsetHeight;
-    const usableHeight = measure.clientHeight - hdrHeight - ftrHeight - 16;
+    const sheetInnerH = measure.clientHeight - 20;
+    const hdrH = measure.querySelector(".m-hdr").getBoundingClientRect().height;
+    const ftrMidH = measure.querySelector(".m-ftr-mid").getBoundingClientRect().height;
+    const ftrLastH = measure.querySelector(".m-ftr-last").getBoundingClientRect().height;
+
+    const maxBodyMid = sheetInnerH - hdrH - ftrMidH - 8;
+    const maxBodyLast = sheetInnerH - hdrH - ftrLastH - 8;
     const mTbody = measure.querySelector("#m-tbody");
 
-    const pages = [[]];
-    let usedHeight = 0;
-
-    testBlocks.forEach(blockHtml => {
-      mTbody.innerHTML = blockHtml;
-      const blockH = mTbody.offsetHeight || 40;
-      if (usedHeight + blockH > usableHeight && pages[pages.length - 1].length > 0) {
-        pages.push([]);
-        usedHeight = 0;
-      }
-      pages[pages.length - 1].push(blockHtml);
-      usedHeight += blockH;
+    const blockHeights = testBlocks.map(html => {
+      mTbody.innerHTML = html;
+      return mTbody.getBoundingClientRect().height;
     });
-
     document.body.removeChild(measure);
+
+    const pages = [[]];
+    let usedH = 0;
+    blockHeights.forEach((h, i) => {
+      const isLastBlock = i === blockHeights.length - 1;
+      const limit = isLastBlock ? maxBodyLast : maxBodyMid;
+      if (usedH + h > limit && pages[pages.length - 1].length > 0) {
+        pages.push([]);
+        usedH = 0;
+      }
+      pages[pages.length - 1].push(testBlocks[i]);
+      usedH += h;
+    });
 
     const totalPages = pages.length;
     const qrContainerId = `qr-${reportData.billNo}-${Math.floor(Math.random() * 10000)}`;
