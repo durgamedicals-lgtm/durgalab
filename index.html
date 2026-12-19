@@ -252,9 +252,9 @@
       font-style: italic;
       font-size: 7.5pt;
       color: #1e293b;
-      padding: 1px 3px 6px !important; /* compact space below Primary Sample Type */
+      padding: 1px 3px 6px !important;
     }
-    .val-bold { font-weight: 900 !important; }
+    .val-bold { font-weight: 800 !important; }
     .val-normal { font-weight: 400 !important; }
 
     /* Interpretation Table — MAX 50% WIDTH */
@@ -661,7 +661,7 @@
   }
 
   // ==================== DEFAULT TESTS ====================
-  const TESTS_VERSION = 10;
+  const TESTS_VERSION = 11;
   const DEFAULT_TESTS = [
     {
       id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
@@ -915,7 +915,7 @@
   ];
 
   // ==================== STATE ====================
-  const DB_KEY = "durga_lab_db_v10";
+  const DB_KEY = "durga_lab_db_v11";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
@@ -960,34 +960,28 @@
     if (!s) return "val-normal";
     if (s.includes("POSITIVE") || s.includes("REACTIVE") || s === "+") return "val-bold";
 
-    const num = parseFloat(s.replace(/,/g, ""));
-    if (!isNaN(num) && range) {
+    const numMatch = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/);
+    if (numMatch && range) {
+      const num = parseFloat(numMatch[0]);
       let targetRange = String(range);
+
       if (targetRange.includes("|") && gender) {
         const g = gender.toUpperCase();
         const parts = targetRange.split("|");
         const matched = parts.find(p => p.toUpperCase().includes(g));
         if (matched) targetRange = matched;
       }
-      // Match range "low - high"
-      const mRange = targetRange.match(/([\d,.]+)\s*[-–]\s*([\d,.]+)/);
+
+      const mRange = targetRange.match(/([\d,.]+)\s*[-–—]\s*([\d,.]+)/);
       if (mRange) {
         const low = parseFloat(mRange[1].replace(/,/g, ""));
         const high = parseFloat(mRange[2].replace(/,/g, ""));
         if (!isNaN(low) && !isNaN(high) && (num < low || num > high)) return "val-bold";
       } else {
-        // Match "< max"
         const mLt = targetRange.match(/<\s*([\d,.]+)/);
-        if (mLt) {
-          const max = parseFloat(mLt[1].replace(/,/g, ""));
-          if (!isNaN(max) && num >= max) return "val-bold";
-        }
-        // Match "> min"
+        if (mLt && num >= parseFloat(mLt[1].replace(/,/g, ""))) return "val-bold";
         const mGt = targetRange.match(/>\s*([\d,.]+)/);
-        if (mGt) {
-          const min = parseFloat(mGt[1].replace(/,/g, ""));
-          if (!isNaN(min) && num <= min) return "val-bold";
-        }
+        if (mGt && num <= parseFloat(mGt[1].replace(/,/g, ""))) return "val-bold";
       }
     }
     return "val-normal";
@@ -1342,12 +1336,16 @@
   function previewSingleTest(i) {
     const t = db.tests[i]; if (!t) return;
     const today = new Date().toISOString().split("T")[0];
-    const rows = (t.params || []).map(p => `<tr>
-      <td style="width:38%;">${p.name}${p.method ? `<br><small style="color:#444;">(method: ${p.method})</small>` : ""}</td>
-      <td style="width:17%;" class="${getValClass(p.def, p.range, 'MALE')}">: ${p.def || ""}</td>
-      <td style="width:13%;">${p.units || ""}</td>
-      <td style="width:32%;">${formatRangeHtml(p.range)}</td>
-    </tr>`).join("");
+    const rows = (t.params || []).map(p => {
+      const valCls = getValClass(p.def, p.range, "MALE");
+      const valDisplay = valCls === "val-bold" ? `<b style="font-weight:800;">${p.def || ""}</b>` : (p.def || "");
+      return `<tr>
+        <td style="width:38%;">${p.name}${p.method ? `<br><small style="color:#444;">(method: ${p.method})</small>` : ""}</td>
+        <td style="width:17%;">: ${valDisplay}</td>
+        <td style="width:13%;">${p.units || ""}</td>
+        <td style="width:32%;">${formatRangeHtml(p.range)}</td>
+      </tr>`;
+    }).join("");
     const logoSrc = db.logoData || "logo.jpg";
     document.getElementById("preview-modal-body").innerHTML = `
       <img src="${logoSrc}" class="report-watermark" onerror="this.style.display='none'" />
@@ -1396,14 +1394,35 @@
     </table>`;
   }
   function deleteTest(i) { if (!confirm("Delete this test?")) return; db.tests.splice(i, 1); saveDB(); refreshUI(); }
+
+  // Prices table WITH Save button beside every price
   function renderPricesTable() {
     document.getElementById("prices-table-wrap").innerHTML = `<table>
       <tr><th>Test Name</th><th>Price (₹)</th></tr>
-      ${(db.tests || []).map((t, i) => `<tr><td>${t.name}</td>
-      <td><input type="number" value="${t.price}" style="width:120px;margin:0;" onchange="updatePrice(${i}, this.value)" /></td></tr>`).join("")}
+      ${(db.tests || []).map((t, i) => `<tr>
+        <td>${t.name}</td>
+        <td>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <input type="number" id="price-input-${i}" value="${t.price}" style="width:120px;margin:0;" />
+            <button class="btn btn-success btn-sm" id="price-save-btn-${i}" onclick="savePrice(${i})">Save</button>
+          </div>
+        </td>
+      </tr>`).join("")}
     </table>`;
   }
-  function updatePrice(i, val) { db.tests[i].price = Number(val || 0); saveDB(); renderTestPicker(); }
+
+  function savePrice(i) {
+    const input = document.getElementById(`price-input-${i}`);
+    const btn = document.getElementById(`price-save-btn-${i}`);
+    if (!input) return;
+    db.tests[i].price = Number(input.value || 0);
+    saveDB();
+    renderTestPicker();
+    if (btn) {
+      btn.textContent = "Saved!";
+      setTimeout(() => { btn.textContent = "Save"; }, 1200);
+    }
+  }
 
   function collectBillData() {
     const testIds = Object.keys(selectedParamsMap);
@@ -1494,64 +1513,81 @@
     activeDraft.values[tid][pname] = val; autoCalcValues(tid); renderReportPreview();
   }
 
+  // Real pixel-height measurement pagination (packs complete tests accurately with zero wasted gaps)
   function renderReportIntoContainer(reportData, container) {
     if (!reportData || !container) { if (container) container.innerHTML = ""; return; }
     const logoSrc = db.logoData || "logo.jpg";
+
     const testBlocks = [];
     let lastCat = "";
-
     (reportData.testIds || []).forEach(tid => {
       const t = (db.tests || []).find(x => x.id === tid); if (!t) return;
       const chosen = reportData.selectedParams?.[tid] || (t.params || []).map(p => p.name);
       const visibleParams = (t.params || []).filter(p => chosen.includes(p.name));
       if (!visibleParams.length) return;
 
-      let weight = 1.6;
       let html = "";
       const cat = (t.category || "").toUpperCase();
       if (cat && cat !== lastCat) {
         html += `<tr><td colspan="4" class="cat-heading">${cat}</td></tr>`;
-        weight += 1.4;
         lastCat = cat;
       }
       html += `<tr><td colspan="4" class="panel-heading">${t.name}</td></tr>`;
       if (t.sampleType) {
         html += `<tr class="sample-type-row"><td colspan="4">Primary Sample Type : ${t.sampleType}</td></tr>`;
-        weight += 1.4;
       }
       visibleParams.forEach(p => {
         const val = reportData.values?.[tid]?.[p.name] ?? "";
         const valCls = getValClass(val, p.range, reportData.gender);
-        const rangeLines = p.range ? p.range.split("|").length : 1;
-        weight += Math.max(p.method ? 1.5 : 1.0, rangeLines * 0.9);
+        const valDisplay = valCls === "val-bold" ? `<b style="font-weight:800;">${val}</b>` : val;
         html += `<tr>
           <td style="width:38%;">${p.name}${p.method ? `<br><small style="color:#444;">(method: ${p.method})</small>` : ""}</td>
-          <td style="width:17%;" class="${valCls}">: ${val}</td>
+          <td style="width:17%;">: ${valDisplay}</td>
           <td style="width:13%;">${p.units || ""}</td>
           <td style="width:32%;">${formatRangeHtml(p.range)}</td>
         </tr>`;
       });
       if (t.interpTable && t.interpTable.length) {
-        weight += t.interpTable.length * 0.8 + 1.0;
         html += `<tr><td colspan="4">${formatInterpTableHtml(t.interpTable)}</td></tr>`;
       }
       if (t.note) {
-        weight += Math.max(1.5, t.note.split("\n").length * 0.75);
         html += `<tr><td colspan="4">${formatNoteHtml(t.note)}</td></tr>`;
       }
-      testBlocks.push({ weight, html });
+      testBlocks.push(html);
     });
 
-    // Tight dynamic packing for 8pt layout — fits multiple tests comfortably per A4 page
-    const MAX_WEIGHT_PER_PAGE = 48;
+    const measure = document.createElement("div");
+    measure.className = "report-sheet";
+    measure.style.cssText = "position:fixed; left:-9999px; top:0; visibility:hidden; height:288mm;";
+    measure.innerHTML = `
+      <div class="report-body-wrap">
+        ${buildReportHeaderHtml(reportData)}
+        <table class="report-table"><tbody id="m-tbody"></tbody></table>
+      </div>
+      ${buildReportFooterHtml(1, 1, true, "m-qr")}`;
+    document.body.appendChild(measure);
+
+    const hdrEl = measure.querySelector(".report-body-wrap");
+    const hdrHeight = hdrEl.scrollHeight;
+    const ftrHeight = measure.querySelector(".report-bottom-wrap").offsetHeight;
+    const usableHeight = measure.clientHeight - hdrHeight - ftrHeight - 16;
+    const mTbody = measure.querySelector("#m-tbody");
+
     const pages = [[]];
-    let curWeight = 0;
-    testBlocks.forEach(tb => {
-      if (curWeight + tb.weight > MAX_WEIGHT_PER_PAGE && pages[pages.length - 1].length > 0) {
-        pages.push([]); curWeight = 0;
+    let usedHeight = 0;
+
+    testBlocks.forEach(blockHtml => {
+      mTbody.innerHTML = blockHtml;
+      const blockH = mTbody.offsetHeight || 40;
+      if (usedHeight + blockH > usableHeight && pages[pages.length - 1].length > 0) {
+        pages.push([]);
+        usedHeight = 0;
       }
-      pages[pages.length - 1].push(tb.html); curWeight += tb.weight;
+      pages[pages.length - 1].push(blockHtml);
+      usedHeight += blockH;
     });
+
+    document.body.removeChild(measure);
 
     const totalPages = pages.length;
     const qrContainerId = `qr-${reportData.billNo}-${Math.floor(Math.random() * 10000)}`;
