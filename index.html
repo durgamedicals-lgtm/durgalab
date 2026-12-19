@@ -4,14 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>దుర్గ ల్యాబ్ — Durga Lab Pathology Software</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Telugu:wght@700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --blue: #004b73;
-      --blue-mid: #006699;
-      --blue-dark: #003856;
+      --sky: #0ea5e9;
+      --sky-light: #38bdf8;
+      --sky-dark: #0284c7;
       --red: #c1121f;
       --bg: #f1f5f9;
       --card: #ffffff;
@@ -25,29 +22,10 @@
     body { margin: 0; background: var(--bg); color: var(--text); }
     .hidden { display: none !important; }
 
-    /* Stylish Lab Name with Sharp Curves */
-    .lab-name-text {
-      font-family: "Noto Serif Telugu", "Gautami", "Georgia", serif;
-      font-size: 32px;
-      font-weight: 800;
-      color: var(--red);
-      line-height: 1.05;
-      letter-spacing: 0.4px;
-      text-shadow: 0.4px 0 0 rgba(193, 18, 31, 0.35);
-    }
-    .report-lab-name {
-      font-family: "Noto Serif Telugu", "Gautami", "Georgia", serif;
-      font-size: 39px;
-      font-weight: 800;
-      color: var(--red);
-      line-height: 1.05;
-      letter-spacing: 0.5px;
-      text-shadow: 0.4px 0 0 rgba(193, 18, 31, 0.35);
-    }
-
     /* Brand Images */
     .brand-logo-img { height: 60px; width: auto; object-fit: contain; display: inline-block; vertical-align: middle; }
-    .report-logo-img { height: 68px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .brand-name-img { height: 48px; width: auto; object-fit: contain; display: inline-block; vertical-align: middle; }
+    .lab-name-text { font-size: 32px; font-weight: 800; color: var(--red); line-height: 1.05; }
 
     /* Login Screen */
     #login-screen {
@@ -55,7 +33,7 @@
       padding: 20px; background: linear-gradient(135deg, #e0f2fe 0%, #f8fafc 100%);
     }
     .login-card {
-      background: #fff; border: 3px solid var(--blue); border-radius: 12px;
+      background: #fff; border: 3px solid var(--sky); border-radius: 12px;
       padding: 28px; width: 100%; max-width: 400px; box-shadow: 0 10px 30px rgba(0,0,0,0.08);
       text-align: center;
     }
@@ -63,16 +41,16 @@
 
     /* Header */
     .app-header {
-      background: #fff; border-bottom: 4px solid var(--blue);
+      background: #fff; border-bottom: 4px solid var(--sky);
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
       gap: 12px; padding: 10px 20px;
     }
-    .hdr-left .eng-name { font-size: 17px; font-weight: 700; color: var(--blue-dark); margin-top: 2px; }
+    .hdr-left .eng-name { font-size: 17px; font-weight: 700; color: var(--sky-dark); margin-top: 2px; }
     .hdr-center { text-align: center; }
     .hdr-right { text-align: right; font-size: 12.5px; line-height: 1.45; }
     .hdr-right .live-time {
       display: inline-block; margin-top: 4px; padding: 2px 8px;
-      background: #e0f2fe; color: var(--blue-dark); border-radius: 4px; font-weight: 600;
+      background: #e0f2fe; color: var(--sky-dark); border-radius: 4px; font-weight: 600;
     }
     .sync-badge {
       display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 4px;
@@ -83,13 +61,13 @@
     /* Navigation: Home, Account, Bill & Report, Referrals, Finance */
     .home-nav {
       display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px;
-      background: var(--blue); align-items: center;
+      background: var(--sky); align-items: center;
     }
     .nav-btn {
-      background: rgba(255,255,255,0.16); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      background: rgba(255,255,255,0.18); color: #fff; border: 1px solid rgba(255,255,255,0.45);
       padding: 8px 16px; border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 14px;
     }
-    .nav-btn.active, .nav-btn:hover { background: #fff; color: var(--blue-dark); }
+    .nav-btn.active, .nav-btn:hover { background: #fff; color: var(--sky-dark); }
     .nav-spacer { flex: 1; }
     .logout-btn { background: var(--red); border-color: var(--red); color: #fff; }
     .logout-btn:hover { background: #9b0f1a; color: #fff; }
@@ -101,39 +79,39 @@
       background: #fff; border: 1px solid var(--border); padding: 7px 14px;
       border-radius: 6px; cursor: pointer; font-weight: 600; color: var(--text);
     }
-    .sub-tab.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+    .sub-tab.active { background: var(--sky); color: #fff; border-color: var(--sky); }
 
     .card {
       background: var(--card); border: 1px solid var(--border); border-radius: 10px;
       padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
     }
-    .card h2, .card h3 { margin-top: 0; color: var(--blue-dark); }
+    .card h2, .card h3 { margin-top: 0; color: var(--sky-dark); }
 
-    /* Center Logo Upload Box on Home Page */
+    /* Home Page */
     .home-center-wrap {
       display: flex; flex-direction: column; align-items: center; justify-content: center;
       padding: 28px 16px; text-align: center;
     }
     .logo-upload-box {
-      width: 240px; height: 180px; border: 2.5px dashed var(--blue);
+      width: 240px; height: 170px; border: 2.5px dashed var(--sky);
       border-radius: 14px; background: #f0f9ff; display: flex; flex-direction: column;
       align-items: center; justify-content: center; cursor: pointer; padding: 12px;
       transition: 0.2s; margin: 12px auto 22px;
     }
-    .logo-upload-box:hover { background: #e0f2fe; border-color: var(--blue-dark); }
-    .logo-upload-box img { max-width: 100%; max-height: 130px; object-fit: contain; }
-    .logo-upload-hint { font-size: 12.5px; color: var(--blue-dark); font-weight: 600; margin-top: 8px; }
+    .logo-upload-box:hover { background: #e0f2fe; border-color: var(--sky-dark); }
+    .logo-upload-box img { max-width: 100%; max-height: 120px; object-fit: contain; }
+    .logo-upload-hint { font-size: 12.5px; color: var(--sky-dark); font-weight: 600; margin-top: 8px; }
 
     .home-menu-grid {
       display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
       gap: 14px; width: 100%; max-width: 900px;
     }
     .home-menu-card {
-      background: #fff; border: 2px solid var(--blue); border-radius: 10px;
+      background: #fff; border: 2px solid var(--sky); border-radius: 10px;
       padding: 20px 14px; cursor: pointer; font-size: 16px; font-weight: 700;
-      color: var(--blue-dark); transition: 0.15s;
+      color: var(--sky-dark); transition: 0.15s;
     }
-    .home-menu-card:hover { background: var(--blue); color: #fff; }
+    .home-menu-card:hover { background: var(--sky); color: #fff; }
 
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
@@ -148,157 +126,170 @@
 
     .btn {
       display: inline-block; padding: 8px 14px; border-radius: 6px; border: none;
-      background: var(--blue); color: #fff; font-weight: 600; cursor: pointer; font-size: 13.5px;
+      background: var(--sky); color: #fff; font-weight: 600; cursor: pointer; font-size: 13.5px;
     }
-    .btn:hover { background: var(--blue-dark); }
+    .btn:hover { background: var(--sky-dark); }
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--red); }
-    .btn-outline { background: #fff; color: var(--blue-dark); border: 1px solid var(--blue); }
+    .btn-outline { background: #fff; color: var(--sky-dark); border: 1px solid var(--sky); }
     .btn-sm { padding: 4px 9px; font-size: 12px; margin-right: 4px; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
     th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: #e0f2fe; color: var(--blue-dark); }
+    th { background: #e0f2fe; color: var(--sky-dark); }
 
     .stat-box {
-      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--blue);
+      background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--sky);
       padding: 12px 14px; border-radius: 8px;
     }
     .stat-box .label { font-size: 12px; color: var(--muted); font-weight: 600; }
-    .stat-box .val { font-size: 22px; font-weight: 800; color: var(--blue-dark); margin-top: 4px; }
+    .stat-box .val { font-size: 22px; font-weight: 800; color: var(--sky-dark); margin-top: 4px; }
 
-    /* Test Checkbox Picker */
+    /* Searchable Test & Parameter Picker */
     .test-picker {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
-      gap: 8px; max-height: 280px; overflow-y: auto; border: 1px solid var(--border);
+      max-height: 320px; overflow-y: auto; border: 1px solid var(--border);
       padding: 10px; border-radius: 6px; background: #f8fafc; margin-bottom: 12px;
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 8px;
     }
-    .test-chip {
-      display: flex; align-items: center; gap: 6px; background: #fff;
-      border: 1px solid var(--border); padding: 6px 8px; border-radius: 6px; font-size: 13px;
+    .test-group-card {
+      background: #fff; border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px;
     }
-    .test-chip input { width: auto; margin: 0; }
+    .test-group-hdr {
+      display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      font-weight: 700; font-size: 13px; color: var(--sky-dark);
+    }
+    .test-group-hdr label { display: flex; align-items: center; gap: 6px; margin: 0; cursor: pointer; }
+    .test-group-hdr input[type="checkbox"] { width: auto; margin: 0; }
+    .param-list {
+      margin-top: 6px; padding-top: 6px; border-top: 1px dashed var(--border);
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4px 8px; font-size: 12px;
+    }
+    .param-list label { display: flex; align-items: center; gap: 4px; margin: 0; font-weight: 500; cursor: pointer; }
+    .param-list input[type="checkbox"] { width: auto; margin: 0; }
 
     /* Multi-page Container */
     #report-preview-pages {
       display: flex; flex-direction: column; gap: 18px; align-items: center;
     }
 
-    /* Official Printable Report Letterhead — THICKER DARKER BLUE BORDER, 11PX FONT */
+    /* Official Printable Report Letterhead — SKY BLUE, 12pt, WATERMARK */
     .report-sheet {
+      position: relative;
       background: #fff;
-      border: 4px solid #004b73;
+      border: 4px solid #38bdf8;
       padding: 10px 14px;
       width: 202mm;
       max-width: 100%;
       height: 288mm;
       color: #000;
-      font-size: 11px;
+      font-size: 12pt;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       page-break-after: always;
       break-after: page;
+      overflow: hidden;
     }
     .report-sheet:last-child { page-break-after: auto; break-after: auto; }
-    .report-body-wrap { flex: 1; overflow: hidden; }
+
+    .report-watermark {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      width: 62%; max-width: 380px;
+      opacity: 0.07; pointer-events: none; z-index: 0;
+    }
+    .report-body-wrap, .report-bottom-wrap { position: relative; z-index: 1; }
+    .report-body-wrap { flex: 1; }
+
     .report-top {
       display: flex; justify-content: space-between; align-items: center;
-      border-bottom: 3px solid #004b73; padding-bottom: 6px; margin-bottom: 6px;
-      gap: 10px;
+      border-bottom: 3px solid #38bdf8; padding-bottom: 8px; margin-bottom: 22px; gap: 10px;
     }
-    .report-brand { display: flex; align-items: center; gap: 10px; flex: 1.4; }
+    .report-brand { display: flex; align-items: center; gap: 12px; flex: 1.5; }
+    .report-logo-img { height: 82px; width: auto; object-fit: contain; flex-shrink: 0; }
+    .report-name-img { height: 68px; width: auto; object-fit: contain; }
+    .report-lab-name { font-size: 52px; font-weight: 800; color: var(--red); line-height: 1.0; }
     .report-address-box {
-      flex: 0.9;
-      text-align: justify;
-      text-align-last: justify;
-      font-size: 10.5px;
-      font-weight: 700;
-      line-height: 1.35;
-      color: #0f172a;
-      max-width: 235px;
+      text-align: justify; text-align-last: justify;
+      font-size: 9.5pt; font-weight: 700; line-height: 1.3; color: #0f172a; max-width: 220px;
     }
-    .report-phone {
-      text-align: center;
-      font-size: 12px;
-      font-weight: 800;
-      color: #004b73;
-      margin-top: 2px;
-      letter-spacing: 0.6px;
-    }
-    /* Patient details: right column starts cleanly from CENTER (50%) */
+    .report-phone { text-align: center; font-size: 11pt; font-weight: 800; color: #0284c7; margin-top: 2px; }
+
+    /* Patient details: NORMAL side headings, BOLD ONLY entered values, vertical ":" */
     .report-patient {
-      display: grid;
-      grid-template-columns: 50% 50%;
-      gap: 3px 0;
-      font-size: 11px;
-      font-weight: 600;
-      padding-bottom: 5px;
-      border-bottom: 2.5px solid #000;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px;
+      font-size: 11.5pt; font-weight: 400; padding-bottom: 6px; border-bottom: 2.5px solid #000;
     }
-    .report-patient > div { text-align: left; white-space: nowrap; }
-    .report-table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 11px; }
+    .pd-row { display: grid; grid-template-columns: 165px 12px 1fr; align-items: baseline; }
+    .pd-row .pd-label { white-space: nowrap; font-weight: 400; }
+    .pd-row .pd-colon { text-align: center; font-weight: 400; }
+    .pd-row .pd-val { font-weight: 800; text-transform: uppercase; }
+
+    .report-table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12pt; }
     .report-table th {
       background: none; color: #000; border: none; border-bottom: 2.5px solid #000;
-      padding: 4px 4px; font-size: 11px; font-weight: 700;
+      padding: 4px 4px; font-size: 12pt; font-weight: 700; text-align: left;
     }
-    .report-table td { border: none; padding: 2.5px 4px; vertical-align: top; font-size: 11px; line-height: 1.32; }
+    .report-table td { border: none; padding: 2.5px 4px; vertical-align: top; font-size: 12pt; line-height: 1.3; }
+    .cat-heading {
+      text-align: center !important;
+      font-weight: 800;
+      text-decoration: underline;
+      padding: 10px 0 4px !important;
+      font-size: 12.5pt;
+      letter-spacing: 0.4px;
+    }
     .panel-heading {
-      font-weight: 800; text-decoration: underline; padding: 7px 0 2px !important; font-size: 11.5px;
+      font-weight: 800; text-decoration: underline; padding: 6px 0 2px !important; font-size: 12pt;
     }
-    .val-abnormal { font-weight: 900 !important; }
+    .sample-type-row td {
+      font-style: italic;
+      font-size: 11.5pt;
+      color: #1e293b;
+      padding: 2px 4px 12px !important; /* one line space below Primary Sample Type */
+    }
+    .val-bold { font-weight: 900 !important; }
+    .val-normal { font-weight: 400 !important; }
+
+    /* Interpretation Table — MAX 50% WIDTH */
+    .interp-table {
+      width: 50%; max-width: 50%; border-collapse: collapse; margin-top: 6px; font-size: 9.5pt;
+    }
+    .interp-table th, .interp-table td {
+      border: 1.2px solid #0ea5e9; padding: 3px 5px; text-align: left; font-size: 9.5pt; line-height: 1.25;
+    }
+    .interp-table th { background: #e0f2fe; font-weight: 700; }
+
     .report-note-box {
-      margin-top: 5px;
-      padding: 6px 8px;
-      border: 1.5px solid #004b73;
-      background: #f8fafc;
-      font-size: 10px;
-      line-height: 1.32;
-      white-space: pre-wrap;
+      margin-top: 6px; padding: 5px 8px; border: 1.5px solid #38bdf8;
+      background: #f0f9ff; font-size: 9.5pt; line-height: 1.3; white-space: pre-wrap;
     }
     .note-red-title { color: #c1121f; font-weight: 800; text-transform: uppercase; }
 
-    /* Bottom Wrap: End of report + QR left + Lab Technician right */
+    /* Bottom Wrap */
     .report-bottom-wrap { margin-top: auto; padding-top: 6px; }
-    .end-of-report {
-      text-align: center; font-weight: 700; margin: 4px 0 6px; letter-spacing: 0.4px; font-size: 11px;
-    }
-    .sig-qr-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: flex-end;
-      padding: 2px 4px 6px;
-    }
-    .qr-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-    }
+    .end-of-report { text-align: center; font-weight: 700; margin: 4px 0 6px; letter-spacing: 0.4px; font-size: 11.5pt; }
+    .sig-qr-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 2px 4px 6px; }
+    .qr-box { display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .qr-box canvas, .qr-box img { width: 64px !important; height: 64px !important; }
-    .qr-caption { font-size: 8.5px; color: #334155; font-weight: 600; }
+    .qr-caption { font-size: 8pt; color: #334155; font-weight: 600; }
     .sig-box {
-      text-align: center;
-      min-width: 140px;
-      padding-top: 28px;
-      border-top: 1.2px solid #000;
-      font-size: 11px;
-      font-weight: 800;
-      color: #000;
+      text-align: center; min-width: 140px; padding-top: 28px;
+      border-top: 1.2px solid #000; font-size: 11pt; font-weight: 800; color: #000;
     }
     .report-footer {
-      border-top: 3px solid #004b73; padding-top: 4px;
-      display: flex; justify-content: space-between; align-items: center;
-      font-size: 10.5px; font-weight: 700; color: #003856;
+      border-top: 3px solid #38bdf8; padding-top: 4px;
+      display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+      font-size: 10pt; font-weight: 700; color: #0284c7;
     }
-    .page-no { text-align: center; font-size: 10px; color: #334155; font-weight: 700; }
+    .report-footer .page-no { text-align: center; color: #000; font-weight: 700; }
+    .report-footer .foot-right { text-align: right; }
 
     /* Mobile QR View Screen */
-    #mobile-report-view {
-      max-width: 820px; margin: 12px auto; padding: 10px;
-    }
+    #mobile-report-view { max-width: 820px; margin: 12px auto; padding: 10px; }
 
-    /* Modal for Test Preview */
+    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55);
       display: flex; align-items: flex-start; justify-content: center;
@@ -306,7 +297,7 @@
     }
     .modal-box { background: #fff; border-radius: 10px; padding: 16px; max-width: 900px; width: 100%; }
 
-    /* Narrow A4 Print Media */
+    /* Print */
     @page { size: A4; margin: 4mm; }
     @media print {
       body { background: #fff; }
@@ -314,16 +305,16 @@
       .container { max-width: 100%; margin: 0; padding: 0; }
       .card { border: none; padding: 0; margin: 0; box-shadow: none; }
       #report-preview-pages { gap: 0; display: block; }
-      .report-sheet { border: 4px solid #004b73; width: 100%; height: 288mm; margin: 0; padding: 10px 14px; }
+      .report-sheet { border: 4px solid #38bdf8; width: 100%; height: 288mm; margin: 0; padding: 10px 14px; }
     }
   </style>
 </head>
 <body>
 
-<!-- ==================== MOBILE QR VIEW (WHEN SCANNED) ==================== -->
+<!-- ==================== MOBILE QR VIEW (NO LOGIN) ==================== -->
 <div id="mobile-report-view" class="hidden">
   <div class="no-print" style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-    <h3 style="margin:0; color:var(--blue-dark);">Patient Report</h3>
+    <h3 style="margin:0; color:var(--sky-dark);">Patient Report</h3>
     <button class="btn btn-sm" onclick="window.print()">Print / Save PDF</button>
   </div>
   <div id="mobile-report-pages"></div>
@@ -333,7 +324,7 @@
 <div id="login-screen">
   <div class="login-card">
     <img src="logo.jpg" alt="Durga Lab Logo" class="brand-logo-img dynamic-logo" onerror="this.style.display='none'" />
-    <div style="margin:8px 0 2px; display:flex; justify-content:center; align-items:center;">
+    <div style="margin:8px 0 2px; display:flex; justify-content:center; align-items:center;" class="dynamic-lab-name-wrap">
       <span class="lab-name-text dynamic-lab-name">దుర్గ ల్యాబ్</span>
     </div>
     <p class="eng-sub dynamic-lab-sub">Durga Lab Pathology Software</p>
@@ -350,10 +341,9 @@
 
 <!-- ==================== MAIN APP ==================== -->
 <div id="main-app" class="hidden">
-  <!-- Header -->
   <header class="app-header">
     <div class="hdr-left">
-      <div class="lab-name-text dynamic-lab-name">దుర్గ ల్యాబ్</div>
+      <div class="dynamic-lab-name-wrap"><span class="lab-name-text dynamic-lab-name">దుర్గ ల్యాబ్</span></div>
       <div class="eng-name dynamic-lab-sub">Durga Lab</div>
     </div>
     <div class="hdr-center">
@@ -369,7 +359,6 @@
     </div>
   </header>
 
-  <!-- Navigation Order: Home, Account, Bill & Report, Referrals, Finance -->
   <nav class="home-nav">
     <button class="nav-btn active" onclick="showSection('home', this)">Home</button>
     <button class="nav-btn" onclick="showSection('account', this)">Account</button>
@@ -385,10 +374,14 @@
     <!-- ==================== HOME PAGE ==================== -->
     <section id="sec-home">
       <div class="card home-center-wrap">
-        <h2 style="margin-bottom:4px;">Welcome to <span class="dynamic-lab-name">దుర్గ ల్యాబ్</span></h2>
+        <div class="dynamic-lab-name-wrap" style="margin-bottom:4px;">
+          <span class="lab-name-text dynamic-lab-name">దుర్గ ల్యాబ్</span>
+        </div>
         <p style="color:var(--muted); margin-top:0;">Tap the box below to upload or change your lab logo from storage.</p>
 
         <input type="file" id="logo-file-input" accept="image/*" class="hidden" onchange="handleLogoUpload(event)" />
+        <input type="file" id="lab-name-file-input" accept="image/*" class="hidden" onchange="handleLabNameImageUpload(event)" />
+
         <div class="logo-upload-box" onclick="document.getElementById('logo-file-input').click()">
           <img id="home-logo-preview" src="logo.jpg" alt="Upload Logo" class="dynamic-logo" onerror="this.style.display='none'" />
           <div class="logo-upload-hint">Tap to Upload Logo</div>
@@ -417,17 +410,22 @@
         <h3>Lab Name & Logo Settings</h3>
         <div class="grid-2">
           <div>
-            <label>Lab Name (Main Heading — e.g. దుర్గ ల్యాబ్)</label>
+            <label>Lab Name (Text Fallback — e.g. దుర్గ ల్యాబ్)</label>
             <input type="text" id="acc-lab-name" placeholder="దుర్గ ల్యాబ్" />
             <label>Lab Subtitle (English — e.g. Durga Lab)</label>
             <input type="text" id="acc-lab-sub" placeholder="Durga Lab" />
-            <button class="btn btn-success" onclick="saveLabInfo()">Save Lab Name</button>
+            <button class="btn btn-success" onclick="saveLabInfo()">Save Lab Name Text</button>
           </div>
           <div>
-            <label>Lab Logo (Top-left inside blue margin on reports)</label>
-            <div style="display:flex; align-items:center; gap:12px; margin-top:6px;">
+            <label>Upload Lab Logo Image (Used in Header, Report & Watermark)</label>
+            <div style="display:flex; align-items:center; gap:10px; margin-bottom:14px;">
               <img src="logo.jpg" alt="Logo Preview" class="brand-logo-img dynamic-logo" style="border:1px solid var(--border); padding:4px; border-radius:6px;" onerror="this.style.display='none'" />
               <button class="btn btn-outline" onclick="document.getElementById('logo-file-input').click()">Choose Logo Image</button>
+            </div>
+            <label>Upload Lab Name Image (Exact curves shown on Home & Reports)</label>
+            <div style="display:flex; align-items:center; gap:10px;">
+              <button class="btn btn-outline" onclick="document.getElementById('lab-name-file-input').click()">Choose Lab Name Image</button>
+              <button class="btn btn-danger btn-sm" onclick="clearLabNameImage()">Use Text</button>
             </div>
           </div>
         </div>
@@ -454,12 +452,26 @@
       <div id="sub-tests" class="card hidden">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
           <h3 id="test-form-title" style="margin:0;">Add New Test</h3>
-          <button class="btn btn-outline btn-sm" onclick="reloadUploadedTests()">Load All Latest Uploaded Tests</button>
+          <button class="btn btn-outline btn-sm" onclick="reloadUploadedTests()">Load All Latest Tests</button>
         </div>
         <input type="hidden" id="edit-test-index" value="-1" />
-        <div class="grid-2" style="margin-top:10px;">
+        <div class="grid-3" style="margin-top:10px;">
+          <div>
+            <label>Category</label>
+            <select id="new-test-cat">
+              <option value="HEMATOLOGY">HEMATOLOGY</option>
+              <option value="CLINICAL BIO CHEMISTRY">CLINICAL BIO CHEMISTRY</option>
+              <option value="SEROLOGY & IMMUNOLOGY">SEROLOGY & IMMUNOLOGY</option>
+              <option value="CLINICAL PATHOLOGY">CLINICAL PATHOLOGY</option>
+              <option value="MICROBIOLOGY">MICROBIOLOGY</option>
+            </select>
+          </div>
           <div><label>Test Name</label><input id="new-test-name" placeholder="e.g. LIVER FUNCTION TEST" /></div>
           <div><label>Price (₹)</label><input type="number" id="new-test-price" value="150" /></div>
+        </div>
+        <div style="max-width:340px;">
+          <label>Primary Sample Type (Not included in test selection)</label>
+          <input id="new-test-sample" placeholder="e.g. Serum / Whole Blood / EDTA Whole Blood" />
         </div>
         <label>Parameters (one per line: <code>Name | Units | Reference Range | Method | Default</code>)</label>
         <textarea id="new-test-params" placeholder="S Bilirubin Total | mg/dL | 0.1-1.2 | DCA | "></textarea>
@@ -495,18 +507,11 @@
         <button class="sub-tab" onclick="showSub('bill-report', 'all-reports', this)">All Reports</button>
       </div>
 
-      <!-- New Bill -->
       <div id="sub-new-bill" class="card">
         <h2>New Bill</h2>
         <div class="grid-3">
-          <div>
-            <label>Bill No (Auto)</label>
-            <input type="text" id="bill-no" readonly />
-          </div>
-          <div>
-            <label>Patient Name</label>
-            <input type="text" id="bill-patient" class="upper-input" placeholder="ENTER PATIENT NAME" />
-          </div>
+          <div><label>Bill No (Auto)</label><input type="text" id="bill-no" readonly /></div>
+          <div><label>Patient Name</label><input type="text" id="bill-patient" class="upper-input" placeholder="ENTER PATIENT NAME" /></div>
           <div>
             <label>Age (Years) / Gender</label>
             <div style="display:flex; gap:6px;">
@@ -519,19 +524,13 @@
             </div>
           </div>
         </div>
-
         <div class="grid-2">
-          <div>
-            <label>Referred by Dr</label>
-            <select id="bill-doctor"></select>
-          </div>
-          <div>
-            <label>Total Price (₹) — editable for discount</label>
-            <input type="number" id="bill-price" value="0" />
-          </div>
+          <div><label>Referred by Dr</label><select id="bill-doctor"></select></div>
+          <div><label>Total Price (₹) — editable for discount</label><input type="number" id="bill-price" value="0" /></div>
         </div>
 
-        <label>Select Tests</label>
+        <label>Search & Select Whole Tests or Individual Parameters</label>
+        <input type="text" id="test-search-input" placeholder="Search test or parameter (e.g. CBC, Platelets, RBC, Bilirubin)..." oninput="renderTestPicker()" />
         <div class="test-picker" id="bill-test-picker"></div>
 
         <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -540,27 +539,12 @@
         </div>
       </div>
 
-      <!-- New Report -->
       <div id="sub-new-report" class="card hidden">
         <div class="no-print">
           <h2>New Report</h2>
-          <div class="grid-3">
-            <div>
-              <label>Sample Collection Date</label>
-              <input type="date" id="rep-sample-date" onchange="renderReportPreview()" />
-            </div>
-            <div>
-              <label>Report Issuing Date</label>
-              <input type="date" id="rep-issue-date" onchange="renderReportPreview()" />
-            </div>
-            <div>
-              <label>Semen Analysis Age Group (if selected)</label>
-              <select id="semen-age-group" onchange="applySemenPreset()">
-                <option value="20-28">20 to 28 Years</option>
-                <option value="29-33">29 to 33 Years</option>
-                <option value="34+">34 & Above</option>
-              </select>
-            </div>
+          <div class="grid-2">
+            <div><label>Sample Collection Date</label><input type="date" id="rep-sample-date" onchange="renderReportPreview()" /></div>
+            <div><label>Report Issuing Date</label><input type="date" id="rep-issue-date" onchange="renderReportPreview()" /></div>
           </div>
           <div id="report-entry-form"></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin:14px 0;">
@@ -570,27 +554,15 @@
           </div>
           <hr style="margin:18px 0; border:1px solid var(--border);" />
         </div>
-
-        <!-- Multi-Page A4 Letterhead Preview / Print Area -->
         <div id="report-preview-pages"></div>
       </div>
 
-      <!-- All Reports -->
       <div id="sub-all-reports" class="card hidden">
         <h2>All Reports</h2>
         <div class="grid-3">
-          <div>
-            <label>Filter Year</label>
-            <select id="filter-rep-year" onchange="renderAllReports()"></select>
-          </div>
-          <div>
-            <label>Filter Month</label>
-            <select id="filter-rep-month" onchange="renderAllReports()"></select>
-          </div>
-          <div>
-            <label>Filter Date (Optional)</label>
-            <input type="date" id="filter-rep-date" onchange="renderAllReports()" />
-          </div>
+          <div><label>Filter Year</label><select id="filter-rep-year" onchange="renderAllReports()"></select></div>
+          <div><label>Filter Month</label><select id="filter-rep-month" onchange="renderAllReports()"></select></div>
+          <div><label>Filter Date (Optional)</label><input type="date" id="filter-rep-date" onchange="renderAllReports()" /></div>
         </div>
         <div id="all-reports-list"></div>
       </div>
@@ -604,21 +576,9 @@
           <button class="btn no-print" onclick="window.print()">Print Referral Report</button>
         </div>
         <div class="grid-3 no-print">
-          <div>
-            <label>View Mode</label>
-            <select id="ref-mode" onchange="renderReferrals()">
-              <option value="month">Month Wise</option>
-              <option value="year">Year Wise</option>
-            </select>
-          </div>
-          <div>
-            <label>Year</label>
-            <select id="ref-year" onchange="renderReferrals()"></select>
-          </div>
-          <div>
-            <label>Month</label>
-            <select id="ref-month" onchange="renderReferrals()"></select>
-          </div>
+          <div><label>View Mode</label><select id="ref-mode" onchange="renderReferrals()"><option value="month">Month Wise</option><option value="year">Year Wise</option></select></div>
+          <div><label>Year</label><select id="ref-year" onchange="renderReferrals()"></select></div>
+          <div><label>Month</label><select id="ref-month" onchange="renderReferrals()"></select></div>
         </div>
         <div id="referrals-output"></div>
       </div>
@@ -631,12 +591,7 @@
         <button class="sub-tab" onclick="showSub('finance', 'expense', this)">Expense</button>
         <button class="sub-tab" onclick="showSub('finance', 'balance', this)">Balance Sheet</button>
       </div>
-
-      <div id="sub-collection" class="card">
-        <h3>Collection Summary</h3>
-        <div class="grid-3" id="collection-stats"></div>
-      </div>
-
+      <div id="sub-collection" class="card"><h3>Collection Summary</h3><div class="grid-3" id="collection-stats"></div></div>
       <div id="sub-expense" class="card hidden">
         <h3>Monthly Expense Entry</h3>
         <div class="grid-2" style="max-width:420px;">
@@ -652,7 +607,6 @@
         </div>
         <button class="btn btn-success" onclick="saveExpenses()">Save Monthly Expenses</button>
       </div>
-
       <div id="sub-balance" class="card hidden">
         <h3>Balance Sheet (Collection − Expense = Balance)</h3>
         <div class="grid-2" style="max-width:420px;">
@@ -670,7 +624,7 @@
 <div id="preview-modal" class="modal-backdrop hidden" onclick="if(event.target===this) closePreviewModal()">
   <div class="modal-box">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <h3 style="margin:0; color:var(--blue-dark);">Test Report Preview</h3>
+      <h3 style="margin:0; color:var(--sky-dark);">Test Report Preview</h3>
       <button class="btn btn-danger btn-sm" onclick="closePreviewModal()">Close</button>
     </div>
     <div id="preview-modal-body" class="report-sheet" style="height:auto; min-height:600px;"></div>
@@ -683,7 +637,6 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 
 <script>
-  // ==================== FIREBASE CONNECTION (durgalab-421fb) ====================
   const firebaseConfig = {
     databaseURL: "https://durgalab-421fb-default-rtdb.asia-southeast1.firebasedatabase.app",
     projectId: "durgalab-421fb"
@@ -702,11 +655,11 @@
     badge.className = "sync-badge" + (online ? "" : " offline");
   }
 
-  // ==================== ALL UPLOADED TESTS (NO CATEGORY TAGS) ====================
-  const TESTS_VERSION = 6;
+  // ==================== DEFAULT TESTS WITH CATEGORIES & PRIMARY SAMPLE TYPE SEPARATED ====================
+  const TESTS_VERSION = 8;
   const DEFAULT_TESTS = [
     {
-      id: "bilirubin", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
+      id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
       params: [
         { name: "S Bilirubin Total", units: "mg/dL", range: "0.1 – 1.2 mg/dL", method: "DCA" },
         { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0 – 0.3 mg/dL", method: "DCA" },
@@ -714,118 +667,123 @@
       ], note: ""
     },
     {
-      id: "bg", name: "BLOOD GROUPING & Rh-TYPE", price: 60,
+      id: "bg", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "BLOOD GROUPING & Rh-TYPE", price: 60,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Whole Blood" },
         { name: "Blood Grouping", units: "", range: "", method: "" },
         { name: "Rh-Type", units: "", range: "", method: "" }
       ], note: ""
     },
     {
-      id: "fbs_ppbs", name: "BLOOD SUGAR", price: 80,
+      id: "fbs_ppbs", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "BLOOD SUGAR", price: 80,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
         { name: "Fasting Blood Sugar", units: "mg/dL", range: "70 – 110 mg/dL", method: "Trinder's" },
         { name: "Post Prandial Blood Sugar", units: "mg/dL", range: "80 – 160 mg/dL", method: "Trinder's" }
       ], note: ""
     },
     {
-      id: "cbc", name: "CBC (COMPLETE BLOOD COUNT)", price: 250,
+      id: "cbc", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "CBC (COMPLETE BLOOD COUNT)", price: 250,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Whole Blood" },
         { name: "Haemoglobin", units: "gms", range: "Male: 13.5 – 17.0 gms | Female: 12.0 – 15 gms", method: "" },
-        { name: "WBC count", units: "cells/ µL", range: "4,000-11,000 cells/ µL", method: "" },
-        { name: "RBC count", units: "M/ µL", range: "4.5-5.5 M/ µL", method: "" },
+        { name: "WBC count", units: "cells/µL", range: "4,000-11,000 cells/µL", method: "" },
+        { name: "RBC count", units: "M/µL", range: "4.5-5.5 M/µL", method: "" },
         { name: "HCT", units: "%", range: "Female: 36 – 48 | Male: 40 – 52", method: "" },
         { name: "MCV", units: "fL", range: "80 – 100 fl", method: "" },
         { name: "MCH", units: "pg", range: "27 – 33 pg", method: "" },
         { name: "MCHC", units: "g/dL", range: "31 – 36 g/dL", method: "" },
         { name: "RDW-CV", units: "%", range: "11.5 – 14.5 %", method: "" },
         { name: "RDW-SD", units: "fL", range: "37.0 – 54.0 fL", method: "" },
-        { name: "Platelet count", units: "Lakhs/ µL", range: "1.5 – 4.5 Lakhs/ µL", method: "" },
+        { name: "Platelet count", units: "Lakhs/µL", range: "1.5 – 4.5 Lakhs/µL", method: "" },
         { name: "MPV", units: "fL", range: "7.5 – 11.5 fL", method: "" },
         { name: "PDW", units: "%", range: "10.0 – 17.0 %", method: "" },
-        { name: "Neutrophils", units: "%", range: "50 – 70 %", method: "Differential count" },
-        { name: "Lymphocytes", units: "%", range: "20 – 40 %", method: "Differential count" },
-        { name: "Eosinophils", units: "%", range: "01 – 05 %", method: "Differential count" },
-        { name: "Monocytes", units: "%", range: "02 – 08 %", method: "Differential count" },
-        { name: "Basophils", units: "%", range: "00 – 01 %", method: "Differential count" }
+        { name: "Neutrophils", units: "%", range: "50 – 70 %", method: "Differential" },
+        { name: "Lymphocytes", units: "%", range: "20 – 40 %", method: "Differential" },
+        { name: "Eosinophils", units: "%", range: "01 – 05 %", method: "Differential" },
+        { name: "Monocytes", units: "%", range: "02 – 08 %", method: "Differential" },
+        { name: "Basophils", units: "%", range: "00 – 01 %", method: "Differential" }
       ], note: ""
     },
     {
-      id: "chikungunya", name: "CHIKUNGUNYA", price: 250,
+      id: "chikungunya", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "CHIKUNGUNYA", price: 250,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" },
-        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" }
+        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
+        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
       ],
-      note: "INTERPRETATION:\nIgM - / IgG - : No infection\nIgM - / IgG + : Past infection\nIgM + / IgG - : Acute or recent infection\nIgM + / IgG + : Recent or past infection\nNOTE:\nRapid card test is just a screening test. Confirm with PCR or ELISA."
+      interpTable: [
+        ["RESULT", "INTERPRETATION"],
+        ["IgM - / IgG -", "No infection"],
+        ["IgM - / IgG +", "Past infection"],
+        ["IgM + / IgG -", "Acute or recent infection"],
+        ["IgM + / IgG +", "Recent or past infection"]
+      ],
+      note: "NOTE: Rapid card test is just a screening test. Confirm with PCR or ELISA."
     },
     {
-      id: "crp", name: "C-REACTIVE PROTEIN", price: 200,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "C-REACTIVE PROTEIN", units: "mg/L", range: "0.0 - 5.0 mg/L", method: "IMMUNOTURBIDIMETRIC METHOD" }
-      ],
-      note: "NOTE:\nC-reactive protein (CRP) is an acute phase protein produced by the liver in response to inflammation. Normal CRP levels are usually less than 1 mg/L. Elevated CRP levels are seen in bacterial infections, autoimmune disorders, and other inflammatory conditions."
+      id: "crp", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "C-REACTIVE PROTEIN", price: 200,
+      params: [{ name: "C-REACTIVE PROTEIN", units: "mg/L", range: "0.0 - 5.0 mg/L", method: "IMMUNOTURBIDIMETRIC" }],
+      note: "NOTE: CRP is an acute phase protein produced by the liver in response to inflammation."
     },
     {
-      id: "dengue", name: "DENGUE ANTIBODIES", price: 450,
+      id: "dengue", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "DENGUE ANTIBODIES", price: 450,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "NS1 (Non-Structural Protein 1)", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" },
-        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" },
-        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC METHOD" }
+        { name: "NS1 (Non-Structural Protein 1)", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
+        { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
+        { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
       ],
-      note: "INTERPRETATION:\nNS1-/IgM-/IgG- : No dengue infection / very early stage\nNS1+/IgM-/IgG- : Early acute dengue infection\nNS1+/IgM+/IgG- : Acute dengue infection (early phase)\nNS1-/IgM+/IgG- : Recent primary dengue infection\nNS1-/IgM+/IgG+ : Secondary dengue infection\nNS1-/IgM-/IgG+ : Past dengue infection\nNS1+/IgM-/IgG+ : Early secondary dengue infection\nNS1+/IgM+/IgG+ : Active secondary dengue infection\nNOTE:\nConfirmation by ELISA or PCR is recommended."
+      interpTable: [
+        ["NS1 / IgM / IgG", "Interpretation"],
+        ["Neg / Neg / Neg", "No dengue infection"],
+        ["Pos / Neg / Neg", "Early acute dengue"],
+        ["Pos / Pos / Neg", "Acute dengue (early)"],
+        ["Neg / Pos / Neg", "Recent primary dengue"],
+        ["Neg / Pos / Pos", "Secondary dengue"],
+        ["Neg / Neg / Pos", "Past dengue"],
+        ["Pos / Pos / Pos", "Active secondary dengue"]
+      ],
+      note: "NOTE: Confirmation by ELISA or PCR is recommended."
     },
     {
-      id: "electrolytes", name: "SERUM ELECTROLYTES", price: 300,
+      id: "electrolytes", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "SERUM ELECTROLYTES", price: 300,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
         { name: "Sodium", units: "mmol/L", range: "135 – 145 mmol/L", method: "colorimetric" },
         { name: "Potassium", units: "mEq/L", range: "3.5 – 5.1 mEq/L", method: "Colorimetric" },
         { name: "Chlorides", units: "mEq/L", range: "98 – 107 mEq/L", method: "MTC" }
       ], note: ""
     },
     {
-      id: "esr", name: "ESR (WESTERGREN)", price: 80,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "EDTA WHOLE BLOOD" },
-        { name: "ESR (WESTERGREN)", units: "mm / hour", range: "Male: 0-15 | Female: 0-20 mm/hour", method: "erythrocyte sedimentation rate" }
-      ],
-      note: "NOTE:\nESR is a non-specific test used to detect inflammation in the body. Very high (>100) ESR is found in autoimmune disease, malignancy, acute post-trauma, and serious infection."
+      id: "esr", category: "HEMATOLOGY", sampleType: "EDTA Whole Blood", name: "ESR (WESTERGREN)", price: 80,
+      params: [{ name: "ESR (WESTERGREN)", units: "mm/hour", range: "Male: 0-15 | Female: 0-20 mm/hour", method: "Westergren" }],
+      note: "NOTE: Very high (>100) ESR is seen in autoimmune disease, malignancy, or serious infection."
     },
     {
-      id: "hb", name: "HAEMOGLOBIN", price: 60,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Whole Blood" },
-        { name: "Haemoglobin", units: "gms", range: "Male: 13.5 – 16.0 gms | Female: 11.5 – 15 gms", method: "" }
-      ], note: ""
+      id: "hb", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "HAEMOGLOBIN", price: 60,
+      params: [{ name: "Haemoglobin", units: "gms", range: "Male: 13.5 – 16.0 gms | Female: 11.5 – 15 gms", method: "" }], note: ""
     },
     {
-      id: "hba1c", name: "HbA1C ; GLYCOSYLATED HEMOGLOBIN", price: 450,
+      id: "hba1c", category: "CLINICAL BIO CHEMISTRY", sampleType: "EDTA Whole Blood", name: "HbA1C ; GLYCOSYLATED HEMOGLOBIN", price: 450,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "EDTA WHOLE BLOOD" },
         { name: "Glycosylated Hb (HbA1C)", units: "%", range: "4.0–5.6 Normal | 5.7–6.4 Prediabetes | >=6.5 Diabetes", method: "HPLC" },
         { name: "Estimated Average Glucose", units: "mg/dL", range: "", method: "Calculated" }
       ],
-      note: "INTERPRETATION:\nGood Control: Below 6.5 %\nFairly Good Control: 6.5 – 7.9 %\nPoor Control: >= 8.0 %"
+      interpTable: [
+        ["Status", "HbA1C"],
+        ["Good Control", "Below 6.5 %"],
+        ["Fairly Good", "6.5 – 7.9 %"],
+        ["Poor Control", ">= 8.0 %"]
+      ], note: ""
     },
     {
-      id: "viral", name: "HIV, HBsAg, HCV, VDRL", price: 400,
+      id: "viral", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "HIV, HBsAg, HCV, VDRL", price: 400,
       params: [
         { name: "HIV", units: "", range: "", method: "RAPID KIT" },
         { name: "HBsAg", units: "", range: "", method: "RAPID KIT" },
         { name: "HCV (Anti – HCV)", units: "", range: "", method: "RAPID KIT" },
         { name: "VDRL / SYPHILIS", units: "", range: "", method: "RAPID KIT" }
       ],
-      note: "INTERPRETATION:\nHIV: Non-reactive/Negative – No detectable antibodies/antigen.\nHBsAg: Non-reactive/Negative – No evidence of current HBV infection.\nHCV (Anti-HCV): Non-reactive/Negative – No detectable antibodies to HCV.\nVDRL/SYPHILIS: Non-reactive/Negative – No serological evidence of syphilis."
+      note: "NOTE: Reactive results require confirmatory testing."
     },
     {
-      id: "lipid", name: "LIPID PROFILE", price: 400,
+      id: "lipid", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIPID PROFILE", price: 400,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
         { name: "Total Cholesterol", units: "mg/dL", range: "< 200 mg/dL", method: "Trinder's" },
         { name: "Triglycerides", units: "mg/dL", range: "10 – 150 mg/dL", method: "GPO Trinder's" },
         { name: "HDL Cholesterol", units: "mg/dL", range: "40 - 60 mg/dL", method: "Enzymatic" },
@@ -836,187 +794,177 @@
       ], note: ""
     },
     {
-      id: "lft", name: "LIVER FUNCTION TEST", price: 450,
+      id: "lft", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST", price: 450,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
         { name: "S Bilirubin Total", units: "mg/dL", range: "0.1 – 1.2 mg/dL", method: "DCA" },
         { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0 – 0.3 mg/dL", method: "DCA" },
         { name: "S Bilirubin Indirect", units: "mg/dL", range: "0.2 – 0.7 mg/dL", method: "calculated" },
         { name: "Total Proteins", units: "g/dL", range: "5.7 – 8.0 g/dL", method: "Biuret" },
-        { name: "Albumin", units: "g/dL", range: "3.5 – 5.0 g/dL", method: "Bromocresol Green Dye" },
+        { name: "Albumin", units: "g/dL", range: "3.5 – 5.0 g/dL", method: "BCG" },
         { name: "Globulin", units: "g/dL", range: "2.0 – 3.5 g/dL", method: "calculated" },
         { name: "A/G Ratio", units: "", range: "1.1 – 2.1", method: "calculated" },
-        { name: "SGOT", units: "U/L", range: "Infant: 15–60 | Adult: 05–40 U/L", method: "IFCC, Kinetic – UV" },
-        { name: "SGPT", units: "U/L", range: "Male: 07–56 | Female: 07–40 U/L", method: "IFCC, Kinetic – UV" },
+        { name: "SGOT", units: "U/L", range: "Infant: 15–60 | Adult: 05–40 U/L", method: "IFCC" },
+        { name: "SGPT", units: "U/L", range: "Male: 07–56 | Female: 07–40 U/L", method: "IFCC" },
         { name: "SGOT / SGPT RATIO", units: "ratio", range: "0.7 – 1.4", method: "calculated" },
-        { name: "Alkaline Phosphatase", units: "U/L", range: "Male: 44–144 | Female: 40–140 U/L", method: "IFCC, Kinetic - pNPP" }
+        { name: "Alkaline Phosphatase", units: "U/L", range: "Male: 44–144 | Female: 40–140 U/L", method: "pNPP" }
       ], note: ""
     },
     {
-      id: "ogtt", name: "ORAL GLUCOSE TOLERANCE TEST (OGTT)", price: 250,
+      id: "ogtt", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "ORAL GLUCOSE TOLERANCE TEST (OGTT)", price: 250,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
         { name: "FASTING", units: "mg/dL", range: "< 100", method: "" },
         { name: "1 HOUR", units: "mg/dL", range: "< 190", method: "" },
         { name: "2 HOURS", units: "mg/dL", range: "< 150", method: "" }
       ],
-      note: "NOTE:\nNormal: Fasting 70-100 | Post 75g 70-140\nImpaired fasting glucose: Fasting 101-125 | Post 75g 70-140\nImpaired Glucose tolerance: Fasting 70-100 | Post 75g 141-199\nPre-Diabetes: Fasting 101-125 | Post 75g 141-199\nDiabetes mellitus: Fasting >126 | Post 75g >200"
-    },
-    {
-      id: "rf", name: "RHEUMATOID FACTOR QUANTITATIVE", price: 250,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "RHEUMATOID FACTOR QUANTITATIVE", units: "IU/mL", range: "0 - 14", method: "Turbi Latex" }
-      ],
-      note: "NOTE:\nMost patients with rheumatoid arthritis and Sjögren's syndrome have elevated levels of RF."
-    },
-    {
-      id: "rbs", name: "RANDOM BLOOD SUGAR", price: 50,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "RANDOM BLOOD SUGAR", units: "mg/dL", range: "80 – 140 mg/dL", method: "Trinder's" }
+      interpTable: [
+        ["STATUS", "Fasting", "Post 75g"],
+        ["Normal", "70-100", "70-140"],
+        ["Pre-Diabetes", "101-125", "141-199"],
+        ["Diabetes", ">126", ">200"]
       ], note: ""
     },
     {
-      id: "rft", name: "RENAL FUNCTION TEST", price: 350,
+      id: "rf", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "RHEUMATOID FACTOR QUANTITATIVE", price: 250,
+      params: [{ name: "RHEUMATOID FACTOR", units: "IU/mL", range: "0 - 14", method: "Turbi Latex" }],
+      note: "NOTE: Elevated RF is commonly seen in rheumatoid arthritis and Sjögren's syndrome."
+    },
+    {
+      id: "rbs", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "RANDOM BLOOD SUGAR", price: 50,
+      params: [{ name: "RANDOM BLOOD SUGAR", units: "mg/dL", range: "80 – 140 mg/dL", method: "Trinder's" }], note: ""
+    },
+    {
+      id: "rft", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "RENAL FUNCTION TEST", price: 350,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
         { name: "S Urea", units: "mg/dL", range: "19 – 43", method: "Urease – GLDH" },
         { name: "BUN (Blood Urea Nitrogen)", units: "mg/dL", range: "9 – 20", method: "calculated" },
         { name: "S Creatinine", units: "mg/dL", range: "Male: 0.8–1.3 | Female: 0.6–1.1 mg/dL", method: "Jaffe's" },
-        { name: "S Uric Acid", units: "mg/dL", range: "Male: 3.4–7.0 | Female: 2.4–5.7 mg/dL", method: "Urease – Trinder" },
+        { name: "S Uric Acid", units: "mg/dL", range: "Male: 3.4–7.0 | Female: 2.4–5.7 mg/dL", method: "Urease" },
         { name: "BUN / CREATININE RATIO", units: "mg/dL", range: "5 – 20", method: "calculated" },
-        { name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "O-Cresolphthalein Complexone - OCPC" }
+        { name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "OCPC" }
       ], note: ""
     },
     {
-      id: "calcium", name: "SERUM CALCIUM", price: 150,
-      params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
-        { name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "O-Cresolphthalein Complexone - OCPC" }
-      ], note: ""
+      id: "calcium", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "SERUM CALCIUM", price: 150,
+      params: [{ name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "OCPC" }], note: ""
     },
     {
-      id: "typhi", name: "SALMONELLA TYPHI (TYPHI DOT)", price: 200,
+      id: "typhi", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "SALMONELLA TYPHI (TYPHI DOT)", price: 200,
       params: [
         { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
         { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
       ],
-      note: "INTERPRETATION:\nPositive / Negative : Acute / recent infection\nPositive / Positive : Active (mid-stage) infection\nNegative / Positive : Past or late infection\nNegative / Negative : No typhoid infection (negative)"
-    },
-    {
-      id: "urine_routine", name: "URINE ROUTINE EXAMINATION", price: 100,
-      params: [
-        { name: "COLOUR", units: "", range: "PALE YELLOW", method: "PHYSICAL EXAMINATION" },
-        { name: "SPECIFIC GRAVITY", units: "", range: "1.005 – 1.020", method: "PHYSICAL EXAMINATION" },
-        { name: "pH", units: "", range: "5 - 7", method: "PHYSICAL EXAMINATION" },
-        { name: "BLOOD", units: "", range: "ABSENT", method: "PHYSICAL EXAMINATION" },
-        { name: "PROTEIN/ ALBUMIN", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
-        { name: "SUGAR/ GLUCOSE", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
-        { name: "KETONE BODIES", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
-        { name: "UROBILINOGEN", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
-        { name: "BILIRUBIN", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
-        { name: "NITRITE", units: "", range: "ABSENT", method: "CHEMICAL EXAMINATION" },
-        { name: "LEUKOCYTES", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
-        { name: "R.B.C (Red Blood Cells)", units: "/HPF", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
-        { name: "PUS CELLS", units: "/HPF", range: "0 - 5", method: "MICROSCOPIC EXAMINATION" },
-        { name: "EPITHELIAL CELLS", units: "/HPF", range: "0 - 4", method: "MICROSCOPIC EXAMINATION" },
-        { name: "CRYSTALS", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
-        { name: "BACTERIA", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" },
-        { name: "AMORPHOUS DEPOSITS", units: "", range: "ABSENT", method: "MICROSCOPIC EXAMINATION" }
+      interpTable: [
+        ["IgM / IgG", "Interpretation"],
+        ["Pos / Neg", "Acute / recent infection"],
+        ["Pos / Pos", "Active (mid-stage)"],
+        ["Neg / Pos", "Past or late infection"],
+        ["Neg / Neg", "No typhoid infection"]
       ], note: ""
     },
     {
-      id: "urine_glucose", name: "URINE GLUCOSE", price: 40,
+      id: "urine_routine", category: "CLINICAL PATHOLOGY", sampleType: "Urine", name: "URINE ROUTINE EXAMINATION", price: 100,
       params: [
-        { name: "PRIMARY SAMPLE TYPE", units: "", range: "", method: "", def: "URINE" },
+        { name: "COLOUR", units: "", range: "PALE YELLOW", method: "Physical" },
+        { name: "SPECIFIC GRAVITY", units: "", range: "1.005 – 1.020", method: "Physical" },
+        { name: "pH", units: "", range: "5 - 7", method: "Physical" },
+        { name: "BLOOD", units: "", range: "ABSENT", method: "Physical" },
+        { name: "PROTEIN/ ALBUMIN", units: "", range: "ABSENT", method: "Chemical" },
+        { name: "SUGAR/ GLUCOSE", units: "", range: "ABSENT", method: "Chemical" },
+        { name: "KETONE BODIES", units: "", range: "ABSENT", method: "Chemical" },
+        { name: "UROBILINOGEN", units: "", range: "ABSENT", method: "Chemical" },
+        { name: "BILIRUBIN", units: "", range: "ABSENT", method: "Chemical" },
+        { name: "NITRITE", units: "", range: "ABSENT", method: "Chemical" },
+        { name: "LEUKOCYTES", units: "", range: "ABSENT", method: "Microscopic" },
+        { name: "R.B.C", units: "/HPF", range: "ABSENT", method: "Microscopic" },
+        { name: "PUS CELLS", units: "/HPF", range: "0 - 5", method: "Microscopic" },
+        { name: "EPITHELIAL CELLS", units: "/HPF", range: "0 - 4", method: "Microscopic" },
+        { name: "CRYSTALS", units: "", range: "ABSENT", method: "Microscopic" },
+        { name: "BACTERIA", units: "", range: "ABSENT", method: "Microscopic" },
+        { name: "AMORPHOUS DEPOSITS", units: "", range: "ABSENT", method: "Microscopic" }
+      ], note: ""
+    },
+    {
+      id: "urine_glucose", category: "CLINICAL PATHOLOGY", sampleType: "Urine", name: "URINE GLUCOSE", price: 40,
+      params: [
         { name: "RANDOM URINE GLUCOSE (1)", units: "", range: "ABSENT", method: "" },
         { name: "RANDOM URINE GLUCOSE (2)", units: "", range: "ABSENT", method: "" }
       ], note: ""
     },
     {
-      id: "malaria", name: "Malaria Test (card method)", price: 150,
+      id: "malaria", category: "MICROBIOLOGY", sampleType: "Whole Blood", name: "Malaria Test (card method)", price: 150,
       params: [
         { name: "PLASMODIUM FALCIPARUM – PF", units: "", range: "", method: "" },
         { name: "PLASMODIUM VIVAX - PV", units: "", range: "", method: "" }
       ],
-      note: "NOTE:\nFour species of Plasmodium parasites are responsible for human malaria infections: P. falciparum, P. vivax, P. ovale, and P. malariae. Qualitative detection of P. falciparum HRP-2 and P. vivax pLDH in whole blood."
+      note: "NOTE: Qualitative detection of P. falciparum HRP-2 and P. vivax pLDH in whole blood."
     },
     {
-      id: "widal", name: "Widal Test", price: 100,
+      id: "widal", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "Widal Test", price: 100,
       params: [
-        { name: "Primary Sample Type", units: "", range: "", method: "", def: "Serum" },
         { name: "Salmonella Typhi - O", units: "dil", range: "", method: "", def: "1 : 160" },
         { name: "Salmonella Typhi - H", units: "dil", range: "", method: "", def: "1 : 80" },
         { name: "Salmonella Typhi - AH", units: "dil", range: "", method: "", def: "1 : 40" },
         { name: "Salmonella Typhi - BH", units: "dil", range: "", method: "", def: "1 : 20" }
       ], note: ""
-    },
-    {
-      id: "semen", name: "SEMEN ANALYSIS", price: 300,
-      params: [
-        { name: "Volume", units: "ml", range: "2 – 6 ml", method: "", def: "2 ml" },
-        { name: "Colour", units: "", range: "", method: "", def: "WHITE" },
-        { name: "Appearance", units: "", range: "", method: "", def: "OPALESCENT" },
-        { name: "Consistency", units: "", range: "", method: "", def: "VISCOUS" },
-        { name: "Liquefaction Time", units: "min", range: "15 – 30 min", method: "", def: "20" },
-        { name: "pH", units: "", range: "0 - > 7.2", method: "", def: "7.4" },
-        { name: "Grade A (Fast Progressive)", units: "%", range: "30 <", method: "Motility Grade", def: "20" },
-        { name: "Grade B (Slow Progressive)", units: "%", range: "", method: "Motility Grade", def: "25" },
-        { name: "Grade C (Non Progressive)", units: "%", range: "", method: "Motility Grade", def: "20" },
-        { name: "Grade D (Immotile)", units: "%", range: "", method: "Motility Grade", def: "35" },
-        { name: "Overall Motility (Grade A & B)", units: "%", range: "42 <", method: "Motility Grade", def: "45" },
-        { name: "Sperm Count", units: "millions/ml", range: "16 <", method: "", def: "21" },
-        { name: "Normal forms", units: "%", range: "", method: "Morphology", def: "50%" },
-        { name: "Atypical forms", units: "%", range: "", method: "Morphology", def: "50%" },
-        { name: "Pus Cells", units: "cells/Hpf", range: "0 – 1", method: "", def: "02" },
-        { name: "Epithelial Cells", units: "/Hpf", range: "0 - 2", method: "", def: "01" },
-        { name: "RBC", units: "", range: "", method: "", def: "ABSENT" }
-      ], note: ""
     }
   ];
 
-  const SEMEN_PRESETS = {
-    "20-28": { "Liquefaction Time": "20", "pH": "7.4", "Grade A (Fast Progressive)": "20", "Grade B (Slow Progressive)": "25", "Grade C (Non Progressive)": "20", "Grade D (Immotile)": "35", "Overall Motility (Grade A & B)": "45", "Sperm Count": "21", "Normal forms": "50%", "Atypical forms": "50%", "Pus Cells": "02", "Epithelial Cells": "01" },
-    "29-33": { "Liquefaction Time": "15", "pH": "7.6", "Grade A (Fast Progressive)": "20", "Grade B (Slow Progressive)": "15", "Grade C (Non Progressive)": "45", "Grade D (Immotile)": "20", "Overall Motility (Grade A & B)": "35", "Sperm Count": "18", "Normal forms": "40%", "Atypical forms": "60%", "Pus Cells": "01", "Epithelial Cells": "01" },
-    "34+":   { "Liquefaction Time": "20", "pH": "7.8", "Grade A (Fast Progressive)": "10", "Grade B (Slow Progressive)": "20", "Grade C (Non Progressive)": "20", "Grade D (Immotile)": "50", "Overall Motility (Grade A & B)": "30", "Sperm Count": "15", "Normal forms": "30%", "Atypical forms": "70%", "Pus Cells": "02", "Epithelial Cells": "01" }
-  };
-
-  // ==================== STATE (LOCAL + FIREBASE SYNC) ====================
-  const DB_KEY = "durga_lab_db_v6";
+  // ==================== STATE ====================
+  const DB_KEY = "durga_lab_db_v8";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
     labSub: "Durga Lab",
-    auth: { user: "admin", pass: "durga123" },
+    labNameImg: "",
     logoData: "",
+    auth: { user: "admin", pass: "durga123" },
     doctors: ["SELF", "DR. RAMESH", "DR. SURESH"],
     tests: DEFAULT_TESTS,
     reports: [],
     expenses: {}
   };
   let activeDraft = null;
+  let selectedParamsMap = {};
 
-  // Format Reference Range: split "Male: ... | Female: ..." onto separate lines
-  function formatRangeHtml(range) {
-    if (!range) return "";
-    return range.split("|").map(part => part.trim()).join("<br>");
+  function formatDateDDMMYYYY(isoDate) {
+    if (!isoDate) return "";
+    const parts = isoDate.split("-");
+    return parts.length === 3 ? `${parts[2]}-${parts[1]}-${parts[0]}` : isoDate;
   }
 
-  // Format Note / Interpretation Box with RED headings
+  function formatRangeHtml(range) {
+    if (!range) return "";
+    return range.split("|").map(p => p.trim()).join("<br>");
+  }
+
   function formatNoteHtml(note) {
     if (!note) return "";
-    const highlighted = note
-      .replace(/(INTERPRETATION\s*TABLE\s*:|INTERPRETATION\s*:|NOTE\s*:)/gi, match => `<span class="note-red-title">${match}</span>`);
+    const highlighted = note.replace(/(INTERPRETATION\s*:|NOTE\s*:)/gi, m => `<span class="note-red-title">${m}</span>`);
     return `<div class="report-note-box">${highlighted}</div>`;
   }
 
+  function formatInterpTableHtml(table) {
+    if (!table || !table.length) return "";
+    const rows = table.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("");
+    return `<div style="margin-top:5px;"><span class="note-red-title" style="font-size:9.5pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
+  }
+
+  function getValClass(val) {
+    const s = String(val || "").trim().toUpperCase();
+    if (s.includes("POSITIVE") || s.includes("REACTIVE") || s === "+") return "val-bold";
+    return "val-normal";
+  }
+
   function applyBrandingEverywhere() {
-    const src = db.logoData || "logo.jpg";
+    const logoSrc = db.logoData || "logo.jpg";
     const name = db.labName || "దుర్గ ల్యాబ్";
     const sub = db.labSub || "Durga Lab";
-    document.querySelectorAll(".dynamic-logo").forEach(img => { img.src = src; img.style.display = "inline-block"; });
-    document.querySelectorAll(".dynamic-lab-name").forEach(el => { el.textContent = name; });
+    document.querySelectorAll(".dynamic-logo").forEach(img => { img.src = logoSrc; img.style.display = "inline-block"; });
+    document.querySelectorAll(".dynamic-lab-name-wrap").forEach(w => {
+      w.innerHTML = db.labNameImg
+        ? `<img src="${db.labNameImg}" alt="${name}" class="brand-name-img" />`
+        : `<span class="lab-name-text dynamic-lab-name">${name}</span>`;
+    });
     document.querySelectorAll(".dynamic-lab-sub").forEach(el => { el.textContent = sub; });
     document.title = `${name} — ${sub} Pathology Software`;
     const nameInput = document.getElementById("acc-lab-name");
@@ -1029,48 +977,42 @@
     const name = document.getElementById("acc-lab-name").value.trim();
     const sub = document.getElementById("acc-lab-sub").value.trim();
     if (!name) return alert("Please enter a Lab Name.");
-    db.labName = name;
-    db.labSub = sub || name;
-    saveDB();
-    applyBrandingEverywhere();
-    renderReportPreview();
-    alert("Lab Name updated across Home page, Header, and Reports!");
+    db.labName = name; db.labSub = sub || name;
+    saveDB(); applyBrandingEverywhere(); renderReportPreview();
+    alert("Lab Name saved!");
   }
 
   function handleLogoUpload(event) {
-    const file = event.target.files[0];
-    if (!file) return;
+    const file = event.target.files[0]; if (!file) return;
     const reader = new FileReader();
-    reader.onload = e => {
-      db.logoData = e.target.result;
-      saveDB();
-      applyBrandingEverywhere();
-      renderReportPreview();
-      alert("Logo updated across the website and reports!");
-    };
+    reader.onload = e => { db.logoData = e.target.result; saveDB(); applyBrandingEverywhere(); renderReportPreview(); alert("Logo updated!"); };
     reader.readAsDataURL(file);
   }
 
+  function handleLabNameImageUpload(event) {
+    const file = event.target.files[0]; if (!file) return;
+    const reader = new FileReader();
+    reader.onload = e => { db.labNameImg = e.target.result; saveDB(); applyBrandingEverywhere(); renderReportPreview(); alert("Lab Name image updated!"); };
+    reader.readAsDataURL(file);
+  }
+
+  function clearLabNameImage() { db.labNameImg = ""; saveDB(); applyBrandingEverywhere(); renderReportPreview(); }
+
   function reloadUploadedTests() {
-    if (!confirm("Replace current test list with all 25 latest uploaded tests?")) return;
+    if (!confirm("Replace current test list with all latest tests?")) return;
     db.tests = JSON.parse(JSON.stringify(DEFAULT_TESTS));
     db.testsVersion = TESTS_VERSION;
-    saveDB();
-    refreshUI();
-    alert("All 25 latest uploaded tests loaded and synced!");
+    saveDB(); refreshUI(); alert("Latest tests loaded!");
   }
 
   function saveDB() {
     localStorage.setItem(DB_KEY, JSON.stringify(db));
     if (fbRef) {
       setSyncBadge(false, "Saving...");
-      fbRef.set(db)
-        .then(() => setSyncBadge(true, "Cloud Synced"))
-        .catch(() => setSyncBadge(false, "Offline Saved"));
+      fbRef.set(db).then(() => setSyncBadge(true, "Cloud Synced")).catch(() => setSyncBadge(false, "Offline Saved"));
     }
   }
 
-  // Check if URL was opened from scanning a patient QR code (?view=BILLNO)
   const urlParams = new URLSearchParams(window.location.search);
   const qrBillNo = urlParams.get("view");
 
@@ -1091,8 +1033,9 @@
           testsVersion: TESTS_VERSION,
           labName: remote.labName || "దుర్గ ల్యాబ్",
           labSub: remote.labSub || "Durga Lab",
-          auth: remote.auth || { user: "admin", pass: "durga123" },
+          labNameImg: remote.labNameImg || "",
           logoData: remote.logoData || "",
+          auth: remote.auth || { user: "admin", pass: "durga123" },
           doctors: remote.doctors || ["SELF"],
           tests: useNewTests ? DEFAULT_TESTS : (remote.tests || DEFAULT_TESTS),
           reports: remote.reports || [],
@@ -1107,9 +1050,7 @@
           return;
         }
         refreshUI();
-      } else {
-        fbRef.set(db);
-      }
+      } else { fbRef.set(db); }
       setSyncBadge(true, "Cloud Synced");
     }, () => { setSyncBadge(false, "Offline Mode"); });
   }
@@ -1117,31 +1058,20 @@
   function refreshUI() {
     if (document.getElementById("main-app").classList.contains("hidden")) return;
     document.getElementById("bill-no").value = generateBillNo();
-    renderDoctors();
-    renderTestPicker();
-    renderAccountTests();
-    renderPricesTable();
-    renderAllReports();
-    renderReferrals();
-    renderCollections();
+    renderDoctors(); renderTestPicker(); renderAccountTests(); renderPricesTable();
+    renderAllReports(); renderReferrals(); renderCollections();
   }
 
-  // ==================== CLOCK ====================
   function updateClock() {
     document.getElementById("live-clock").textContent = new Date().toLocaleString("en-IN", { dateStyle: "medium", timeStyle: "medium" });
   }
-  setInterval(updateClock, 1000);
-  updateClock();
-  applyBrandingEverywhere();
-  startFirebaseListener();
+  setInterval(updateClock, 1000); updateClock(); applyBrandingEverywhere(); startFirebaseListener();
 
-  // If QR opened offline with localStorage
   if (qrBillNo) {
     const localFound = (db.reports || []).find(r => r.billNo === qrBillNo);
     if (localFound) renderMobileQRReport(localFound);
   }
 
-  // ==================== AUTH ====================
   function handleLogin() {
     const u = document.getElementById("login-user").value.trim();
     const p = document.getElementById("login-pass").value;
@@ -1149,30 +1079,17 @@
       document.getElementById("login-screen").classList.add("hidden");
       document.getElementById("main-app").classList.remove("hidden");
       initApp();
-    } else {
-      alert("Invalid username or password!");
-    }
+    } else alert("Invalid username or password!");
   }
-  function handleLogout() {
-    document.getElementById("main-app").classList.add("hidden");
-    document.getElementById("login-screen").classList.remove("hidden");
-  }
+  function handleLogout() { document.getElementById("main-app").classList.add("hidden"); document.getElementById("login-screen").classList.remove("hidden"); }
   function changePassword() {
     const u = document.getElementById("acc-username").value.trim();
     const p = document.getElementById("acc-new-pass").value;
     if (!u || !p) return alert("Enter username and new password.");
-    db.auth = { user: u, pass: p };
-    saveDB();
-    alert("Password updated and synced!");
+    db.auth = { user: u, pass: p }; saveDB(); alert("Password updated!");
   }
-  function resetPassword() {
-    db.auth = { user: "admin", pass: "durga123" };
-    saveDB();
-    document.getElementById("acc-username").value = "admin";
-    alert("Password reset to admin / durga123.");
-  }
+  function resetPassword() { db.auth = { user: "admin", pass: "durga123" }; saveDB(); document.getElementById("acc-username").value = "admin"; alert("Password reset to admin / durga123."); }
 
-  // ==================== NAVIGATION ====================
   function showSection(sec, btn) {
     document.querySelectorAll("section[id^='sec-']").forEach(s => s.classList.add("hidden"));
     document.getElementById("sec-" + sec).classList.remove("hidden");
@@ -1190,7 +1107,6 @@
     if (btn) btn.classList.add("active");
   }
 
-  // ==================== HELPERS ====================
   function generateBillNo() {
     const now = new Date();
     const yy = String(now.getFullYear()).slice(-2);
@@ -1200,47 +1116,30 @@
     return prefix + String(count).padStart(3, "0");
   }
 
-  function isOutOfRange(val, range) {
-    if (!val || !range) return false;
-    const num = parseFloat(val);
-    const m = range.match(/([\d.]+)\s*[-–]\s*([\d.]+)/);
-    if (!isNaN(num) && m) return num < parseFloat(m[1]) || num > parseFloat(m[2]);
-    return false;
-  }
-
   function populateYearMonthSelects() {
-    const curY = new Date().getFullYear();
-    const curM = new Date().getMonth() + 1;
+    const curY = new Date().getFullYear(), curM = new Date().getMonth() + 1;
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     ["filter-rep-year", "ref-year", "exp-year", "bal-year"].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
+      const el = document.getElementById(id); if (!el) return;
       el.innerHTML = "";
-      for (let y = curY - 2; y <= curY + 1; y++) {
-        el.innerHTML += `<option value="${y}" ${y === curY ? "selected" : ""}>${y}</option>`;
-      }
+      for (let y = curY - 2; y <= curY + 1; y++) el.innerHTML += `<option value="${y}" ${y === curY ? "selected" : ""}>${y}</option>`;
     });
     ["filter-rep-month", "ref-month", "exp-month", "bal-month"].forEach(id => {
-      const el = document.getElementById(id);
-      if (!el) return;
+      const el = document.getElementById(id); if (!el) return;
       el.innerHTML = (id === "filter-rep-month" ? `<option value="">All Months</option>` : "") +
         months.map((m, i) => `<option value="${i + 1}" ${i + 1 === curM && id !== "filter-rep-month" ? "selected" : ""}>${m}</option>`).join("");
     });
   }
 
-  // ==================== INIT ====================
   function initApp() {
     document.getElementById("acc-username").value = db.auth.user;
     document.getElementById("bill-no").value = generateBillNo();
     const today = new Date().toISOString().split("T")[0];
     document.getElementById("rep-sample-date").value = today;
     document.getElementById("rep-issue-date").value = today;
-    populateYearMonthSelects();
-    applyBrandingEverywhere();
-    refreshUI();
+    populateYearMonthSelects(); applyBrandingEverywhere(); refreshUI();
   }
 
-  // ==================== ACCOUNT ====================
   function renderDoctors() {
     const sel = document.getElementById("bill-doctor");
     sel.innerHTML = (db.doctors || []).map(d => `<option value="${d.toUpperCase()}">${d.toUpperCase()}</option>`).join("");
@@ -1249,33 +1148,61 @@
     ).join("");
   }
   function addDoctor() {
-    const name = document.getElementById("new-doc-name").value.trim().toUpperCase();
-    if (!name) return;
-    db.doctors.push(name);
-    document.getElementById("new-doc-name").value = "";
-    saveDB();
-    renderDoctors();
+    const name = document.getElementById("new-doc-name").value.trim().toUpperCase(); if (!name) return;
+    db.doctors.push(name); document.getElementById("new-doc-name").value = ""; saveDB(); renderDoctors();
   }
   function deleteDoctor(i) { db.doctors.splice(i, 1); saveDB(); renderDoctors(); }
 
+  // Searchable Test & Parameter Picker (Primary Sample Type NOT listed here)
   function renderTestPicker() {
-    document.getElementById("bill-test-picker").innerHTML = (db.tests || []).map(t => `
-      <label class="test-chip">
-        <input type="checkbox" value="${t.id}" onchange="recalcBillPrice()" />
-        <span>${t.name} <b>(₹${t.price})</b></span>
-      </label>`).join("");
+    const q = (document.getElementById("test-search-input")?.value || "").trim().toLowerCase();
+    const wrap = document.getElementById("bill-test-picker"); if (!wrap) return;
+    const list = (db.tests || []).filter(t => {
+      if (!q) return true;
+      if (t.name.toLowerCase().includes(q)) return true;
+      return (t.params || []).some(p => p.name.toLowerCase().includes(q));
+    });
+    wrap.innerHTML = list.map(t => {
+      const selSet = selectedParamsMap[t.id] || new Set();
+      const allSelected = (t.params || []).length > 0 && selSet.size === (t.params || []).length;
+      const paramHtml = (t.params || []).map(p => {
+        const checked = selSet.has(p.name) ? "checked" : "";
+        return `<label><input type="checkbox" ${checked} onchange="toggleSingleParam('${t.id}','${p.name.replace(/'/g,"\\'")}', this.checked)" /> ${p.name}</label>`;
+      }).join("");
+      return `
+        <div class="test-group-card">
+          <div class="test-group-hdr">
+            <label><input type="checkbox" ${allSelected ? "checked" : ""} onchange="toggleWholeTest('${t.id}', this.checked)" /><span>${t.name}</span></label>
+            <span style="font-size:12px;">₹${t.price}</span>
+          </div>
+          <div class="param-list">${paramHtml}</div>
+        </div>`;
+    }).join("");
+  }
+
+  function toggleWholeTest(tid, isChecked) {
+    const t = db.tests.find(x => x.id === tid); if (!t) return;
+    if (isChecked) selectedParamsMap[tid] = new Set((t.params || []).map(p => p.name));
+    else delete selectedParamsMap[tid];
+    recalcBillPrice(); renderTestPicker();
+  }
+  function toggleSingleParam(tid, pname, isChecked) {
+    if (!selectedParamsMap[tid]) selectedParamsMap[tid] = new Set();
+    if (isChecked) selectedParamsMap[tid].add(pname);
+    else selectedParamsMap[tid].delete(pname);
+    if (selectedParamsMap[tid].size === 0) delete selectedParamsMap[tid];
+    recalcBillPrice();
   }
   function recalcBillPrice() {
     let total = 0;
-    document.querySelectorAll("#bill-test-picker input:checked").forEach(cb => {
-      const t = db.tests.find(x => x.id === cb.value);
-      if (t) total += Number(t.price || 0);
-    });
+    Object.keys(selectedParamsMap).forEach(tid => { const t = db.tests.find(x => x.id === tid); if (t) total += Number(t.price || 0); });
     document.getElementById("bill-price").value = total;
   }
 
   function saveTestForm() {
     const editIdx = Number(document.getElementById("edit-test-index").value);
+    const category = document.getElementById("new-test-cat").value;
+    const sampleType = document.getElementById("new-test-sample").value.trim();
     const name = document.getElementById("new-test-name").value.trim();
     const price = Number(document.getElementById("new-test-price").value || 0);
     const rawParams = document.getElementById("new-test-params").value.trim();
@@ -1286,22 +1213,21 @@
       return { name: pname, units, range, method, def };
     });
     if (editIdx >= 0) {
-      db.tests[editIdx] = { ...db.tests[editIdx], name, price, params, note };
+      db.tests[editIdx] = { ...db.tests[editIdx], category, sampleType, name, price, params, note };
       alert("Test updated!");
     } else {
-      db.tests.push({ id: "t_" + Date.now(), name, price, params, note });
+      db.tests.push({ id: "t_" + Date.now(), category, sampleType, name, price, params, note });
       alert("Test added!");
     }
-    cancelEditTest();
-    saveDB();
-    refreshUI();
+    cancelEditTest(); saveDB(); refreshUI();
   }
 
   function editTest(i) {
-    const t = db.tests[i];
-    if (!t) return;
+    const t = db.tests[i]; if (!t) return;
     document.getElementById("edit-test-index").value = i;
     document.getElementById("test-form-title").textContent = "Edit Test: " + t.name;
+    document.getElementById("new-test-cat").value = (t.category || "HEMATOLOGY").toUpperCase();
+    document.getElementById("new-test-sample").value = t.sampleType || "";
     document.getElementById("new-test-name").value = t.name;
     document.getElementById("new-test-price").value = t.price;
     document.getElementById("new-test-params").value = (t.params || [])
@@ -1314,6 +1240,8 @@
   function cancelEditTest() {
     document.getElementById("edit-test-index").value = -1;
     document.getElementById("test-form-title").textContent = "Add New Test";
+    document.getElementById("new-test-cat").value = "HEMATOLOGY";
+    document.getElementById("new-test-sample").value = "";
     document.getElementById("new-test-name").value = "";
     document.getElementById("new-test-price").value = 150;
     document.getElementById("new-test-params").value = "";
@@ -1321,15 +1249,16 @@
     document.getElementById("cancel-edit-btn").classList.add("hidden");
   }
 
-  // ==================== REPORT HEADER & FOOTER BUILDERS ====================
   function buildReportHeaderHtml(patientInfo) {
     const logoSrc = db.logoData || "logo.jpg";
-    const labName = db.labName || "దుర్గ ల్యాబ్";
+    const nameHtml = db.labNameImg
+      ? `<img src="${db.labNameImg}" alt="${db.labName || "దుర్గ ల్యాబ్"}" class="report-name-img" />`
+      : `<div class="report-lab-name">${db.labName || "దుర్గ ల్యాబ్"}</div>`;
     return `
       <div class="report-top">
         <div class="report-brand">
           <img src="${logoSrc}" alt="Logo" class="report-logo-img" onerror="this.style.display='none'" />
-          <div class="report-lab-name">${labName}</div>
+          ${nameHtml}
         </div>
         <div>
           <div class="report-address-box">
@@ -1341,12 +1270,12 @@
         </div>
       </div>
       <div class="report-patient">
-        <div>Patient Name : ${patientInfo.patient.toUpperCase()}</div>
-        <div>Ref. by Dr : ${patientInfo.doctor.toUpperCase()}</div>
-        <div>Age / Gender : ${patientInfo.age} YEARS / ${patientInfo.gender.toUpperCase()}</div>
-        <div>Sample Collection Date : ${patientInfo.sampleDate}</div>
-        <div>Report No : ${patientInfo.billNo}</div>
-        <div>Report Issuing Date : ${patientInfo.issueDate}</div>
+        <div class="pd-row"><span class="pd-label">Patient Name</span><span class="pd-colon">:</span><span class="pd-val">${patientInfo.patient.toUpperCase()}</span></div>
+        <div class="pd-row"><span class="pd-label">Ref. by Dr</span><span class="pd-colon">:</span><span class="pd-val">${patientInfo.doctor.toUpperCase()}</span></div>
+        <div class="pd-row"><span class="pd-label">Age / Gender</span><span class="pd-colon">:</span><span class="pd-val">${patientInfo.age} YEARS / ${patientInfo.gender.toUpperCase()}</span></div>
+        <div class="pd-row"><span class="pd-label">Sample Date</span><span class="pd-colon">:</span><span class="pd-val">${formatDateDDMMYYYY(patientInfo.sampleDate)}</span></div>
+        <div class="pd-row"><span class="pd-label">Report No</span><span class="pd-colon">:</span><span class="pd-val">${patientInfo.billNo}</span></div>
+        <div class="pd-row"><span class="pd-label">Report Date</span><span class="pd-colon">:</span><span class="pd-val">${formatDateDDMMYYYY(patientInfo.issueDate)}</span></div>
       </div>
       <table class="report-table">
         <thead>
@@ -1361,38 +1290,39 @@
         ${isLastPage ? `
           <div class="end-of-report">----------END OF REPORT ----------</div>
           <div class="sig-qr-row">
-            <div class="qr-box">
-              <div id="${qrId}"></div>
-              <div class="qr-caption">Scan for Mobile Report</div>
-            </div>
+            <div class="qr-box"><div id="${qrId}"></div><div class="qr-caption">Scan for Mobile Report</div></div>
             <div class="sig-box">Lab Technician</div>
           </div>
         ` : ""}
         <div class="report-footer">
           <div>eMAIL: durga.lab456@gmail.com</div>
           <div class="page-no">Page no: ${String(pageNum).padStart(2, "0")} / ${String(totalPages).padStart(2, "0")}</div>
-          <div>93539 45456</div>
+          <div class="foot-right">93539 45456</div>
         </div>
       </div>`;
   }
 
   function previewSingleTest(i) {
-    const t = db.tests[i];
-    if (!t) return;
+    const t = db.tests[i]; if (!t) return;
     const today = new Date().toISOString().split("T")[0];
     const rows = (t.params || []).map(p => `<tr>
       <td style="width:38%;">${p.name}${p.method ? `<br><small style="color:#444;">(method: ${p.method})</small>` : ""}</td>
-      <td style="width:17%;">: ${p.def || ""}</td>
+      <td style="width:17%;" class="${getValClass(p.def)}">: ${p.def || ""}</td>
       <td style="width:13%;">${p.units || ""}</td>
       <td style="width:32%;">${formatRangeHtml(p.range)}</td>
     </tr>`).join("");
+    const logoSrc = db.logoData || "logo.jpg";
     document.getElementById("preview-modal-body").innerHTML = `
+      <img src="${logoSrc}" class="report-watermark" onerror="this.style.display='none'" />
       <div class="report-body-wrap">
         ${buildReportHeaderHtml({ patient: "SAMPLE PATIENT", doctor: "DR. SAMPLE", age: 30, gender: "MALE", billNo: "DL26-12001", sampleDate: today, issueDate: today })}
         <table class="report-table">
           <tbody>
+            ${t.category ? `<tr><td colspan="4" class="cat-heading">${t.category.toUpperCase()}</td></tr>` : ""}
             <tr><td colspan="4" class="panel-heading">${t.name}</td></tr>
+            ${t.sampleType ? `<tr class="sample-type-row"><td colspan="4">Primary Sample Type : ${t.sampleType}</td></tr>` : ""}
             ${rows}
+            ${t.interpTable ? `<tr><td colspan="4">${formatInterpTableHtml(t.interpTable)}</td></tr>` : ""}
             ${t.note ? `<tr><td colspan="4">${formatNoteHtml(t.note)}</td></tr>` : ""}
           </tbody>
         </table>
@@ -1404,25 +1334,20 @@
   function closePreviewModal() { document.getElementById("preview-modal").classList.add("hidden"); }
 
   function renderQRCode(elementId, billNo) {
-    const el = document.getElementById(elementId);
-    if (!el || typeof QRCode === "undefined") return;
+    const el = document.getElementById(elementId); if (!el || typeof QRCode === "undefined") return;
     el.innerHTML = "";
     const baseUrl = window.location.origin + window.location.pathname;
-    const qrUrl = `${baseUrl}?view=${encodeURIComponent(billNo)}`;
     new QRCode(el, {
-      text: qrUrl,
-      width: 64,
-      height: 64,
-      colorDark: "#003856",
-      colorLight: "#ffffff",
-      correctLevel: QRCode.CorrectLevel.M
+      text: `${baseUrl}?view=${encodeURIComponent(billNo)}`,
+      width: 64, height: 64, colorDark: "#0284c7", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M
     });
   }
 
   function renderAccountTests() {
     document.getElementById("account-tests-list").innerHTML = `<table>
-      <tr><th>Test Name</th><th>Params</th><th>Actions</th></tr>
+      <tr><th>Category</th><th>Test Name</th><th>Params</th><th>Actions</th></tr>
       ${(db.tests || []).map((t, i) => `<tr>
+        <td><b>${(t.category || "-").toUpperCase()}</b></td>
         <td>${t.name}</td>
         <td>${(t.params || []).length}</td>
         <td style="white-space:nowrap;">
@@ -1443,24 +1368,27 @@
   }
   function updatePrice(i, val) { db.tests[i].price = Number(val || 0); saveDB(); renderTestPicker(); }
 
-  // ==================== BILL & REPORT ====================
   function collectBillData() {
-    const selectedIds = [...document.querySelectorAll("#bill-test-picker input:checked")].map(c => c.value);
-    if (!selectedIds.length) { alert("Please select at least one test."); return null; }
+    const testIds = Object.keys(selectedParamsMap);
+    if (!testIds.length) { alert("Please select at least one test or parameter."); return null; }
     const patient = (document.getElementById("bill-patient").value.trim() || "WALK-IN PATIENT").toUpperCase();
     const age = document.getElementById("bill-age").value || "-";
     const gender = document.getElementById("bill-gender").value.toUpperCase();
     const doctor = (document.getElementById("bill-doctor").value || "SELF").toUpperCase();
     const price = Number(document.getElementById("bill-price").value || 0);
     const billNo = document.getElementById("bill-no").value;
-    const values = {};
-    selectedIds.forEach(id => {
+    const values = {}, selectedParams = {};
+    testIds.forEach(id => {
       const t = db.tests.find(x => x.id === id);
-      if (t) { values[id] = {}; (t.params || []).forEach(p => { values[id][p.name] = p.def || ""; }); }
+      if (t) {
+        const chosen = Array.from(selectedParamsMap[id] || []);
+        selectedParams[id] = chosen; values[id] = {};
+        (t.params || []).forEach(p => { if (chosen.includes(p.name)) values[id][p.name] = p.def || ""; });
+      }
     });
     return {
       id: "r_" + Date.now(), billNo, patient, age, gender, doctor, price,
-      testIds: selectedIds, values,
+      testIds, selectedParams, values,
       sampleDate: document.getElementById("rep-sample-date").value,
       issueDate: document.getElementById("rep-issue-date").value,
       createdAt: new Date().toISOString()
@@ -1468,76 +1396,56 @@
   }
 
   function saveBillOnly() {
-    const data = collectBillData();
-    if (!data) return;
-    db.reports.unshift(data);
-    saveDB();
+    const data = collectBillData(); if (!data) return;
+    db.reports.unshift(data); saveDB(); selectedParamsMap = {};
     document.getElementById("bill-no").value = generateBillNo();
-    alert("Bill saved: " + data.billNo);
-    refreshUI();
+    alert("Bill saved: " + data.billNo); refreshUI();
   }
-
   function saveBillAndProceed() {
-    const data = collectBillData();
-    if (!data) return;
+    const data = collectBillData(); if (!data) return;
     activeDraft = data;
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
-    renderReportEntryForm();
-    renderReportPreview();
-  }
-
-  function applySemenPreset() {
-    if (!activeDraft || !activeDraft.values.semen) return;
-    const preset = SEMEN_PRESETS[document.getElementById("semen-age-group").value];
-    if (preset) Object.assign(activeDraft.values.semen, preset);
-    renderReportEntryForm();
-    renderReportPreview();
+    renderReportEntryForm(); renderReportPreview();
   }
 
   function autoCalcValues(tid) {
-    const v = activeDraft.values[tid];
-    if (!v) return;
+    const v = activeDraft.values[tid]; if (!v) return;
     if (tid === "rft" && v["S Urea"]) {
       const u = parseFloat(v["S Urea"]);
-      if (!isNaN(u)) v["BUN (Blood Urea Nitrogen)"] = (u / 2.14).toFixed(1);
+      if (!isNaN(u) && v["BUN (Blood Urea Nitrogen)"] !== undefined) v["BUN (Blood Urea Nitrogen)"] = (u / 2.14).toFixed(1);
     }
     if (tid === "lft" && v["Total Proteins"] && v["Albumin"]) {
       const tp = parseFloat(v["Total Proteins"]), alb = parseFloat(v["Albumin"]);
       if (!isNaN(tp) && !isNaN(alb)) {
         const glob = tp - alb;
-        v["Globulin"] = glob.toFixed(2);
-        if (glob > 0) v["A/G Ratio"] = (alb / glob).toFixed(2);
+        if (v["Globulin"] !== undefined) v["Globulin"] = glob.toFixed(2);
+        if (glob > 0 && v["A/G Ratio"] !== undefined) v["A/G Ratio"] = (alb / glob).toFixed(2);
       }
     }
     if (tid === "lipid" && v["Triglycerides"]) {
       const tg = parseFloat(v["Triglycerides"]);
       if (!isNaN(tg)) {
         const vldl = tg / 5;
-        v["VLDL Cholesterol"] = vldl.toFixed(1);
+        if (v["VLDL Cholesterol"] !== undefined) v["VLDL Cholesterol"] = vldl.toFixed(1);
         const tc = parseFloat(v["Total Cholesterol"]), hdl = parseFloat(v["HDL Cholesterol"]);
-        if (!isNaN(tc) && !isNaN(hdl)) v["LDL Cholesterol"] = (tc - hdl - vldl).toFixed(1);
+        if (!isNaN(tc) && !isNaN(hdl) && v["LDL Cholesterol"] !== undefined) v["LDL Cholesterol"] = (tc - hdl - vldl).toFixed(1);
       }
     }
   }
 
   function renderReportEntryForm() {
-    if (!activeDraft) {
-      document.getElementById("report-entry-form").innerHTML = "<p>Create a New Bill first to enter report values.</p>";
-      return;
-    }
+    if (!activeDraft) { document.getElementById("report-entry-form").innerHTML = "<p>Create a New Bill first to enter report values.</p>"; return; }
     let html = "";
     activeDraft.testIds.forEach(tid => {
-      const t = db.tests.find(x => x.id === tid);
-      if (!t) return;
+      const t = db.tests.find(x => x.id === tid); if (!t) return;
+      const chosen = activeDraft.selectedParams?.[tid] || (t.params || []).map(p => p.name);
       html += `<div style="margin-bottom:12px; padding:10px; border:1px solid var(--border); border-radius:8px; background:#f8fafc;">
-        <h4 style="margin:0 0 8px; color:var(--blue-dark);">${t.name}</h4>
+        <h4 style="margin:0 0 8px; color:var(--sky-dark);">${t.name}</h4>
         <div class="grid-3">`;
-      (t.params || []).forEach(p => {
+      (t.params || []).filter(p => chosen.includes(p.name)).forEach(p => {
         const val = activeDraft.values[tid]?.[p.name] ?? "";
-        html += `<div>
-          <label>${p.name} ${p.units ? `(${p.units})` : ""}</label>
-          <input type="text" value="${val}" oninput="updateDraftVal('${tid}','${p.name.replace(/'/g,"\\'")}', this.value)" />
-        </div>`;
+        html += `<div><label>${p.name} ${p.units ? `(${p.units})` : ""}</label>
+          <input type="text" value="${val}" oninput="updateDraftVal('${tid}','${p.name.replace(/'/g,"\\'")}', this.value)" /></div>`;
       });
       html += `</div></div>`;
     });
@@ -1546,58 +1454,72 @@
 
   function updateDraftVal(tid, pname, val) {
     if (!activeDraft.values[tid]) activeDraft.values[tid] = {};
-    activeDraft.values[tid][pname] = val;
-    autoCalcValues(tid);
-    renderReportPreview();
+    activeDraft.values[tid][pname] = val; autoCalcValues(tid); renderReportPreview();
   }
 
-  // ==================== MULTI-PAGE PAGINATION (NEVER SPLIT A TEST) ====================
   function renderReportIntoContainer(reportData, container) {
     if (!reportData || !container) { if (container) container.innerHTML = ""; return; }
-
-    // Build ONE whole block per test so a test is NEVER split across pages
+    const logoSrc = db.logoData || "logo.jpg";
     const testBlocks = [];
-    (reportData.testIds || []).forEach(tid => {
-      const t = (db.tests || []).find(x => x.id === tid);
-      if (!t) return;
+    let lastCat = "";
 
-      let weight = 2.0; // heading
-      let html = `<tr><td colspan="4" class="panel-heading">${t.name}</td></tr>`;
-      (t.params || []).forEach(p => {
+    (reportData.testIds || []).forEach(tid => {
+      const t = (db.tests || []).find(x => x.id === tid); if (!t) return;
+      const chosen = reportData.selectedParams?.[tid] || (t.params || []).map(p => p.name);
+      const visibleParams = (t.params || []).filter(p => chosen.includes(p.name));
+      if (!visibleParams.length) return;
+
+      let weight = 2.0;
+      let html = "";
+      const cat = (t.category || "").toUpperCase();
+      if (cat && cat !== lastCat) {
+        html += `<tr><td colspan="4" class="cat-heading">${cat}</td></tr>`;
+        weight += 1.5;
+        lastCat = cat;
+      }
+      html += `<tr><td colspan="4" class="panel-heading">${t.name}</td></tr>`;
+      if (t.sampleType) {
+        html += `<tr class="sample-type-row"><td colspan="4">Primary Sample Type : ${t.sampleType}</td></tr>`;
+        weight += 1.8;
+      }
+      visibleParams.forEach(p => {
         const val = reportData.values?.[tid]?.[p.name] ?? "";
-        const abn = isOutOfRange(val, p.range);
+        const valCls = getValClass(val);
         const rangeLines = p.range ? p.range.split("|").length : 1;
-        weight += Math.max(p.method ? 1.7 : 1.1, rangeLines * 0.95);
+        weight += Math.max(p.method ? 1.8 : 1.15, rangeLines * 1.0);
         html += `<tr>
           <td style="width:38%;">${p.name}${p.method ? `<br><small style="color:#444;">(method: ${p.method})</small>` : ""}</td>
-          <td style="width:17%;" class="${abn ? "val-abnormal" : ""}">: ${val}</td>
+          <td style="width:17%;" class="${valCls}">: ${val}</td>
           <td style="width:13%;">${p.units || ""}</td>
           <td style="width:32%;">${formatRangeHtml(p.range)}</td>
         </tr>`;
       });
+      if (t.interpTable && t.interpTable.length) {
+        weight += t.interpTable.length * 0.9 + 1.2;
+        html += `<tr><td colspan="4">${formatInterpTableHtml(t.interpTable)}</td></tr>`;
+      }
       if (t.note) {
-        weight += Math.max(3.0, t.note.split("\n").length * 0.95);
+        weight += Math.max(2.0, t.note.split("\n").length * 0.9);
         html += `<tr><td colspan="4">${formatNoteHtml(t.note)}</td></tr>`;
       }
       testBlocks.push({ weight, html });
     });
 
-    const MAX_WEIGHT_PER_PAGE = 32;
+    const MAX_WEIGHT_PER_PAGE = 26;
     const pages = [[]];
     let curWeight = 0;
     testBlocks.forEach(tb => {
       if (curWeight + tb.weight > MAX_WEIGHT_PER_PAGE && pages[pages.length - 1].length > 0) {
-        pages.push([]);
-        curWeight = 0;
+        pages.push([]); curWeight = 0;
       }
-      pages[pages.length - 1].push(tb.html);
-      curWeight += tb.weight;
+      pages[pages.length - 1].push(tb.html); curWeight += tb.weight;
     });
 
     const totalPages = pages.length;
     const qrContainerId = `qr-${reportData.billNo}-${Math.floor(Math.random() * 10000)}`;
     container.innerHTML = pages.map((pageTests, idx) => `
       <div class="report-sheet">
+        <img src="${logoSrc}" class="report-watermark" onerror="this.style.display='none'" />
         <div class="report-body-wrap">
           ${buildReportHeaderHtml(reportData)}
           <table class="report-table"><tbody>${pageTests.join("")}</tbody></table>
@@ -1605,15 +1527,11 @@
         ${buildReportFooterHtml(idx + 1, totalPages, idx === totalPages - 1, qrContainerId)}
       </div>`).join("");
 
-    // Render unique QR code on the last page
     setTimeout(() => renderQRCode(qrContainerId, reportData.billNo), 50);
   }
 
   function renderReportPreview() {
-    if (!activeDraft) {
-      document.getElementById("report-preview-pages").innerHTML = "";
-      return;
-    }
+    if (!activeDraft) { document.getElementById("report-preview-pages").innerHTML = ""; return; }
     activeDraft.sampleDate = document.getElementById("rep-sample-date").value;
     activeDraft.issueDate = document.getElementById("rep-issue-date").value;
     renderReportIntoContainer(activeDraft, document.getElementById("report-preview-pages"));
@@ -1622,10 +1540,8 @@
   function saveReport() {
     if (!activeDraft) return alert("No active report to save.");
     const idx = db.reports.findIndex(r => r.billNo === activeDraft.billNo);
-    if (idx >= 0) db.reports[idx] = activeDraft;
-    else db.reports.unshift(activeDraft);
-    saveDB();
-    renderReportPreview();
+    if (idx >= 0) db.reports[idx] = activeDraft; else db.reports.unshift(activeDraft);
+    saveDB(); renderReportPreview();
     document.getElementById("bill-no").value = generateBillNo();
     alert("Report saved! Unique QR code generated for " + activeDraft.billNo);
     refreshUI();
@@ -1654,22 +1570,19 @@
     document.getElementById("all-reports-list").innerHTML = filtered.length ? `<table>
       <tr><th>Bill No</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Amount</th><th>Action</th></tr>
       ${filtered.map(r => `<tr>
-        <td>${r.billNo}</td><td>${r.sampleDate}</td><td>${r.patient.toUpperCase()}</td><td>${r.doctor.toUpperCase()}</td><td>₹${r.price}</td>
+        <td>${r.billNo}</td><td>${formatDateDDMMYYYY(r.sampleDate)}</td><td>${r.patient.toUpperCase()}</td><td>${r.doctor.toUpperCase()}</td><td>₹${r.price}</td>
         <td><button class="btn btn-sm" onclick="openSavedReport('${r.billNo}')">Open / Print</button></td>
       </tr>`).join("")}
     </table>` : "<p style='color:var(--muted);'>No reports found for this filter.</p>";
   }
 
   function openSavedReport(billNo) {
-    const r = db.reports.find(x => x.billNo === billNo);
-    if (!r) return;
+    const r = db.reports.find(x => x.billNo === billNo); if (!r) return;
     activeDraft = JSON.parse(JSON.stringify(r));
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
-    renderReportEntryForm();
-    renderReportPreview();
+    renderReportEntryForm(); renderReportPreview();
   }
 
-  // ==================== REFERRALS (50%) ====================
   function renderReferrals() {
     const mode = document.getElementById("ref-mode").value;
     const y = document.getElementById("ref-year").value;
@@ -1681,8 +1594,7 @@
       if (mode === "month" && String(dt.getMonth() + 1) !== m) return;
       const doc = (r.doctor || "SELF").toUpperCase();
       map[doc] = map[doc] || { count: 0, total: 0 };
-      map[doc].count++;
-      map[doc].total += Number(r.price || 0);
+      map[doc].count++; map[doc].total += Number(r.price || 0);
     });
     const rows = Object.entries(map).map(([doc, s]) =>
       `<tr><td>${doc}</td><td>${s.count}</td><td>₹${s.total}</td><td><b>₹${(s.total * 0.5).toFixed(2)}</b></td></tr>`
@@ -1692,25 +1604,18 @@
     </table>` : "<p style='color:var(--muted);'>No referral bills found.</p>";
   }
 
-  // ==================== FINANCE ====================
   function renderCollections() {
-    const today = new Date().toISOString().split("T")[0];
-    const now = new Date();
+    const today = new Date().toISOString().split("T")[0], now = new Date();
     let daily = 0, monthly = 0, yearly = 0;
     (db.reports || []).forEach(r => {
-      const dt = new Date(r.createdAt);
-      const amt = Number(r.price || 0);
-      if (dt.getFullYear() === now.getFullYear()) {
-        yearly += amt;
-        if (dt.getMonth() === now.getMonth()) monthly += amt;
-      }
+      const dt = new Date(r.createdAt), amt = Number(r.price || 0);
+      if (dt.getFullYear() === now.getFullYear()) { yearly += amt; if (dt.getMonth() === now.getMonth()) monthly += amt; }
       if (r.sampleDate === today) daily += amt;
     });
     document.getElementById("collection-stats").innerHTML = `
       <div class="stat-box"><div class="label">Daily Collection</div><div class="val">₹${daily}</div></div>
       <div class="stat-box"><div class="label">Monthly Collection</div><div class="val">₹${monthly}</div></div>
-      <div class="stat-box"><div class="label">Yearly Collection</div><div class="val">₹${yearly}</div></div>
-    `;
+      <div class="stat-box"><div class="label">Yearly Collection</div><div class="val">₹${yearly}</div></div>`;
   }
 
   function loadExpenseForm() {
@@ -1733,14 +1638,11 @@
       mf: Number(document.getElementById("exp-mf").value || 0),
       others: Number(document.getElementById("exp-others").value || 0)
     };
-    saveDB();
-    renderBalanceSheet();
-    alert("Expenses saved!");
+    saveDB(); renderBalanceSheet(); alert("Expenses saved!");
   }
 
   function renderBalanceSheet() {
-    const y = document.getElementById("bal-year").value;
-    const m = document.getElementById("bal-month").value;
+    const y = document.getElementById("bal-year").value, m = document.getElementById("bal-month").value;
     const key = `${y}-${m}`;
     const col = (db.reports || [])
       .filter(r => { const dt = new Date(r.createdAt); return String(dt.getFullYear()) === y && String(dt.getMonth() + 1) === m; })
