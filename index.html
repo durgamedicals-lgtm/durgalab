@@ -172,7 +172,7 @@
       display: flex; flex-direction: column; gap: 18px; align-items: center;
     }
 
-    /* Official Printable Report Letterhead — SKY BLUE, 12pt, WATERMARK */
+    /* Official Printable Report Letterhead — SKY BLUE, 11pt, WATERMARK */
     .report-sheet {
       position: relative;
       background: #fff;
@@ -182,7 +182,7 @@
       max-width: 100%;
       height: 288mm;
       color: #000;
-      font-size: 12pt;
+      font-size: 11pt;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -210,42 +210,48 @@
     .report-logo-img { height: 82px; width: auto; object-fit: contain; flex-shrink: 0; }
     .report-name-img { height: 68px; width: auto; object-fit: contain; }
     .report-lab-name { font-size: 52px; font-weight: 800; color: var(--red); line-height: 1.0; }
+    /* Address decreased by 2pt (9.5pt -> 7.5pt) and tightly squared */
     .report-address-box {
-      text-align: justify; text-align-last: justify;
-      font-size: 9.5pt; font-weight: 700; line-height: 1.3; color: #0f172a; max-width: 220px;
+      text-align: justify;
+      text-align-last: justify;
+      font-size: 7.5pt;
+      font-weight: 700;
+      line-height: 1.35;
+      color: #0f172a;
+      max-width: 195px;
     }
-    .report-phone { text-align: center; font-size: 11pt; font-weight: 800; color: #0284c7; margin-top: 2px; }
+    .report-phone { text-align: center; font-size: 10pt; font-weight: 800; color: #0284c7; margin-top: 2px; }
 
     /* Patient details: NORMAL side headings, BOLD ONLY entered values, vertical ":" */
     .report-patient {
       display: grid; grid-template-columns: 1fr 1fr; gap: 3px 14px;
-      font-size: 11.5pt; font-weight: 400; padding-bottom: 6px; border-bottom: 2.5px solid #000;
+      font-size: 10.5pt; font-weight: 400; padding-bottom: 6px; border-bottom: 2.5px solid #000;
     }
-    .pd-row { display: grid; grid-template-columns: 165px 12px 1fr; align-items: baseline; }
+    .pd-row { display: grid; grid-template-columns: 150px 12px 1fr; align-items: baseline; }
     .pd-row .pd-label { white-space: nowrap; font-weight: 400; }
     .pd-row .pd-colon { text-align: center; font-weight: 400; }
     .pd-row .pd-val { font-weight: 800; text-transform: uppercase; }
 
-    .report-table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 12pt; }
+    .report-table { width: 100%; border-collapse: collapse; margin-top: 4px; font-size: 11pt; }
     .report-table th {
       background: none; color: #000; border: none; border-bottom: 2.5px solid #000;
-      padding: 4px 4px; font-size: 12pt; font-weight: 700; text-align: left;
+      padding: 4px 4px; font-size: 11pt; font-weight: 700; text-align: left;
     }
-    .report-table td { border: none; padding: 2.5px 4px; vertical-align: top; font-size: 12pt; line-height: 1.3; }
+    .report-table td { border: none; padding: 2.5px 4px; vertical-align: top; font-size: 11pt; line-height: 1.3; }
     .cat-heading {
       text-align: center !important;
       font-weight: 800;
       text-decoration: underline;
       padding: 10px 0 4px !important;
-      font-size: 12.5pt;
+      font-size: 11.5pt;
       letter-spacing: 0.4px;
     }
     .panel-heading {
-      font-weight: 800; text-decoration: underline; padding: 6px 0 2px !important; font-size: 12pt;
+      font-weight: 800; text-decoration: underline; padding: 6px 0 2px !important; font-size: 11pt;
     }
     .sample-type-row td {
       font-style: italic;
-      font-size: 11.5pt;
+      font-size: 10.5pt;
       color: #1e293b;
       padding: 2px 4px 12px !important; /* one line space below Primary Sample Type */
     }
@@ -254,34 +260,34 @@
 
     /* Interpretation Table — MAX 50% WIDTH */
     .interp-table {
-      width: 50%; max-width: 50%; border-collapse: collapse; margin-top: 6px; font-size: 9.5pt;
+      width: 50%; max-width: 50%; border-collapse: collapse; margin-top: 6px; font-size: 9pt;
     }
     .interp-table th, .interp-table td {
-      border: 1.2px solid #0ea5e9; padding: 3px 5px; text-align: left; font-size: 9.5pt; line-height: 1.25;
+      border: 1.2px solid #0ea5e9; padding: 3px 5px; text-align: left; font-size: 9pt; line-height: 1.25;
     }
     .interp-table th { background: #e0f2fe; font-weight: 700; }
 
     .report-note-box {
       margin-top: 6px; padding: 5px 8px; border: 1.5px solid #38bdf8;
-      background: #f0f9ff; font-size: 9.5pt; line-height: 1.3; white-space: pre-wrap;
+      background: #f0f9ff; font-size: 9pt; line-height: 1.3; white-space: pre-wrap;
     }
     .note-red-title { color: #c1121f; font-weight: 800; text-transform: uppercase; }
 
     /* Bottom Wrap */
     .report-bottom-wrap { margin-top: auto; padding-top: 6px; }
-    .end-of-report { text-align: center; font-weight: 700; margin: 4px 0 6px; letter-spacing: 0.4px; font-size: 11.5pt; }
+    .end-of-report { text-align: center; font-weight: 700; margin: 4px 0 6px; letter-spacing: 0.4px; font-size: 11pt; }
     .sig-qr-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 2px 4px 6px; }
     .qr-box { display: flex; flex-direction: column; align-items: center; gap: 2px; }
     .qr-box canvas, .qr-box img { width: 64px !important; height: 64px !important; }
     .qr-caption { font-size: 8pt; color: #334155; font-weight: 600; }
     .sig-box {
       text-align: center; min-width: 140px; padding-top: 28px;
-      border-top: 1.2px solid #000; font-size: 11pt; font-weight: 800; color: #000;
+      border-top: 1.2px solid #000; font-size: 10.5pt; font-weight: 800; color: #000;
     }
     .report-footer {
       border-top: 3px solid #38bdf8; padding-top: 4px;
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
-      font-size: 10pt; font-weight: 700; color: #0284c7;
+      font-size: 9.5pt; font-weight: 700; color: #0284c7;
     }
     .report-footer .page-no { text-align: center; color: #000; font-weight: 700; }
     .report-footer .foot-right { text-align: right; }
@@ -656,7 +662,7 @@
   }
 
   // ==================== DEFAULT TESTS WITH CATEGORIES & PRIMARY SAMPLE TYPE SEPARATED ====================
-  const TESTS_VERSION = 8;
+  const TESTS_VERSION = 9;
   const DEFAULT_TESTS = [
     {
       id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
@@ -910,7 +916,7 @@
   ];
 
   // ==================== STATE ====================
-  const DB_KEY = "durga_lab_db_v8";
+  const DB_KEY = "durga_lab_db_v9";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
@@ -946,7 +952,7 @@
   function formatInterpTableHtml(table) {
     if (!table || !table.length) return "";
     const rows = table.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("");
-    return `<div style="margin-top:5px;"><span class="note-red-title" style="font-size:9.5pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
+    return `<div style="margin-top:5px;"><span class="note-red-title" style="font-size:9pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
   }
 
   function getValClass(val) {
@@ -1153,7 +1159,6 @@
   }
   function deleteDoctor(i) { db.doctors.splice(i, 1); saveDB(); renderDoctors(); }
 
-  // Searchable Test & Parameter Picker (Primary Sample Type NOT listed here)
   function renderTestPicker() {
     const q = (document.getElementById("test-search-input")?.value || "").trim().toLowerCase();
     const wrap = document.getElementById("bill-test-picker"); if (!wrap) return;
