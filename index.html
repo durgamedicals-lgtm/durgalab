@@ -172,7 +172,7 @@
       display: flex; flex-direction: column; gap: 18px; align-items: center;
     }
 
-    /* Official Printable Report Letterhead — SKY BLUE, 9.5pt (+0.5pt), WATERMARK */
+    /* Official Printable Report Letterhead — SKY BLUE, 9.5pt, WATERMARK */
     .report-sheet {
       position: relative;
       background: #fff;
@@ -233,18 +233,19 @@
     .pd-row .pd-colon { text-align: center; font-weight: 400; }
     .pd-row .pd-val { font-weight: 800; text-transform: uppercase; }
 
-    /* Table & rows: 9.5pt (+0.5pt) with slightly tighter padding/line-height */
+    /* Table & rows: 9.5pt */
     .report-table { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 9.5pt; }
     .report-table th {
       background: none; color: #000; border: none; border-bottom: 2px solid #000;
       padding: 2.5px 3px; font-size: 9.5pt; font-weight: 700; text-align: left;
     }
     .report-table td { border: none; padding: 1.4px 3px; vertical-align: top; font-size: 9.5pt; line-height: 1.2; }
+    /* 2 lines space above each category heading */
     .cat-heading {
       text-align: center !important;
       font-weight: 800;
       text-decoration: underline;
-      padding: 5px 0 2px !important;
+      padding: 22px 0 4px !important;
       font-size: 10pt;
       letter-spacing: 0.4px;
     }
@@ -557,8 +558,8 @@
           </div>
           <div id="report-entry-form"></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin:14px 0;">
-            <button class="btn btn-success" onclick="saveReport()">Save Report & Generate QR</button>
-            <button class="btn" onclick="window.print()">Print / Save PDF</button>
+            <button class="btn btn-success" onclick="saveReport()">Save & Generate QR</button>
+            <button class="btn hidden" id="print-report-btn" onclick="window.print()">Print Report</button>
             <button class="btn btn-outline" onclick="shareReport()">Share</button>
           </div>
           <hr style="margin:18px 0; border:1px solid var(--border);" />
@@ -665,7 +666,7 @@
   }
 
   // ==================== DEFAULT TESTS ====================
-  const TESTS_VERSION = 13;
+  const TESTS_VERSION = 16;
   const DEFAULT_TESTS = [
     {
       id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
@@ -760,7 +761,7 @@
     },
     {
       id: "esr", category: "HEMATOLOGY", sampleType: "EDTA Whole Blood", name: "ESR (WESTERGREN)", price: 80,
-      params: [{ name: "ESR (WESTERGREN)", units: "mm/hour", range: "Male: 0-15 | Female: 0-20 mm/hour", method: "Westergren" }],
+      params: [{ name: "ESR", units: "mm/hour", range: "Male: 0-15 | Female: 0-20 mm/hour", method: "Westergren" }],
       note: "NOTE: Very high (>100) ESR is seen in autoimmune disease, malignancy, or serious infection."
     },
     {
@@ -846,15 +847,15 @@
       params: [
         { name: "S Urea", units: "mg/dL", range: "19 – 43", method: "Urease – GLDH" },
         { name: "BUN (Blood Urea Nitrogen)", units: "mg/dL", range: "9 – 20", method: "calculated" },
-        { name: "S Creatinine", units: "mg/dL", range: "Male: 0.8–1.3 | Female: 0.6–1.1 mg/dL", method: "Jaffe's" },
-        { name: "S Uric Acid", units: "mg/dL", range: "Male: 3.4–7.0 | Female: 2.4–5.7 mg/dL", method: "Urease" },
+        { name: "S Creatinine", units: "mg/dL", range: "Male: 0.8 - 1.3 mg/dL | Female: 0.6 - 1.1 mg/dL", method: "Jaffe's" },
+        { name: "S uric Acid", units: "mg/dL", range: "Male: 3.4 - 7.0 mg/dL | Female: 2.4 - 5.7 mg/dL", method: "Urease – Tinder" },
         { name: "BUN / CREATININE RATIO", units: "mg/dL", range: "5 – 20", method: "calculated" },
-        { name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "OCPC" }
+        { name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "O-Cresolphthalein Complexone - OCPC" }
       ], note: ""
     },
     {
       id: "calcium", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "SERUM CALCIUM", price: 150,
-      params: [{ name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "OCPC" }], note: ""
+      params: [{ name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "O-Cresolphthalein Complexone - OCPC" }], note: ""
     },
     {
       id: "typhi", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "SALMONELLA TYPHI (TYPHI DOT)", price: 200,
@@ -919,7 +920,7 @@
   ];
 
   // ==================== STATE ====================
-  const DB_KEY = "durga_lab_db_v13";
+  const DB_KEY = "durga_lab_db_v16";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
@@ -958,12 +959,29 @@
     return `<div style="margin-top:4px;"><span class="note-red-title" style="font-size:9pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
   }
 
-  // BOLD if POSITIVE/REACTIVE OR numeric value is BELOW/ABOVE reference range (supports gender ranges)
+  // NORMAL: Within reference range, NEGATIVE, NON REACTIVE / NON-REACTIVE
+  // BOLD: Below or above reference range, POSITIVE, WEAKLY POSITIVE, REACTIVE, +
   function getValClass(val, range = "", gender = "") {
     const s = String(val ?? "").trim().toUpperCase();
     if (!s) return "val-normal";
-    if (s.includes("POSITIVE") || s.includes("REACTIVE") || s === "+") return "val-bold";
 
+    // Check normal text results FIRST so "NON REACTIVE" is never matched as "REACTIVE"
+    if (s.includes("NEGATIVE") || s.includes("NON REACTIVE") || s.includes("NON-REACTIVE")) {
+      return "val-normal";
+    }
+
+    // Check abnormal text results
+    if (
+      s.includes("WEAKLY POSITIVE") ||
+      s.includes("POSITIVE") ||
+      s.includes("REACTIVE") ||
+      s === "+" ||
+      s.startsWith("+")
+    ) {
+      return "val-bold";
+    }
+
+    // Check numerical value against reference range (supports gender-specific ranges)
     const numMatch = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/);
     if (numMatch && range) {
       const num = parseFloat(numMatch[0]);
@@ -976,18 +994,22 @@
         if (matched) targetRange = matched;
       }
 
+      // Match "low - high" (handles -, –, —)
       const mRange = targetRange.match(/([\d,.]+)\s*[-–—]\s*([\d,.]+)/);
       if (mRange) {
         const low = parseFloat(mRange[1].replace(/,/g, ""));
         const high = parseFloat(mRange[2].replace(/,/g, ""));
         if (!isNaN(low) && !isNaN(high) && (num < low || num > high)) return "val-bold";
       } else {
+        // Match "< max"
         const mLt = targetRange.match(/<\s*([\d,.]+)/);
         if (mLt && num >= parseFloat(mLt[1].replace(/,/g, ""))) return "val-bold";
+        // Match "> min"
         const mGt = targetRange.match(/>\s*([\d,.]+)/);
         if (mGt && num <= parseFloat(mGt[1].replace(/,/g, ""))) return "val-bold";
       }
     }
+
     return "val-normal";
   }
 
@@ -1464,6 +1486,8 @@
   function saveBillAndProceed() {
     const data = collectBillData(); if (!data) return;
     activeDraft = data;
+    // Hide Print Report button until QR is generated via Save & Generate QR
+    document.getElementById("print-report-btn").classList.add("hidden");
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
     renderReportEntryForm(); renderReportPreview();
   }
@@ -1625,8 +1649,10 @@
     const idx = db.reports.findIndex(r => r.billNo === activeDraft.billNo);
     if (idx >= 0) db.reports[idx] = activeDraft; else db.reports.unshift(activeDraft);
     saveDB(); renderReportPreview();
+    // Show separate Print Report button ONLY after saving and generating QR
+    document.getElementById("print-report-btn").classList.remove("hidden");
     document.getElementById("bill-no").value = generateBillNo();
-    alert("Report saved! Unique QR code generated for " + activeDraft.billNo);
+    alert("Report saved & QR code generated for " + activeDraft.billNo + ". You can now click Print Report.");
     refreshUI();
   }
 
@@ -1672,6 +1698,7 @@
     if (activeDraft && activeDraft.billNo === billNo) {
       activeDraft = null;
       document.getElementById("report-preview-pages").innerHTML = "";
+      document.getElementById("print-report-btn").classList.add("hidden");
     }
     saveDB();
     renderAllReports();
@@ -1683,6 +1710,8 @@
   function openSavedReport(billNo) {
     const r = db.reports.find(x => x.billNo === billNo); if (!r) return;
     activeDraft = JSON.parse(JSON.stringify(r));
+    // Saved report already has QR generated, so Print Report is visible
+    document.getElementById("print-report-btn").classList.remove("hidden");
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
     renderReportEntryForm(); renderReportPreview();
   }
