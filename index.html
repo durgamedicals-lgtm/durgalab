@@ -203,7 +203,6 @@
     }
     .report-sheet:last-child { page-break-after: auto; break-after: auto; }
 
-    /* Watermark made brighter (0.07 -> 0.14) */
     .report-watermark {
       position: absolute;
       top: 50%; left: 50%;
@@ -535,10 +534,13 @@
             </div>
           </div>
         </div>
-        <div class="grid-3">
+        <div class="grid-2">
           <div><label>Referred by Dr</label><select id="bill-doctor"></select></div>
+        </div>
+        <div class="grid-3">
+          <div><label>Price of the Tests (₹)</label><input type="number" id="bill-subtotal" value="0" readonly /></div>
           <div><label>Discount (₹)</label><input type="number" id="bill-discount" value="0" min="0" oninput="recalcBillPrice()" /></div>
-          <div><label>Net Total Price (₹)</label><input type="number" id="bill-price" value="0" /></div>
+          <div><label>Total Price (₹)</label><input type="number" id="bill-price" value="0" readonly /></div>
         </div>
 
         <label>Search & Select Whole Tests or Individual Parameters</label>
@@ -683,7 +685,7 @@
   }
 
   // ==================== DEFAULT TESTS ====================
-  const TESTS_VERSION = 18;
+  const TESTS_VERSION = 19;
   const DEFAULT_TESTS = [
     {
       id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 300,
@@ -937,7 +939,7 @@
   ];
 
   // ==================== STATE ====================
-  const DB_KEY = "durga_lab_db_v18";
+  const DB_KEY = "durga_lab_db_v19";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
@@ -975,6 +977,13 @@
     if (!table || !table.length) return "";
     const rows = table.map((r, i) => `<tr>${r.map(c => i === 0 ? `<th>${c}</th>` : `<td>${c}</td>`).join("")}</tr>`).join("");
     return `<div style="margin-top:4px;"><span class="note-red-title" style="font-size:9pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
+  }
+
+  function getReportYearMonth(r) {
+    const src = r.sampleDate || r.createdAt || "";
+    const dt = src ? new Date(src) : new Date();
+    if (isNaN(dt.getTime())) return { year: String(new Date().getFullYear()), month: String(new Date().getMonth() + 1) };
+    return { year: String(dt.getFullYear()), month: String(dt.getMonth() + 1) };
   }
 
   function getValClass(val, range = "", gender = "") {
@@ -1173,6 +1182,7 @@
     document.getElementById("sub-" + sub).classList.remove("hidden");
     parent.querySelectorAll(".sub-tab").forEach(b => b.classList.remove("active"));
     if (btn) btn.classList.add("active");
+    if (sec === "bill-report" && sub === "all-reports") renderAllReports();
   }
 
   function generateBillNo() {
@@ -1261,13 +1271,15 @@
     recalcBillPrice();
   }
 
-  // Subtracts Discount (₹) automatically from selected tests total
+  // Price of the Tests - Discount = Total Price
   function recalcBillPrice() {
     let subtotal = 0;
     Object.keys(selectedParamsMap).forEach(tid => { const t = db.tests.find(x => x.id === tid); if (t) subtotal += Number(t.price || 0); });
     const discount = Math.max(0, Number(document.getElementById("bill-discount")?.value || 0));
-    const net = Math.max(0, subtotal - discount);
-    document.getElementById("bill-price").value = net;
+    const total = Math.max(0, subtotal - discount);
+    const subEl = document.getElementById("bill-subtotal");
+    if (subEl) subEl.value = subtotal;
+    document.getElementById("bill-price").value = total;
   }
 
   function saveTestForm() {
@@ -1457,6 +1469,7 @@
     db.tests[i].price = Number(input.value || 0);
     saveDB();
     renderTestPicker();
+    recalcBillPrice();
     if (btn) {
       btn.textContent = "Saved!";
       setTimeout(() => { btn.textContent = "Save"; }, 1200);
@@ -1470,6 +1483,7 @@
     const age = document.getElementById("bill-age").value || "-";
     const gender = document.getElementById("bill-gender").value.toUpperCase();
     const doctor = (document.getElementById("bill-doctor").value || "SELF").toUpperCase();
+    const subtotal = Number(document.getElementById("bill-subtotal")?.value || 0);
     const discount = Math.max(0, Number(document.getElementById("bill-discount")?.value || 0));
     const price = Number(document.getElementById("bill-price").value || 0);
     const billNo = document.getElementById("bill-no").value;
@@ -1483,7 +1497,7 @@
       }
     });
     return {
-      id: "r_" + Date.now(), billNo, patient, age, gender, doctor, discount, price,
+      id: "r_" + Date.now(), billNo, patient, age, gender, doctor, subtotal, discount, price,
       testIds, selectedParams, values,
       sampleDate: document.getElementById("rep-sample-date").value,
       issueDate: document.getElementById("rep-issue-date").value,
@@ -1494,39 +1508,86 @@
   function saveBillOnly() {
     const data = collectBillData(); if (!data) return;
     db.reports.unshift(data); saveDB(); selectedParamsMap = {};
+    document.getElementById("bill-subtotal").value = 0;
     document.getElementById("bill-discount").value = 0;
+    document.getElementById("bill-price").value = 0;
     document.getElementById("bill-no").value = generateBillNo();
     alert("Bill saved: " + data.billNo); refreshUI();
   }
   function saveBillAndProceed() {
     const data = collectBillData(); if (!data) return;
     activeDraft = data;
+    document.getElementById("bill-subtotal").value = 0;
     document.getElementById("bill-discount").value = 0;
+    document.getElementById("bill-price").value = 0;
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
     renderReportEntryForm(); renderReportPreview();
   }
 
+  // ==================== AUTO CALCULATIONS (ALL 9 FORMULAS) ====================
+  function setCalculatedInput(tid, pname, value) {
+    if (!activeDraft.values[tid]) activeDraft.values[tid] = {};
+    activeDraft.values[tid][pname] = value;
+    const inputId = `val-in-${tid}-${pname.replace(/[^a-zA-Z0-9]/g, "_")}`;
+    const el = document.getElementById(inputId);
+    if (el) el.value = value;
+  }
+
   function autoCalcValues(tid) {
     const v = activeDraft.values[tid]; if (!v) return;
-    if (tid === "rft" && v["S Urea"]) {
-      const u = parseFloat(v["S Urea"]);
-      if (!isNaN(u) && v["BUN (Blood Urea Nitrogen)"] !== undefined) v["BUN (Blood Urea Nitrogen)"] = (u / 2.14).toFixed(1);
-    }
-    if (tid === "lft" && v["Total Proteins"] && v["Albumin"]) {
-      const tp = parseFloat(v["Total Proteins"]), alb = parseFloat(v["Albumin"]);
+
+    // 1. LFT: Globulin, A/G Ratio, SGOT/SGPT Ratio
+    if (tid === "lft") {
+      const tp = parseFloat(v["Total Proteins"]);
+      const alb = parseFloat(v["Albumin"]);
       if (!isNaN(tp) && !isNaN(alb)) {
         const glob = tp - alb;
-        if (v["Globulin"] !== undefined) v["Globulin"] = glob.toFixed(2);
-        if (glob > 0 && v["A/G Ratio"] !== undefined) v["A/G Ratio"] = (alb / glob).toFixed(2);
+        setCalculatedInput(tid, "Globulin", glob.toFixed(2));
+        if (glob !== 0) {
+          setCalculatedInput(tid, "A/G Ratio", (alb / glob).toFixed(2));
+        }
+      }
+      const sgot = parseFloat(v["SGOT"]);
+      const sgpt = parseFloat(v["SGPT"]);
+      if (!isNaN(sgot) && !isNaN(sgpt) && sgpt !== 0) {
+        setCalculatedInput(tid, "SGOT / SGPT RATIO", (sgot / sgpt).toFixed(2));
       }
     }
-    if (tid === "lipid" && v["Triglycerides"]) {
+
+    // 2. RFT: BUN = Urea ÷ 2.14, BUN/Creatinine Ratio = BUN ÷ Creatinine
+    if (tid === "rft") {
+      const urea = parseFloat(v["S Urea"]);
+      let bun = parseFloat(v["BUN (Blood Urea Nitrogen)"]);
+      if (!isNaN(urea)) {
+        bun = urea / 2.14;
+        setCalculatedInput(tid, "BUN (Blood Urea Nitrogen)", bun.toFixed(1));
+      }
+      const creat = parseFloat(v["S Creatinine"]);
+      if (!isNaN(bun) && !isNaN(creat) && creat !== 0) {
+        setCalculatedInput(tid, "BUN / CREATININE RATIO", (bun / creat).toFixed(1));
+      }
+    }
+
+    // 3. Lipid Profile: VLDL, LDL, CHOL/HDL Ratio, LDL/HDL Ratio
+    if (tid === "lipid") {
+      const tc = parseFloat(v["Total Cholesterol"]);
       const tg = parseFloat(v["Triglycerides"]);
+      const hdl = parseFloat(v["HDL Cholesterol"]);
+      let vldl = parseFloat(v["VLDL Cholesterol"]);
       if (!isNaN(tg)) {
-        const vldl = tg / 5;
-        if (v["VLDL Cholesterol"] !== undefined) v["VLDL Cholesterol"] = vldl.toFixed(1);
-        const tc = parseFloat(v["Total Cholesterol"]), hdl = parseFloat(v["HDL Cholesterol"]);
-        if (!isNaN(tc) && !isNaN(hdl) && v["LDL Cholesterol"] !== undefined) v["LDL Cholesterol"] = (tc - hdl - vldl).toFixed(1);
+        vldl = tg / 5;
+        setCalculatedInput(tid, "VLDL Cholesterol", vldl.toFixed(1));
+      }
+      let ldl = parseFloat(v["LDL Cholesterol"]);
+      if (!isNaN(tc) && !isNaN(hdl) && !isNaN(vldl)) {
+        ldl = tc - hdl - vldl;
+        setCalculatedInput(tid, "LDL Cholesterol", ldl.toFixed(1));
+      }
+      if (!isNaN(tc) && !isNaN(hdl) && hdl !== 0) {
+        setCalculatedInput(tid, "CHOL / HDL RATIO", (tc / hdl).toFixed(2));
+      }
+      if (!isNaN(ldl) && !isNaN(hdl) && hdl !== 0) {
+        setCalculatedInput(tid, "LDL / HDL RATIO", (ldl / hdl).toFixed(2));
       }
     }
   }
@@ -1542,8 +1603,9 @@
         <div class="grid-3">`;
       (t.params || []).filter(p => chosen.includes(p.name)).forEach(p => {
         const val = activeDraft.values[tid]?.[p.name] ?? "";
+        const inputId = `val-in-${tid}-${p.name.replace(/[^a-zA-Z0-9]/g, "_")}`;
         html += `<div><label>${p.name} ${p.units ? `(${p.units})` : ""}</label>
-          <input type="text" value="${val}" oninput="updateDraftVal('${tid}','${p.name.replace(/'/g,"\\'")}', this.value)" /></div>`;
+          <input type="text" id="${inputId}" value="${val}" oninput="updateDraftVal('${tid}','${p.name.replace(/'/g,"\\'")}', this.value)" /></div>`;
       });
       html += `</div></div>`;
     });
@@ -1552,7 +1614,9 @@
 
   function updateDraftVal(tid, pname, val) {
     if (!activeDraft.values[tid]) activeDraft.values[tid] = {};
-    activeDraft.values[tid][pname] = val; autoCalcValues(tid); renderReportPreview();
+    activeDraft.values[tid][pname] = val;
+    autoCalcValues(tid);
+    renderReportPreview();
   }
 
   function renderReportIntoContainer(reportData, container) {
@@ -1659,12 +1723,32 @@
 
   function saveReport() {
     if (!activeDraft) return alert("No active report to save.");
-    const idx = db.reports.findIndex(r => r.billNo === activeDraft.billNo);
-    if (idx >= 0) db.reports[idx] = activeDraft; else db.reports.unshift(activeDraft);
-    saveDB(); renderReportPreview();
+    activeDraft.sampleDate = document.getElementById("rep-sample-date").value || new Date().toISOString().split("T")[0];
+    activeDraft.issueDate = document.getElementById("rep-issue-date").value || activeDraft.sampleDate;
+    if (!activeDraft.createdAt) activeDraft.createdAt = new Date().toISOString();
+
+    const copy = JSON.parse(JSON.stringify(activeDraft));
+    if (!Array.isArray(db.reports)) db.reports = [];
+    const idx = db.reports.findIndex(r => r.billNo === copy.billNo);
+    if (idx >= 0) db.reports[idx] = copy; else db.reports.unshift(copy);
+
+    // Ensure All Reports filters match the saved report so it immediately appears
+    const ym = getReportYearMonth(copy);
+    const yEl = document.getElementById("filter-rep-year");
+    const mEl = document.getElementById("filter-rep-month");
+    const dEl = document.getElementById("filter-rep-date");
+    if (yEl) yEl.value = ym.year;
+    if (mEl) mEl.value = "";
+    if (dEl) dEl.value = "";
+
+    saveDB();
+    renderReportPreview();
+    renderAllReports();
+    renderReferrals();
+    renderCollections();
+    renderBalanceSheet();
     document.getElementById("bill-no").value = generateBillNo();
-    alert("Report saved & QR code generated for " + activeDraft.billNo + ".");
-    refreshUI();
+    alert("Report saved & QR code generated for " + copy.billNo + ". It is now listed in All Reports.");
   }
 
   function shareReport() {
@@ -1676,26 +1760,31 @@
     else alert("Copied summary:\n" + text);
   }
 
-  // All Reports WITH View, Edit, and Delete buttons on every report
+  // All Reports WITH editable Price (Amount) + Save, View, Edit, and Delete buttons
   function renderAllReports() {
-    const y = document.getElementById("filter-rep-year").value;
-    const m = document.getElementById("filter-rep-month").value;
-    const d = document.getElementById("filter-rep-date").value;
+    const y = document.getElementById("filter-rep-year")?.value || "";
+    const m = document.getElementById("filter-rep-month")?.value || "";
+    const d = document.getElementById("filter-rep-date")?.value || "";
     const filtered = (db.reports || []).filter(r => {
-      const dt = new Date(r.createdAt);
-      if (y && String(dt.getFullYear()) !== y) return false;
-      if (m && String(dt.getMonth() + 1) !== m) return false;
+      const ym = getReportYearMonth(r);
+      if (y && ym.year !== y) return false;
+      if (m && ym.month !== m) return false;
       if (d && r.sampleDate !== d) return false;
       return true;
     });
     document.getElementById("all-reports-list").innerHTML = filtered.length ? `<table>
-      <tr><th>Bill No</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Amount</th><th>Action</th></tr>
+      <tr><th>Bill No</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Amount (₹)</th><th>Action</th></tr>
       ${filtered.map(r => `<tr>
         <td>${r.billNo}</td>
         <td>${formatDateDDMMYYYY(r.sampleDate)}</td>
-        <td>${r.patient.toUpperCase()}</td>
-        <td>${r.doctor.toUpperCase()}</td>
-        <td>₹${r.price}</td>
+        <td>${(r.patient || "").toUpperCase()}</td>
+        <td>${(r.doctor || "SELF").toUpperCase()}</td>
+        <td style="white-space:nowrap;">
+          <div style="display:flex; align-items:center; gap:4px;">
+            <input type="number" id="rep-amt-${r.billNo}" value="${r.price ?? 0}" style="width:82px; margin:0; padding:4px 6px;" />
+            <button class="btn btn-success btn-sm" id="rep-amt-btn-${r.billNo}" onclick="updateReportPrice('${r.billNo}')">Save</button>
+          </div>
+        </td>
         <td style="white-space:nowrap;">
           <button class="btn btn-sm" onclick="openSavedReport('${r.billNo}')">View</button>
           <button class="btn btn-outline btn-sm" onclick="editSavedReport('${r.billNo}')">Edit</button>
@@ -1703,6 +1792,25 @@
         </td>
       </tr>`).join("")}
     </table>` : "<p style='color:var(--muted);'>No reports found for this filter.</p>";
+  }
+
+  function updateReportPrice(billNo) {
+    const input = document.getElementById(`rep-amt-${billNo}`);
+    const btn = document.getElementById(`rep-amt-btn-${billNo}`);
+    if (!input) return;
+    const newPrice = Number(input.value || 0);
+    const idx = (db.reports || []).findIndex(r => r.billNo === billNo);
+    if (idx < 0) return;
+    db.reports[idx].price = newPrice;
+    if (activeDraft && activeDraft.billNo === billNo) activeDraft.price = newPrice;
+    saveDB();
+    renderReferrals();
+    renderCollections();
+    renderBalanceSheet();
+    if (btn) {
+      btn.textContent = "Saved!";
+      setTimeout(() => { btn.textContent = "Save"; }, 1200);
+    }
   }
 
   function deleteReport(billNo) {
@@ -1782,9 +1890,9 @@
     const periodLabel = mode === "month" ? `${months[Number(m) - 1] || ""} ${y}` : `Year ${y}`;
 
     const matchedReports = (db.reports || []).filter(r => {
-      const dt = new Date(r.createdAt);
-      if (String(dt.getFullYear()) !== y) return false;
-      if (mode === "month" && String(dt.getMonth() + 1) !== m) return false;
+      const ym = getReportYearMonth(r);
+      if (ym.year !== y) return false;
+      if (mode === "month" && ym.month !== m) return false;
       if (selectedRefDoctor && (r.doctor || "SELF").toUpperCase() !== selectedRefDoctor) return false;
       return true;
     });
@@ -1801,7 +1909,7 @@
           ${matchedReports.map(r => `<tr>
             <td>${r.billNo}</td>
             <td>${formatDateDDMMYYYY(r.sampleDate)}</td>
-            <td>${r.patient.toUpperCase()}</td>
+            <td>${(r.patient || "").toUpperCase()}</td>
             <td>₹${r.price}</td>
             <td>₹${(Number(r.price || 0) * 0.5).toFixed(2)}</td>
           </tr>`).join("")}
@@ -1834,8 +1942,8 @@
     const today = new Date().toISOString().split("T")[0], now = new Date();
     let daily = 0, monthly = 0, yearly = 0;
     (db.reports || []).forEach(r => {
-      const dt = new Date(r.createdAt), amt = Number(r.price || 0);
-      if (dt.getFullYear() === now.getFullYear()) { yearly += amt; if (dt.getMonth() === now.getMonth()) monthly += amt; }
+      const ym = getReportYearMonth(r), amt = Number(r.price || 0);
+      if (Number(ym.year) === now.getFullYear()) { yearly += amt; if (Number(ym.month) === now.getMonth() + 1) monthly += amt; }
       if (r.sampleDate === today) daily += amt;
     });
     document.getElementById("collection-stats").innerHTML = `
@@ -1871,7 +1979,7 @@
     const y = document.getElementById("bal-year").value, m = document.getElementById("bal-month").value;
     const key = `${y}-${m}`;
     const col = (db.reports || [])
-      .filter(r => { const dt = new Date(r.createdAt); return String(dt.getFullYear()) === y && String(dt.getMonth() + 1) === m; })
+      .filter(r => { const ym = getReportYearMonth(r); return ym.year === y && ym.month === m; })
       .reduce((s, r) => s + Number(r.price || 0), 0);
     const e = (db.expenses || {})[key] || { lab: 0, bus: 0, stock: 0, mf: 0, others: 0 };
     const expTotal = e.lab + e.bus + e.stock + e.mf + e.others;
