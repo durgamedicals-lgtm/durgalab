@@ -145,6 +145,17 @@
     .stat-box .label { font-size: 12px; color: var(--muted); font-weight: 600; }
     .stat-box .val { font-size: 22px; font-weight: 800; color: var(--sky-dark); margin-top: 4px; }
 
+    /* Referral Search Dropdown */
+    .ref-doc-dropdown {
+      border: 1.5px solid var(--sky); border-radius: 8px; background: #f8fafc;
+      padding: 10px; margin: 6px 0 14px; max-height: 220px; overflow-y: auto;
+    }
+    .ref-doc-item {
+      padding: 7px 10px; border-radius: 6px; cursor: pointer; font-weight: 600;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .ref-doc-item:hover { background: #e0f2fe; color: var(--sky-dark); }
+
     /* Searchable Test & Parameter Picker */
     .test-picker {
       max-height: 320px; overflow-y: auto; border: 1px solid var(--border);
@@ -172,7 +183,7 @@
       display: flex; flex-direction: column; gap: 18px; align-items: center;
     }
 
-    /* Official Printable Report Letterhead — SKY BLUE, 9.5pt, WATERMARK */
+    /* Official Printable Report Letterhead — SKY BLUE, 9.5pt, BRIGHTER WATERMARK */
     .report-sheet {
       position: relative;
       background: #fff;
@@ -192,12 +203,13 @@
     }
     .report-sheet:last-child { page-break-after: auto; break-after: auto; }
 
+    /* Watermark made brighter (0.07 -> 0.14) */
     .report-watermark {
       position: absolute;
       top: 50%; left: 50%;
       transform: translate(-50%, -50%);
       width: 62%; max-width: 380px;
-      opacity: 0.07; pointer-events: none; z-index: 0;
+      opacity: 0.14; pointer-events: none; z-index: 0;
     }
     .report-body-wrap, .report-bottom-wrap { position: relative; z-index: 1; }
     .report-body-wrap { flex: 1; }
@@ -210,7 +222,6 @@
     .report-logo-img { height: 76px; width: auto; object-fit: contain; flex-shrink: 0; }
     .report-name-img { height: 62px; width: auto; object-fit: contain; }
     .report-lab-name { font-size: 48px; font-weight: 800; color: var(--red); line-height: 1.0; }
-    /* Address stays UNCHANGED at 7.5pt */
     .report-address-box {
       text-align: justify;
       text-align-last: justify;
@@ -220,10 +231,8 @@
       color: #0f172a;
       max-width: 195px;
     }
-    /* Phone number in RED */
     .report-phone { text-align: center; font-size: 9.5pt; font-weight: 800; color: #c1121f; margin-top: 2px; }
 
-    /* Patient details: NORMAL side headings, BOLD ONLY entered values, vertical ":" */
     .report-patient {
       display: grid; grid-template-columns: 1fr 1fr; gap: 1.5px 12px;
       font-size: 9.5pt; font-weight: 400; padding-bottom: 4px; border-bottom: 2px solid #000;
@@ -233,14 +242,12 @@
     .pd-row .pd-colon { text-align: center; font-weight: 400; }
     .pd-row .pd-val { font-weight: 800; text-transform: uppercase; }
 
-    /* Table & rows: 9.5pt */
     .report-table { width: 100%; border-collapse: collapse; margin-top: 2px; font-size: 9.5pt; }
     .report-table th {
       background: none; color: #000; border: none; border-bottom: 2px solid #000;
       padding: 2.5px 3px; font-size: 9.5pt; font-weight: 700; text-align: left;
     }
     .report-table td { border: none; padding: 1.4px 3px; vertical-align: top; font-size: 9.5pt; line-height: 1.2; }
-    /* 2 lines space above each category heading */
     .cat-heading {
       text-align: center !important;
       font-weight: 800;
@@ -261,7 +268,6 @@
     .val-bold { font-weight: 800 !important; }
     .val-normal { font-weight: 400 !important; }
 
-    /* Interpretation Table — MAX 50% WIDTH */
     .interp-table {
       width: 50%; max-width: 50%; border-collapse: collapse; margin-top: 3px; font-size: 9pt;
     }
@@ -272,11 +278,10 @@
 
     .report-note-box {
       margin-top: 3px; padding: 3px 6px; border: 1.2px solid #38bdf8;
-      background: #f0f9ff; font-size: 9pt; line-height: 1.2; white-space: pre-wrap;
+      background: #f0f9ff; font-size: 8.5pt; line-height: 1.22; white-space: pre-wrap;
     }
     .note-red-title { color: #c1121f; font-weight: 800; text-transform: uppercase; }
 
-    /* Bottom Wrap */
     .report-bottom-wrap { margin-top: auto; padding-top: 4px; }
     .end-of-report { text-align: center; font-weight: 700; margin: 2px 0 4px; letter-spacing: 0.4px; font-size: 9.5pt; }
     .sig-qr-row { display: flex; justify-content: space-between; align-items: flex-end; padding: 2px 4px 4px; }
@@ -287,7 +292,6 @@
       text-align: center; min-width: 130px; padding-top: 24px;
       border-top: 1.2px solid #000; font-size: 9.5pt; font-weight: 800; color: #000;
     }
-    /* Footer Email & Phone in RED */
     .report-footer {
       border-top: 3px solid #38bdf8; padding-top: 3px;
       display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
@@ -296,10 +300,8 @@
     .report-footer .page-no { text-align: center; color: #000; font-weight: 700; }
     .report-footer .foot-right { text-align: right; color: #c1121f; }
 
-    /* Mobile QR View Screen */
     #mobile-report-view { max-width: 820px; margin: 12px auto; padding: 10px; }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.55);
       display: flex; align-items: flex-start; justify-content: center;
@@ -307,7 +309,6 @@
     }
     .modal-box { background: #fff; border-radius: 10px; padding: 16px; max-width: 900px; width: 100%; }
 
-    /* Print */
     @page { size: A4; margin: 4mm; }
     @media print {
       body { background: #fff; }
@@ -534,9 +535,10 @@
             </div>
           </div>
         </div>
-        <div class="grid-2">
+        <div class="grid-3">
           <div><label>Referred by Dr</label><select id="bill-doctor"></select></div>
-          <div><label>Total Price (₹) — editable for discount</label><input type="number" id="bill-price" value="0" /></div>
+          <div><label>Discount (₹)</label><input type="number" id="bill-discount" value="0" min="0" oninput="recalcBillPrice()" /></div>
+          <div><label>Net Total Price (₹)</label><input type="number" id="bill-price" value="0" /></div>
         </div>
 
         <label>Search & Select Whole Tests or Individual Parameters</label>
@@ -559,7 +561,7 @@
           <div id="report-entry-form"></div>
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin:14px 0;">
             <button class="btn btn-success" onclick="saveReport()">Save & Generate QR</button>
-            <button class="btn hidden" id="print-report-btn" onclick="window.print()">Print Report</button>
+            <button class="btn" id="print-report-btn" onclick="window.print()">Print Report</button>
             <button class="btn btn-outline" onclick="shareReport()">Share</button>
           </div>
           <hr style="margin:18px 0; border:1px solid var(--border);" />
@@ -582,10 +584,25 @@
     <section id="sec-referrals" class="hidden">
       <div class="card">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px;">
-          <h2>Doctor Referrals (50% Commission)</h2>
-          <button class="btn no-print" onclick="window.print()">Print Referral Report</button>
+          <h2 style="margin:0;">Doctor Referrals (50% Commission)</h2>
+          <div class="no-print" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <button class="btn btn-outline" onclick="toggleRefDoctorSearch()">Search Doctor</button>
+            <button class="btn hidden" id="ref-show-all-btn" onclick="clearRefDoctorSelection()">Show All Doctors</button>
+            <button class="btn" id="ref-print-btn" onclick="window.print()">Print Referral Report</button>
+          </div>
         </div>
-        <div class="grid-3 no-print">
+
+        <div id="ref-doc-search-panel" class="hidden no-print" style="margin-top:12px;">
+          <label>Select Doctor Name</label>
+          <input type="text" id="ref-doc-search-input" class="upper-input" placeholder="Type doctor name to filter..." oninput="renderRefDoctorList()" style="margin-bottom:6px;" />
+          <div id="ref-doc-dropdown" class="ref-doc-dropdown"></div>
+        </div>
+
+        <div id="ref-selected-banner" class="hidden" style="margin:12px 0; padding:10px 14px; background:#e0f2fe; border-left:4px solid var(--sky); border-radius:6px; font-weight:700; color:var(--sky-dark);">
+          Selected Doctor: <span id="ref-selected-doc-name"></span>
+        </div>
+
+        <div class="grid-3 no-print" style="margin-top:12px;">
           <div><label>View Mode</label><select id="ref-mode" onchange="renderReferrals()"><option value="month">Month Wise</option><option value="year">Year Wise</option></select></div>
           <div><label>Year</label><select id="ref-year" onchange="renderReferrals()"></select></div>
           <div><label>Month</label><select id="ref-month" onchange="renderReferrals()"></select></div>
@@ -666,10 +683,10 @@
   }
 
   // ==================== DEFAULT TESTS ====================
-  const TESTS_VERSION = 16;
+  const TESTS_VERSION = 18;
   const DEFAULT_TESTS = [
     {
-      id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 150,
+      id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 300,
       params: [
         { name: "S Bilirubin Total", units: "mg/dL", range: "0.1 – 1.2 mg/dL", method: "DCA" },
         { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0 – 0.3 mg/dL", method: "DCA" },
@@ -677,21 +694,21 @@
       ], note: ""
     },
     {
-      id: "bg", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "BLOOD GROUPING & Rh-TYPE", price: 60,
+      id: "bg", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "BLOOD GROUPING & Rh-TYPE", price: 50,
       params: [
         { name: "Blood Grouping", units: "", range: "", method: "" },
         { name: "Rh-Type", units: "", range: "", method: "" }
       ], note: ""
     },
     {
-      id: "fbs_ppbs", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "BLOOD SUGAR", price: 80,
+      id: "fbs_ppbs", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "BLOOD SUGAR", price: 100,
       params: [
         { name: "Fasting Blood Sugar", units: "mg/dL", range: "70 – 110 mg/dL", method: "Trinder's" },
         { name: "Post Prandial Blood Sugar", units: "mg/dL", range: "80 – 160 mg/dL", method: "Trinder's" }
       ], note: ""
     },
     {
-      id: "cbc", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "CBC (COMPLETE BLOOD COUNT)", price: 250,
+      id: "cbc", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "CBC (COMPLETE BLOOD COUNT)", price: 300,
       params: [
         { name: "Haemoglobin", units: "gms", range: "Male: 13.5 – 17.0 gms | Female: 12.0 – 15 gms", method: "" },
         { name: "WBC count", units: "cells/µL", range: "4,000-11,000 cells/µL", method: "" },
@@ -713,7 +730,7 @@
       ], note: ""
     },
     {
-      id: "chikungunya", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "CHIKUNGUNYA", price: 250,
+      id: "chikungunya", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "CHIKUNGUNYA", price: 600,
       params: [
         { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
         { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
@@ -725,15 +742,15 @@
         ["IgM + / IgG -", "Acute or recent infection"],
         ["IgM + / IgG +", "Recent or past infection"]
       ],
-      note: "NOTE: Rapid card test is just a screening test. Confirm with PCR or ELISA."
+      note: "NOTE:\n1. Positive results in serum indicate ongoing or recent infection by Chikungunya virus causing rash, fever, and severe joint pain (arthralgia). The test cannot be used to differentiate between primary and secondary infection.\n2. Negative results are seen in the absence of Chikungunya virus infection. However, it does not rule out the disease.\n3. False positive results may be seen due to cross reactivity with other mosquito borne diseases like Dengue and Zika Virus infections, in patients with high levels of heterophile antibodies and Rheumatoid factor.\n4. False-negative results may be due to processing of samples collected early in the course of disease and immunosuppression.\n\nUse: To diagnose an acute stage of infection caused by Chikungunya virus.\nRapid card test is just a screening test. To confirm the infection go for more reliable tests like PCR or ELISA."
     },
     {
-      id: "crp", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "C-REACTIVE PROTEIN", price: 200,
+      id: "crp", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "C-REACTIVE PROTEIN", price: 350,
       params: [{ name: "C-REACTIVE PROTEIN", units: "mg/L", range: "0.0 - 5.0 mg/L", method: "IMMUNOTURBIDIMETRIC" }],
-      note: "NOTE: CRP is an acute phase protein produced by the liver in response to inflammation."
+      note: "NOTE:\nC-reactive protein (CRP) is an acute phase protein produced by the liver in response to inflammation. The CRP test measures its level in blood and is used to detect infections, inflammation, and tissue injury. It is commonly performed on serum using methods like latex agglutination or immunoturbidimetry. Normal CRP levels are usually less than 1 mg/L. Elevated CRP levels are seen in bacterial infections, autoimmune disorders, and other inflammatory conditions. CRP is a non-specific marker and is mainly used to assess and monitor disease activity."
     },
     {
-      id: "dengue", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "DENGUE ANTIBODIES", price: 450,
+      id: "dengue", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "DENGUE ANTIBODIES", price: 600,
       params: [
         { name: "NS1 (Non-Structural Protein 1)", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
         { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
@@ -749,10 +766,10 @@
         ["Neg / Neg / Pos", "Past dengue"],
         ["Pos / Pos / Pos", "Active secondary dengue"]
       ],
-      note: "NOTE: Confirmation by ELISA or PCR is recommended."
+      note: "NOTE:\n• Dengue is a viral infection transmitted by Aedes mosquitoes.\n• NS1 antigen is detectable in early phase (day 1–5 of fever).\n• IgM antibodies appear after 4–5 days, indicating recent infection.\n• IgG antibodies suggest past or secondary infection.\n• Results should be correlated with clinical findings.\n• Confirmation by ELISA or PCR is recommended for definitive diagnosis."
     },
     {
-      id: "electrolytes", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "SERUM ELECTROLYTES", price: 300,
+      id: "electrolytes", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "SERUM ELECTROLYTES", price: 450,
       params: [
         { name: "Sodium", units: "mmol/L", range: "135 – 145 mmol/L", method: "colorimetric" },
         { name: "Potassium", units: "mEq/L", range: "3.5 – 5.1 mEq/L", method: "Colorimetric" },
@@ -760,16 +777,16 @@
       ], note: ""
     },
     {
-      id: "esr", category: "HEMATOLOGY", sampleType: "EDTA Whole Blood", name: "ESR (WESTERGREN)", price: 80,
+      id: "esr", category: "HEMATOLOGY", sampleType: "EDTA Whole Blood", name: "ESR (WESTERGREN)", price: 150,
       params: [{ name: "ESR", units: "mm/hour", range: "Male: 0-15 | Female: 0-20 mm/hour", method: "Westergren" }],
-      note: "NOTE: Very high (>100) ESR is seen in autoimmune disease, malignancy, or serious infection."
+      note: "NOTE:\n• ESR (Erythrocyte Sedimentation Rate) is a non-specific test used to detect inflammation in the body.\n• It measures the rate at which red blood cells settle in a tube over one hour.\n• Increased ESR may be seen in infections, inflammatory conditions, autoimmune diseases, and some malignancies.\n• Decreased ESR is less common but may occur in certain blood disorders.\n• Results should be interpreted along with clinical findings and other investigations.\nNB: Very high (>100) ESR is found in autoimmune disease, malignancy, acute post-trauma, and serious infection. A false high ESR can occur if the ambient temperature is unusually high."
     },
     {
       id: "hb", category: "HEMATOLOGY", sampleType: "Whole Blood", name: "HAEMOGLOBIN", price: 60,
       params: [{ name: "Haemoglobin", units: "gms", range: "Male: 13.5 – 16.0 gms | Female: 11.5 – 15 gms", method: "" }], note: ""
     },
     {
-      id: "hba1c", category: "CLINICAL BIO CHEMISTRY", sampleType: "EDTA Whole Blood", name: "HbA1C ; GLYCOSYLATED HEMOGLOBIN", price: 450,
+      id: "hba1c", category: "CLINICAL BIO CHEMISTRY", sampleType: "EDTA Whole Blood", name: "HbA1C ; GLYCOSYLATED HEMOGLOBIN", price: 600,
       params: [
         { name: "Glycosylated Hb (HbA1C)", units: "%", range: "4.0–5.6 Normal | 5.7–6.4 Prediabetes | >=6.5 Diabetes", method: "HPLC" },
         { name: "Estimated Average Glucose", units: "mg/dL", range: "", method: "Calculated" }
@@ -782,17 +799,17 @@
       ], note: ""
     },
     {
-      id: "viral", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "HIV, HBsAg, HCV, VDRL", price: 400,
+      id: "viral", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "HIV, HBsAg, HCV, VDRL", price: 750,
       params: [
         { name: "HIV", units: "", range: "", method: "RAPID KIT" },
         { name: "HBsAg", units: "", range: "", method: "RAPID KIT" },
         { name: "HCV (Anti – HCV)", units: "", range: "", method: "RAPID KIT" },
         { name: "VDRL / SYPHILIS", units: "", range: "", method: "RAPID KIT" }
       ],
-      note: "NOTE: Reactive results require confirmatory testing."
+      note: "NOTE:\n• HIV: Non-reactive / Negative – No detectable antibodies/antigen for HIV at the time of testing. If recent exposure is suspected, repeat testing after the window period is advised.\n• HBsAg: Non-reactive / Negative – No evidence of current hepatitis B virus (HBV) infection. A reactive result indicates active HBV infection (acute or chronic).\n• HCV (Anti-HCV): Non-reactive / Negative – No detectable antibodies to hepatitis C virus. A reactive result suggests exposure to HCV and may require confirmation by HCV RNA / PCR testing.\n• VDRL / SYPHILIS: Non-reactive / Negative – No serological evidence of syphilis infection at the time of testing. A reactive result should be confirmed with a treponemal test such as TPHA / TPPA."
     },
     {
-      id: "lipid", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIPID PROFILE", price: 400,
+      id: "lipid", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIPID PROFILE", price: 500,
       params: [
         { name: "Total Cholesterol", units: "mg/dL", range: "< 200 mg/dL", method: "Trinder's" },
         { name: "Triglycerides", units: "mg/dL", range: "10 – 150 mg/dL", method: "GPO Trinder's" },
@@ -804,7 +821,7 @@
       ], note: ""
     },
     {
-      id: "lft", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST", price: 450,
+      id: "lft", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST", price: 600,
       params: [
         { name: "S Bilirubin Total", units: "mg/dL", range: "0.1 – 1.2 mg/dL", method: "DCA" },
         { name: "S Bilirubin Direct", units: "mg/dL", range: "0.0 – 0.3 mg/dL", method: "DCA" },
@@ -834,16 +851,16 @@
       ], note: ""
     },
     {
-      id: "rf", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "RHEUMATOID FACTOR QUANTITATIVE", price: 250,
+      id: "rf", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "RHEUMATOID FACTOR QUANTITATIVE", price: 450,
       params: [{ name: "RHEUMATOID FACTOR", units: "IU/mL", range: "0 - 14", method: "Turbi Latex" }],
-      note: "NOTE: Elevated RF is commonly seen in rheumatoid arthritis and Sjögren's syndrome."
+      note: "NOTE:\nRheumatoid factor (RF) consists of autoantibodies of immunoglobulin isotypes IgM, IgA, IgG, and IgE. The function of RF remains unclear, but it may play a role in the regulation of humoral and cellular immunity and protection against invading microorganisms. Most patients with rheumatoid arthritis and Sjögren’s syndrome have elevated levels of RF. RF may also be elevated in scleroderma, dermatomyositis, Waldenström’s disease, sarcoidosis, and systemic lupus erythematosus. There are also instances of elevated RF without apparent disease or definable clinical disorders."
     },
     {
       id: "rbs", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "RANDOM BLOOD SUGAR", price: 50,
       params: [{ name: "RANDOM BLOOD SUGAR", units: "mg/dL", range: "80 – 140 mg/dL", method: "Trinder's" }], note: ""
     },
     {
-      id: "rft", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "RENAL FUNCTION TEST", price: 350,
+      id: "rft", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "RENAL FUNCTION TEST", price: 500,
       params: [
         { name: "S Urea", units: "mg/dL", range: "19 – 43", method: "Urease – GLDH" },
         { name: "BUN (Blood Urea Nitrogen)", units: "mg/dL", range: "9 – 20", method: "calculated" },
@@ -854,11 +871,11 @@
       ], note: ""
     },
     {
-      id: "calcium", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "SERUM CALCIUM", price: 150,
+      id: "calcium", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "SERUM CALCIUM", price: 100,
       params: [{ name: "Serum Calcium", units: "mg/dL", range: "8.5 – 10.5", method: "O-Cresolphthalein Complexone - OCPC" }], note: ""
     },
     {
-      id: "typhi", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "SALMONELLA TYPHI (TYPHI DOT)", price: 200,
+      id: "typhi", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "SALMONELLA TYPHI (TYPHI DOT)", price: 150,
       params: [
         { name: "IgM", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" },
         { name: "IgG", units: "", range: "", method: "IMMUNOCHROMATOGRAPHIC" }
@@ -872,7 +889,7 @@
       ], note: ""
     },
     {
-      id: "urine_routine", category: "CLINICAL PATHOLOGY", sampleType: "Urine", name: "URINE ROUTINE EXAMINATION", price: 100,
+      id: "urine_routine", category: "CLINICAL PATHOLOGY", sampleType: "Urine", name: "URINE ROUTINE EXAMINATION", price: 150,
       params: [
         { name: "COLOUR", units: "", range: "PALE YELLOW", method: "Physical" },
         { name: "SPECIFIC GRAVITY", units: "", range: "1.005 – 1.020", method: "Physical" },
@@ -894,7 +911,7 @@
       ], note: ""
     },
     {
-      id: "urine_glucose", category: "CLINICAL PATHOLOGY", sampleType: "Urine", name: "URINE GLUCOSE", price: 40,
+      id: "urine_glucose", category: "CLINICAL PATHOLOGY", sampleType: "Urine", name: "URINE GLUCOSE", price: 50,
       params: [
         { name: "RANDOM URINE GLUCOSE (1)", units: "", range: "ABSENT", method: "" },
         { name: "RANDOM URINE GLUCOSE (2)", units: "", range: "ABSENT", method: "" }
@@ -906,7 +923,7 @@
         { name: "PLASMODIUM FALCIPARUM – PF", units: "", range: "", method: "" },
         { name: "PLASMODIUM VIVAX - PV", units: "", range: "", method: "" }
       ],
-      note: "NOTE: Qualitative detection of P. falciparum HRP-2 and P. vivax pLDH in whole blood."
+      note: "NOTE:\nFour species of Plasmodium parasites are responsible for human malaria infections: P. falciparum, P. vivax, P. ovale, and P. malariae. Early detection and differentiation of malaria are important due to the risk of cerebral malaria and drug resistance, especially in P. falciparum, which causes most morbidity and mortality worldwide.\nTest Utility:\nThis is a qualitative test for detection of P. falciparum specific Histidine Rich Protein-2 (Pf HRP-2) and P. vivax specific parasite Lactate Dehydrogenase (pLDH) in whole blood. The test can detect and differentiate P. falciparum and P. vivax infections and may also identify mixed infections.\nLimitations:\nThe test detects P. falciparum HRP-2 and P. vivax pLDH. A negative result does not rule out infection with P. ovale or P. malariae. In endemic areas, persistent antigenemia may give positive results even without active infection. Therefore, results should always be correlated with clinical findings and other laboratory tests."
     },
     {
       id: "widal", category: "SEROLOGY & IMMUNOLOGY", sampleType: "Serum", name: "Widal Test", price: 100,
@@ -920,7 +937,7 @@
   ];
 
   // ==================== STATE ====================
-  const DB_KEY = "durga_lab_db_v16";
+  const DB_KEY = "durga_lab_db_v18";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
@@ -935,6 +952,7 @@
   };
   let activeDraft = null;
   let selectedParamsMap = {};
+  let selectedRefDoctor = "";
 
   function formatDateDDMMYYYY(isoDate) {
     if (!isoDate) return "";
@@ -949,7 +967,7 @@
 
   function formatNoteHtml(note) {
     if (!note) return "";
-    const highlighted = note.replace(/(INTERPRETATION\s*:|NOTE\s*:)/gi, m => `<span class="note-red-title">${m}</span>`);
+    const highlighted = note.replace(/(INTERPRETATION\s*:|NOTE\s*:|NB\s*:|Use\s*:|Test Utility\s*:|Limitations\s*:)/gi, m => `<span class="note-red-title">${m}</span>`);
     return `<div class="report-note-box">${highlighted}</div>`;
   }
 
@@ -959,18 +977,14 @@
     return `<div style="margin-top:4px;"><span class="note-red-title" style="font-size:9pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
   }
 
-  // NORMAL: Within reference range, NEGATIVE, NON REACTIVE / NON-REACTIVE
-  // BOLD: Below or above reference range, POSITIVE, WEAKLY POSITIVE, REACTIVE, +
   function getValClass(val, range = "", gender = "") {
     const s = String(val ?? "").trim().toUpperCase();
     if (!s) return "val-normal";
 
-    // Check normal text results FIRST so "NON REACTIVE" is never matched as "REACTIVE"
     if (s.includes("NEGATIVE") || s.includes("NON REACTIVE") || s.includes("NON-REACTIVE")) {
       return "val-normal";
     }
 
-    // Check abnormal text results
     if (
       s.includes("WEAKLY POSITIVE") ||
       s.includes("POSITIVE") ||
@@ -981,7 +995,6 @@
       return "val-bold";
     }
 
-    // Check numerical value against reference range (supports gender-specific ranges)
     const numMatch = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/);
     if (numMatch && range) {
       const num = parseFloat(numMatch[0]);
@@ -994,17 +1007,14 @@
         if (matched) targetRange = matched;
       }
 
-      // Match "low - high" (handles -, –, —)
       const mRange = targetRange.match(/([\d,.]+)\s*[-–—]\s*([\d,.]+)/);
       if (mRange) {
         const low = parseFloat(mRange[1].replace(/,/g, ""));
         const high = parseFloat(mRange[2].replace(/,/g, ""));
         if (!isNaN(low) && !isNaN(high) && (num < low || num > high)) return "val-bold";
       } else {
-        // Match "< max"
         const mLt = targetRange.match(/<\s*([\d,.]+)/);
         if (mLt && num >= parseFloat(mLt[1].replace(/,/g, ""))) return "val-bold";
-        // Match "> min"
         const mGt = targetRange.match(/>\s*([\d,.]+)/);
         if (mGt && num <= parseFloat(mGt[1].replace(/,/g, ""))) return "val-bold";
       }
@@ -1250,10 +1260,14 @@
     if (selectedParamsMap[tid].size === 0) delete selectedParamsMap[tid];
     recalcBillPrice();
   }
+
+  // Subtracts Discount (₹) automatically from selected tests total
   function recalcBillPrice() {
-    let total = 0;
-    Object.keys(selectedParamsMap).forEach(tid => { const t = db.tests.find(x => x.id === tid); if (t) total += Number(t.price || 0); });
-    document.getElementById("bill-price").value = total;
+    let subtotal = 0;
+    Object.keys(selectedParamsMap).forEach(tid => { const t = db.tests.find(x => x.id === tid); if (t) subtotal += Number(t.price || 0); });
+    const discount = Math.max(0, Number(document.getElementById("bill-discount")?.value || 0));
+    const net = Math.max(0, subtotal - discount);
+    document.getElementById("bill-price").value = net;
   }
 
   function saveTestForm() {
@@ -1421,7 +1435,6 @@
   }
   function deleteTest(i) { if (!confirm("Delete this test?")) return; db.tests.splice(i, 1); saveDB(); refreshUI(); }
 
-  // Prices table WITH Save button beside every price
   function renderPricesTable() {
     document.getElementById("prices-table-wrap").innerHTML = `<table>
       <tr><th>Test Name</th><th>Price (₹)</th></tr>
@@ -1457,6 +1470,7 @@
     const age = document.getElementById("bill-age").value || "-";
     const gender = document.getElementById("bill-gender").value.toUpperCase();
     const doctor = (document.getElementById("bill-doctor").value || "SELF").toUpperCase();
+    const discount = Math.max(0, Number(document.getElementById("bill-discount")?.value || 0));
     const price = Number(document.getElementById("bill-price").value || 0);
     const billNo = document.getElementById("bill-no").value;
     const values = {}, selectedParams = {};
@@ -1469,7 +1483,7 @@
       }
     });
     return {
-      id: "r_" + Date.now(), billNo, patient, age, gender, doctor, price,
+      id: "r_" + Date.now(), billNo, patient, age, gender, doctor, discount, price,
       testIds, selectedParams, values,
       sampleDate: document.getElementById("rep-sample-date").value,
       issueDate: document.getElementById("rep-issue-date").value,
@@ -1480,14 +1494,14 @@
   function saveBillOnly() {
     const data = collectBillData(); if (!data) return;
     db.reports.unshift(data); saveDB(); selectedParamsMap = {};
+    document.getElementById("bill-discount").value = 0;
     document.getElementById("bill-no").value = generateBillNo();
     alert("Bill saved: " + data.billNo); refreshUI();
   }
   function saveBillAndProceed() {
     const data = collectBillData(); if (!data) return;
     activeDraft = data;
-    // Hide Print Report button until QR is generated via Save & Generate QR
-    document.getElementById("print-report-btn").classList.add("hidden");
+    document.getElementById("bill-discount").value = 0;
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
     renderReportEntryForm(); renderReportPreview();
   }
@@ -1541,7 +1555,6 @@
     activeDraft.values[tid][pname] = val; autoCalcValues(tid); renderReportPreview();
   }
 
-  // Accurate pixel-height measurement pagination (separate limits for middle vs last page)
   function renderReportIntoContainer(reportData, container) {
     if (!reportData || !container) { if (container) container.innerHTML = ""; return; }
     const logoSrc = db.logoData || "logo.jpg";
@@ -1649,10 +1662,8 @@
     const idx = db.reports.findIndex(r => r.billNo === activeDraft.billNo);
     if (idx >= 0) db.reports[idx] = activeDraft; else db.reports.unshift(activeDraft);
     saveDB(); renderReportPreview();
-    // Show separate Print Report button ONLY after saving and generating QR
-    document.getElementById("print-report-btn").classList.remove("hidden");
     document.getElementById("bill-no").value = generateBillNo();
-    alert("Report saved & QR code generated for " + activeDraft.billNo + ". You can now click Print Report.");
+    alert("Report saved & QR code generated for " + activeDraft.billNo + ".");
     refreshUI();
   }
 
@@ -1665,6 +1676,7 @@
     else alert("Copied summary:\n" + text);
   }
 
+  // All Reports WITH View, Edit, and Delete buttons on every report
   function renderAllReports() {
     const y = document.getElementById("filter-rep-year").value;
     const m = document.getElementById("filter-rep-month").value;
@@ -1686,6 +1698,7 @@
         <td>₹${r.price}</td>
         <td style="white-space:nowrap;">
           <button class="btn btn-sm" onclick="openSavedReport('${r.billNo}')">View</button>
+          <button class="btn btn-outline btn-sm" onclick="editSavedReport('${r.billNo}')">Edit</button>
           <button class="btn btn-danger btn-sm" onclick="deleteReport('${r.billNo}')">Delete</button>
         </td>
       </tr>`).join("")}
@@ -1698,7 +1711,6 @@
     if (activeDraft && activeDraft.billNo === billNo) {
       activeDraft = null;
       document.getElementById("report-preview-pages").innerHTML = "";
-      document.getElementById("print-report-btn").classList.add("hidden");
     }
     saveDB();
     renderAllReports();
@@ -1710,21 +1722,100 @@
   function openSavedReport(billNo) {
     const r = db.reports.find(x => x.billNo === billNo); if (!r) return;
     activeDraft = JSON.parse(JSON.stringify(r));
-    // Saved report already has QR generated, so Print Report is visible
-    document.getElementById("print-report-btn").classList.remove("hidden");
+    document.getElementById("rep-sample-date").value = r.sampleDate || new Date().toISOString().split("T")[0];
+    document.getElementById("rep-issue-date").value = r.issueDate || new Date().toISOString().split("T")[0];
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
     renderReportEntryForm(); renderReportPreview();
+  }
+
+  function editSavedReport(billNo) {
+    openSavedReport(billNo);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  // ==================== REFERRALS WITH SEARCH & INDIVIDUAL PRINT ====================
+  function toggleRefDoctorSearch() {
+    const panel = document.getElementById("ref-doc-search-panel");
+    panel.classList.toggle("hidden");
+    if (!panel.classList.contains("hidden")) {
+      renderRefDoctorList();
+      document.getElementById("ref-doc-search-input").focus();
+    }
+  }
+
+  function renderRefDoctorList() {
+    const q = (document.getElementById("ref-doc-search-input").value || "").trim().toUpperCase();
+    const allDocs = Array.from(new Set([
+      ...(db.doctors || []).map(d => d.toUpperCase()),
+      ...(db.reports || []).map(r => (r.doctor || "SELF").toUpperCase())
+    ]));
+    const filtered = allDocs.filter(d => !q || d.includes(q));
+    const box = document.getElementById("ref-doc-dropdown");
+    box.innerHTML = filtered.length
+      ? filtered.map(d => `<div class="ref-doc-item" onclick="selectRefDoctor('${d.replace(/'/g, "\\'")}')"><span>${d}</span><span style="font-size:12px; color:var(--sky-dark);">Select</span></div>`).join("")
+      : "<div style='color:var(--muted); padding:6px;'>No matching doctor found.</div>";
+  }
+
+  function selectRefDoctor(docName) {
+    selectedRefDoctor = docName.toUpperCase();
+    document.getElementById("ref-doc-search-panel").classList.add("hidden");
+    document.getElementById("ref-selected-doc-name").textContent = selectedRefDoctor;
+    document.getElementById("ref-selected-banner").classList.remove("hidden");
+    document.getElementById("ref-show-all-btn").classList.remove("hidden");
+    document.getElementById("ref-print-btn").textContent = `Print ${selectedRefDoctor} Report`;
+    renderReferrals();
+  }
+
+  function clearRefDoctorSelection() {
+    selectedRefDoctor = "";
+    document.getElementById("ref-selected-banner").classList.add("hidden");
+    document.getElementById("ref-show-all-btn").classList.add("hidden");
+    document.getElementById("ref-print-btn").textContent = "Print Referral Report";
+    renderReferrals();
   }
 
   function renderReferrals() {
     const mode = document.getElementById("ref-mode").value;
     const y = document.getElementById("ref-year").value;
     const m = document.getElementById("ref-month").value;
-    const map = {};
-    (db.reports || []).forEach(r => {
+    const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    const periodLabel = mode === "month" ? `${months[Number(m) - 1] || ""} ${y}` : `Year ${y}`;
+
+    const matchedReports = (db.reports || []).filter(r => {
       const dt = new Date(r.createdAt);
-      if (String(dt.getFullYear()) !== y) return;
-      if (mode === "month" && String(dt.getMonth() + 1) !== m) return;
+      if (String(dt.getFullYear()) !== y) return false;
+      if (mode === "month" && String(dt.getMonth() + 1) !== m) return false;
+      if (selectedRefDoctor && (r.doctor || "SELF").toUpperCase() !== selectedRefDoctor) return false;
+      return true;
+    });
+
+    if (selectedRefDoctor) {
+      const total = matchedReports.reduce((s, r) => s + Number(r.price || 0), 0);
+      const comm = (total * 0.5).toFixed(2);
+      document.getElementById("referrals-output").innerHTML = matchedReports.length ? `
+        <div style="margin:8px 0 6px; font-weight:700; color:var(--text);">
+          Referral Report — ${selectedRefDoctor} (${periodLabel})
+        </div>
+        <table>
+          <tr><th>Bill No</th><th>Date</th><th>Patient Name</th><th>Amount (₹)</th><th>50% Commission (₹)</th></tr>
+          ${matchedReports.map(r => `<tr>
+            <td>${r.billNo}</td>
+            <td>${formatDateDDMMYYYY(r.sampleDate)}</td>
+            <td>${r.patient.toUpperCase()}</td>
+            <td>₹${r.price}</td>
+            <td>₹${(Number(r.price || 0) * 0.5).toFixed(2)}</td>
+          </tr>`).join("")}
+          <tr style="background:#e0f2fe; font-weight:800;">
+            <td colspan="3">TOTAL (${matchedReports.length} Bills)</td>
+            <td>₹${total}</td>
+            <td>₹${comm}</td>
+          </tr>
+        </table>` : `<p style='color:var(--muted);'>No referral bills found for <b>${selectedRefDoctor}</b> in ${periodLabel}.</p>`;
+      return;
+    }
+
+    const map = {};
+    matchedReports.forEach(r => {
       const doc = (r.doctor || "SELF").toUpperCase();
       map[doc] = map[doc] || { count: 0, total: 0 };
       map[doc].count++; map[doc].total += Number(r.price || 0);
@@ -1732,9 +1823,11 @@
     const rows = Object.entries(map).map(([doc, s]) =>
       `<tr><td>${doc}</td><td>${s.count}</td><td>₹${s.total}</td><td><b>₹${(s.total * 0.5).toFixed(2)}</b></td></tr>`
     ).join("");
-    document.getElementById("referrals-output").innerHTML = rows ? `<table>
-      <tr><th>Doctor Name</th><th>Total Bills</th><th>Total Collection</th><th>50% Commission</th></tr>${rows}
-    </table>` : "<p style='color:var(--muted);'>No referral bills found.</p>";
+    document.getElementById("referrals-output").innerHTML = rows ? `
+      <div style="margin:8px 0 6px; font-weight:700; color:var(--text);">All Doctors Summary (${periodLabel})</div>
+      <table>
+        <tr><th>Doctor Name</th><th>Total Bills</th><th>Total Collection</th><th>50% Commission</th></tr>${rows}
+      </table>` : "<p style='color:var(--muted);'>No referral bills found.</p>";
   }
 
   function renderCollections() {
