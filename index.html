@@ -58,7 +58,7 @@
     }
     .sync-badge.offline { background: #fef3c7; color: #92400e; }
 
-    /* Navigation: Home, Account, Bill & Report, Referrals, Finance */
+    /* Navigation */
     .home-nav {
       display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 20px;
       background: var(--sky); align-items: center;
@@ -132,7 +132,7 @@
     .btn-success { background: var(--success); }
     .btn-danger { background: var(--red); }
     .btn-outline { background: #fff; color: var(--sky-dark); border: 1px solid var(--sky); }
-    .btn-sm { padding: 4px 9px; font-size: 12px; margin-right: 4px; }
+    .btn-sm { padding: 4px 8px; font-size: 11.5px; margin-right: 3px; }
 
     table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 13.5px; }
     th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
@@ -518,8 +518,11 @@
       </div>
 
       <div id="sub-new-bill" class="card">
-        <h2>New Bill</h2>
-        <div class="grid-3">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 id="bill-form-heading" style="margin:0;">New Bill</h2>
+          <button class="btn btn-outline btn-sm hidden" id="cancel-bill-edit-btn" onclick="resetBillForm()">Cancel Edit</button>
+        </div>
+        <div class="grid-3" style="margin-top:10px;">
           <div><label>Bill No (Auto)</label><input type="text" id="bill-no" readonly /></div>
           <div><label>Patient Name</label><input type="text" id="bill-patient" class="upper-input" placeholder="ENTER PATIENT NAME" /></div>
           <div>
@@ -564,6 +567,7 @@
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin:14px 0;">
             <button class="btn btn-success" onclick="saveReport()">Save & Generate QR</button>
             <button class="btn" id="print-report-btn" onclick="window.print()">Print Report</button>
+            <button class="btn btn-outline" onclick="proceedToNextReport()">Proceed to Next Report</button>
             <button class="btn btn-outline" onclick="shareReport()">Share</button>
           </div>
           <hr style="margin:18px 0; border:1px solid var(--border);" />
@@ -572,8 +576,11 @@
       </div>
 
       <div id="sub-all-reports" class="card hidden">
-        <h2>All Reports</h2>
-        <div class="grid-3">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+          <h2 style="margin:0;">All Reports</h2>
+          <button class="btn btn-outline btn-sm" onclick="clearAllReportsFilters()">Show All</button>
+        </div>
+        <div class="grid-3" style="margin-top:10px;">
           <div><label>Filter Year</label><select id="filter-rep-year" onchange="renderAllReports()"></select></div>
           <div><label>Filter Month</label><select id="filter-rep-month" onchange="renderAllReports()"></select></div>
           <div><label>Filter Date (Optional)</label><input type="date" id="filter-rep-date" onchange="renderAllReports()" /></div>
@@ -685,7 +692,7 @@
   }
 
   // ==================== DEFAULT TESTS ====================
-  const TESTS_VERSION = 19;
+  const TESTS_VERSION = 20;
   const DEFAULT_TESTS = [
     {
       id: "bilirubin", category: "CLINICAL BIO CHEMISTRY", sampleType: "Serum", name: "LIVER FUNCTION TEST (BILIRUBIN)", price: 300,
@@ -939,7 +946,7 @@
   ];
 
   // ==================== STATE ====================
-  const DB_KEY = "durga_lab_db_v19";
+  const DB_KEY = "durga_lab_db_v20";
   let db = JSON.parse(localStorage.getItem(DB_KEY)) || {
     testsVersion: TESTS_VERSION,
     labName: "దుర్గ ల్యాబ్",
@@ -953,6 +960,7 @@
     expenses: {}
   };
   let activeDraft = null;
+  let editingBillNo = null;
   let selectedParamsMap = {};
   let selectedRefDoctor = "";
 
@@ -979,6 +987,15 @@
     return `<div style="margin-top:4px;"><span class="note-red-title" style="font-size:9pt;">INTERPRETATION:</span><table class="interp-table">${rows}</table></div>`;
   }
 
+  // Capitalize POSITIVE, WEAKLY POSITIVE, NEGATIVE automatically in report output
+  function formatDisplayValue(val) {
+    let s = String(val ?? "");
+    s = s.replace(/\bweakly\s+positive\b/gi, "WEAKLY POSITIVE");
+    s = s.replace(/\bpositive\b/gi, "POSITIVE");
+    s = s.replace(/\bnegative\b/gi, "NEGATIVE");
+    return s;
+  }
+
   function getReportYearMonth(r) {
     const src = r.sampleDate || r.createdAt || "";
     const dt = src ? new Date(src) : new Date();
@@ -986,14 +1003,24 @@
     return { year: String(dt.getFullYear()), month: String(dt.getMonth() + 1) };
   }
 
+  // BOLD ONLY: positive, reactive, weakly positive, values below/above reference range, 1:160, 1:320, 1:640
+  // NORMAL: everything else (including negative, non reactive, in-range numbers, 1:20, 1:40, 1:80)
   function getValClass(val, range = "", gender = "") {
     const s = String(val ?? "").trim().toUpperCase();
     if (!s) return "val-normal";
 
+    // Explicit normal text results first so "NON REACTIVE" is never caught by "REACTIVE"
     if (s.includes("NEGATIVE") || s.includes("NON REACTIVE") || s.includes("NON-REACTIVE")) {
       return "val-normal";
     }
 
+    // Check Widal / dilution titres: 1:160, 1:320, 1:640 (with or without spaces)
+    const compact = s.replace(/\s+/g, "");
+    if (compact.includes("1:160") || compact.includes("1:320") || compact.includes("1:640")) {
+      return "val-bold";
+    }
+
+    // Check abnormal text results
     if (
       s.includes("WEAKLY POSITIVE") ||
       s.includes("POSITIVE") ||
@@ -1004,28 +1031,31 @@
       return "val-bold";
     }
 
-    const numMatch = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/);
-    if (numMatch && range) {
-      const num = parseFloat(numMatch[0]);
-      let targetRange = String(range);
+    // Check numeric values against reference range (skip dilution strings like 1:80)
+    if (!compact.includes(":")) {
+      const numMatch = s.replace(/,/g, "").match(/-?\d+(\.\d+)?/);
+      if (numMatch && range) {
+        const num = parseFloat(numMatch[0]);
+        let targetRange = String(range);
 
-      if (targetRange.includes("|") && gender) {
-        const g = gender.toUpperCase();
-        const parts = targetRange.split("|");
-        const matched = parts.find(p => p.toUpperCase().includes(g));
-        if (matched) targetRange = matched;
-      }
+        if (targetRange.includes("|") && gender) {
+          const g = gender.toUpperCase();
+          const parts = targetRange.split("|");
+          const matched = parts.find(p => p.toUpperCase().includes(g));
+          if (matched) targetRange = matched;
+        }
 
-      const mRange = targetRange.match(/([\d,.]+)\s*[-–—]\s*([\d,.]+)/);
-      if (mRange) {
-        const low = parseFloat(mRange[1].replace(/,/g, ""));
-        const high = parseFloat(mRange[2].replace(/,/g, ""));
-        if (!isNaN(low) && !isNaN(high) && (num < low || num > high)) return "val-bold";
-      } else {
-        const mLt = targetRange.match(/<\s*([\d,.]+)/);
-        if (mLt && num >= parseFloat(mLt[1].replace(/,/g, ""))) return "val-bold";
-        const mGt = targetRange.match(/>\s*([\d,.]+)/);
-        if (mGt && num <= parseFloat(mGt[1].replace(/,/g, ""))) return "val-bold";
+        const mRange = targetRange.match(/([\d,.]+)\s*[-–—]\s*([\d,.]+)/);
+        if (mRange) {
+          const low = parseFloat(mRange[1].replace(/,/g, ""));
+          const high = parseFloat(mRange[2].replace(/,/g, ""));
+          if (!isNaN(low) && !isNaN(high) && (num < low || num > high)) return "val-bold";
+        } else {
+          const mLt = targetRange.match(/<\s*([\d,.]+)/);
+          if (mLt && num >= parseFloat(mLt[1].replace(/,/g, ""))) return "val-bold";
+          const mGt = targetRange.match(/>\s*([\d,.]+)/);
+          if (mGt && num <= parseFloat(mGt[1].replace(/,/g, ""))) return "val-bold";
+        }
       }
     }
 
@@ -1115,7 +1145,7 @@
           auth: remote.auth || { user: "admin", pass: "durga123" },
           doctors: remote.doctors || ["SELF"],
           tests: useNewTests ? DEFAULT_TESTS : (remote.tests || DEFAULT_TESTS),
-          reports: remote.reports || [],
+          reports: Array.isArray(remote.reports) ? remote.reports : (remote.reports ? Object.values(remote.reports) : []),
           expenses: remote.expenses || {}
         };
         localStorage.setItem(DB_KEY, JSON.stringify(db));
@@ -1134,7 +1164,7 @@
 
   function refreshUI() {
     if (document.getElementById("main-app").classList.contains("hidden")) return;
-    document.getElementById("bill-no").value = generateBillNo();
+    if (!editingBillNo) document.getElementById("bill-no").value = generateBillNo();
     renderDoctors(); renderTestPicker(); renderAccountTests(); renderPricesTable();
     renderAllReports(); renderReferrals(); renderCollections();
   }
@@ -1190,8 +1220,12 @@
     const yy = String(now.getFullYear()).slice(-2);
     const mm = String(now.getMonth() + 1).padStart(2, "0");
     const prefix = `DL${yy}-${mm}`;
-    const count = (db.reports || []).filter(r => r.billNo && r.billNo.startsWith(prefix)).length + 1;
-    return prefix + String(count).padStart(3, "0");
+    const existingNums = (db.reports || [])
+      .filter(r => r.billNo && r.billNo.startsWith(prefix))
+      .map(r => parseInt(r.billNo.slice(prefix.length), 10))
+      .filter(n => !isNaN(n));
+    const nextNum = existingNums.length ? Math.max(...existingNums) + 1 : 1;
+    return prefix + String(nextNum).padStart(3, "0");
   }
 
   function populateYearMonthSelects() {
@@ -1199,8 +1233,9 @@
     const months = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     ["filter-rep-year", "ref-year", "exp-year", "bal-year"].forEach(id => {
       const el = document.getElementById(id); if (!el) return;
-      el.innerHTML = "";
-      for (let y = curY - 2; y <= curY + 1; y++) el.innerHTML += `<option value="${y}" ${y === curY ? "selected" : ""}>${y}</option>`;
+      el.innerHTML = (id === "filter-rep-year" ? `<option value="">All Years</option>` : "") +
+        Array.from({ length: 4 }, (_, k) => curY - 2 + k)
+          .map(y => `<option value="${y}" ${y === curY && id !== "filter-rep-year" ? "selected" : ""}>${y}</option>`).join("");
     });
     ["filter-rep-month", "ref-month", "exp-month", "bal-month"].forEach(id => {
       const el = document.getElementById(id); if (!el) return;
@@ -1220,7 +1255,9 @@
 
   function renderDoctors() {
     const sel = document.getElementById("bill-doctor");
+    const prev = sel.value;
     sel.innerHTML = (db.doctors || []).map(d => `<option value="${d.toUpperCase()}">${d.toUpperCase()}</option>`).join("");
+    if (prev) sel.value = prev;
     document.getElementById("doctors-list").innerHTML = (db.doctors || []).map((d, i) =>
       `<li>${d.toUpperCase()} ${i > 0 ? `<button class="btn btn-danger btn-sm" style="margin-left:8px;" onclick="deleteDoctor(${i})">X</button>` : ""}</li>`
     ).join("");
@@ -1271,7 +1308,6 @@
     recalcBillPrice();
   }
 
-  // Price of the Tests - Discount = Total Price
   function recalcBillPrice() {
     let subtotal = 0;
     Object.keys(selectedParamsMap).forEach(tid => { const t = db.tests.find(x => x.id === tid); if (t) subtotal += Number(t.price || 0); });
@@ -1280,6 +1316,33 @@
     const subEl = document.getElementById("bill-subtotal");
     if (subEl) subEl.value = subtotal;
     document.getElementById("bill-price").value = total;
+  }
+
+  function resetBillForm() {
+    editingBillNo = null;
+    selectedParamsMap = {};
+    document.getElementById("bill-form-heading").textContent = "New Bill";
+    document.getElementById("cancel-bill-edit-btn").classList.add("hidden");
+    document.getElementById("bill-no").value = generateBillNo();
+    document.getElementById("bill-patient").value = "";
+    document.getElementById("bill-age").value = "";
+    document.getElementById("bill-gender").value = "MALE";
+    document.getElementById("bill-subtotal").value = 0;
+    document.getElementById("bill-discount").value = 0;
+    document.getElementById("bill-price").value = 0;
+    document.getElementById("test-search-input").value = "";
+    renderTestPicker();
+  }
+
+  function proceedToNextReport() {
+    activeDraft = null;
+    document.getElementById("report-preview-pages").innerHTML = "";
+    resetBillForm();
+    const today = new Date().toISOString().split("T")[0];
+    document.getElementById("rep-sample-date").value = today;
+    document.getElementById("rep-issue-date").value = today;
+    showSub("bill-report", "new-bill", document.querySelectorAll("#sec-bill-report .sub-tab")[0]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   function saveTestForm() {
@@ -1389,8 +1452,9 @@
     const t = db.tests[i]; if (!t) return;
     const today = new Date().toISOString().split("T")[0];
     const rows = (t.params || []).map(p => {
-      const valCls = getValClass(p.def, p.range, "MALE");
-      const valDisplay = valCls === "val-bold" ? `<b style="font-weight:800;">${p.def || ""}</b>` : (p.def || "");
+      const dispVal = formatDisplayValue(p.def || "");
+      const valCls = getValClass(dispVal, p.range, "MALE");
+      const valDisplay = valCls === "val-bold" ? `<b style="font-weight:800;">${dispVal}</b>` : dispVal;
       return `<tr>
         <td style="width:38%;">${p.name}${p.method ? `<br><small style="color:#444;">(method: ${p.method})</small>` : ""}</td>
         <td style="width:17%;">: ${valDisplay}</td>
@@ -1487,39 +1551,57 @@
     const discount = Math.max(0, Number(document.getElementById("bill-discount")?.value || 0));
     const price = Number(document.getElementById("bill-price").value || 0);
     const billNo = document.getElementById("bill-no").value;
+    const existing = editingBillNo ? (db.reports || []).find(r => r.billNo === editingBillNo) : null;
+
     const values = {}, selectedParams = {};
     testIds.forEach(id => {
       const t = db.tests.find(x => x.id === id);
       if (t) {
         const chosen = Array.from(selectedParamsMap[id] || []);
         selectedParams[id] = chosen; values[id] = {};
-        (t.params || []).forEach(p => { if (chosen.includes(p.name)) values[id][p.name] = p.def || ""; });
+        (t.params || []).forEach(p => {
+          if (chosen.includes(p.name)) {
+            values[id][p.name] = existing?.values?.[id]?.[p.name] ?? (p.def || "");
+          }
+        });
       }
     });
+
     return {
-      id: "r_" + Date.now(), billNo, patient, age, gender, doctor, subtotal, discount, price,
+      id: existing?.id || ("r_" + Date.now()),
+      billNo, patient, age, gender, doctor, subtotal, discount, price,
       testIds, selectedParams, values,
-      sampleDate: document.getElementById("rep-sample-date").value,
-      issueDate: document.getElementById("rep-issue-date").value,
-      createdAt: new Date().toISOString()
+      sampleDate: existing?.sampleDate || document.getElementById("rep-sample-date").value || new Date().toISOString().split("T")[0],
+      issueDate: existing?.issueDate || document.getElementById("rep-issue-date").value || new Date().toISOString().split("T")[0],
+      createdAt: existing?.createdAt || new Date().toISOString()
     };
+  }
+
+  function upsertReport(reportObj) {
+    if (!Array.isArray(db.reports)) db.reports = [];
+    const idx = db.reports.findIndex(r => r.billNo === reportObj.billNo || (reportObj.id && r.id === reportObj.id));
+    if (idx >= 0) db.reports[idx] = reportObj;
+    else db.reports.unshift(reportObj);
   }
 
   function saveBillOnly() {
     const data = collectBillData(); if (!data) return;
-    db.reports.unshift(data); saveDB(); selectedParamsMap = {};
-    document.getElementById("bill-subtotal").value = 0;
-    document.getElementById("bill-discount").value = 0;
-    document.getElementById("bill-price").value = 0;
-    document.getElementById("bill-no").value = generateBillNo();
-    alert("Bill saved: " + data.billNo); refreshUI();
+    upsertReport(data);
+    saveDB();
+    resetBillForm();
+    clearAllReportsFilters();
+    alert("Bill saved: " + data.billNo);
+    refreshUI();
   }
+
   function saveBillAndProceed() {
     const data = collectBillData(); if (!data) return;
     activeDraft = data;
-    document.getElementById("bill-subtotal").value = 0;
-    document.getElementById("bill-discount").value = 0;
-    document.getElementById("bill-price").value = 0;
+    upsertReport(data);
+    saveDB();
+    resetBillForm();
+    document.getElementById("rep-sample-date").value = data.sampleDate;
+    document.getElementById("rep-issue-date").value = data.issueDate;
     showSub("bill-report", "new-report", document.querySelectorAll("#sec-bill-report .sub-tab")[1]);
     renderReportEntryForm(); renderReportPreview();
   }
@@ -1536,16 +1618,13 @@
   function autoCalcValues(tid) {
     const v = activeDraft.values[tid]; if (!v) return;
 
-    // 1. LFT: Globulin, A/G Ratio, SGOT/SGPT Ratio
     if (tid === "lft") {
       const tp = parseFloat(v["Total Proteins"]);
       const alb = parseFloat(v["Albumin"]);
       if (!isNaN(tp) && !isNaN(alb)) {
         const glob = tp - alb;
         setCalculatedInput(tid, "Globulin", glob.toFixed(2));
-        if (glob !== 0) {
-          setCalculatedInput(tid, "A/G Ratio", (alb / glob).toFixed(2));
-        }
+        if (glob !== 0) setCalculatedInput(tid, "A/G Ratio", (alb / glob).toFixed(2));
       }
       const sgot = parseFloat(v["SGOT"]);
       const sgpt = parseFloat(v["SGPT"]);
@@ -1554,7 +1633,6 @@
       }
     }
 
-    // 2. RFT: BUN = Urea ÷ 2.14, BUN/Creatinine Ratio = BUN ÷ Creatinine
     if (tid === "rft") {
       const urea = parseFloat(v["S Urea"]);
       let bun = parseFloat(v["BUN (Blood Urea Nitrogen)"]);
@@ -1568,7 +1646,6 @@
       }
     }
 
-    // 3. Lipid Profile: VLDL, LDL, CHOL/HDL Ratio, LDL/HDL Ratio
     if (tid === "lipid") {
       const tc = parseFloat(v["Total Cholesterol"]);
       const tg = parseFloat(v["Triglycerides"]);
@@ -1642,9 +1719,10 @@
         html += `<tr class="sample-type-row"><td colspan="4">Primary Sample Type : ${t.sampleType}</td></tr>`;
       }
       visibleParams.forEach(p => {
-        const val = reportData.values?.[tid]?.[p.name] ?? "";
-        const valCls = getValClass(val, p.range, reportData.gender);
-        const valDisplay = valCls === "val-bold" ? `<b style="font-weight:800;">${val}</b>` : val;
+        const rawVal = reportData.values?.[tid]?.[p.name] ?? "";
+        const dispVal = formatDisplayValue(rawVal);
+        const valCls = getValClass(dispVal, p.range, reportData.gender);
+        const valDisplay = valCls === "val-bold" ? `<b style="font-weight:800;">${dispVal}</b>` : dispVal;
         html += `<tr>
           <td style="width:38%;">${p.name}${p.method ? `<br><small style="color:#444;">(method: ${p.method})</small>` : ""}</td>
           <td style="width:17%;">: ${valDisplay}</td>
@@ -1728,19 +1806,8 @@
     if (!activeDraft.createdAt) activeDraft.createdAt = new Date().toISOString();
 
     const copy = JSON.parse(JSON.stringify(activeDraft));
-    if (!Array.isArray(db.reports)) db.reports = [];
-    const idx = db.reports.findIndex(r => r.billNo === copy.billNo);
-    if (idx >= 0) db.reports[idx] = copy; else db.reports.unshift(copy);
-
-    // Ensure All Reports filters match the saved report so it immediately appears
-    const ym = getReportYearMonth(copy);
-    const yEl = document.getElementById("filter-rep-year");
-    const mEl = document.getElementById("filter-rep-month");
-    const dEl = document.getElementById("filter-rep-date");
-    if (yEl) yEl.value = ym.year;
-    if (mEl) mEl.value = "";
-    if (dEl) dEl.value = "";
-
+    upsertReport(copy);
+    clearAllReportsFilters();
     saveDB();
     renderReportPreview();
     renderAllReports();
@@ -1748,7 +1815,7 @@
     renderCollections();
     renderBalanceSheet();
     document.getElementById("bill-no").value = generateBillNo();
-    alert("Report saved & QR code generated for " + copy.billNo + ". It is now listed in All Reports.");
+    alert("Report saved & QR code generated for " + copy.billNo + ".");
   }
 
   function shareReport() {
@@ -1760,7 +1827,17 @@
     else alert("Copied summary:\n" + text);
   }
 
-  // All Reports WITH editable Price (Amount) + Save, View, Edit, and Delete buttons
+  function clearAllReportsFilters() {
+    const yEl = document.getElementById("filter-rep-year");
+    const mEl = document.getElementById("filter-rep-month");
+    const dEl = document.getElementById("filter-rep-date");
+    if (yEl) yEl.value = "";
+    if (mEl) mEl.value = "";
+    if (dEl) dEl.value = "";
+    renderAllReports();
+  }
+
+  // All Reports WITH View, Edit Bill, Edit Report, Delete + Inline Price Save
   function renderAllReports() {
     const y = document.getElementById("filter-rep-year")?.value || "";
     const m = document.getElementById("filter-rep-month")?.value || "";
@@ -1772,7 +1849,9 @@
       if (d && r.sampleDate !== d) return false;
       return true;
     });
-    document.getElementById("all-reports-list").innerHTML = filtered.length ? `<table>
+    document.getElementById("all-reports-list").innerHTML = filtered.length ? `
+      <div style="margin-top:8px; font-size:12.5px; color:var(--muted);">Showing <b>${filtered.length}</b> report(s)</div>
+      <table>
       <tr><th>Bill No</th><th>Date</th><th>Patient</th><th>Doctor</th><th>Amount (₹)</th><th>Action</th></tr>
       ${filtered.map(r => `<tr>
         <td>${r.billNo}</td>
@@ -1781,13 +1860,14 @@
         <td>${(r.doctor || "SELF").toUpperCase()}</td>
         <td style="white-space:nowrap;">
           <div style="display:flex; align-items:center; gap:4px;">
-            <input type="number" id="rep-amt-${r.billNo}" value="${r.price ?? 0}" style="width:82px; margin:0; padding:4px 6px;" />
+            <input type="number" id="rep-amt-${r.billNo}" value="${r.price ?? 0}" style="width:76px; margin:0; padding:4px 6px;" />
             <button class="btn btn-success btn-sm" id="rep-amt-btn-${r.billNo}" onclick="updateReportPrice('${r.billNo}')">Save</button>
           </div>
         </td>
         <td style="white-space:nowrap;">
           <button class="btn btn-sm" onclick="openSavedReport('${r.billNo}')">View</button>
-          <button class="btn btn-outline btn-sm" onclick="editSavedReport('${r.billNo}')">Edit</button>
+          <button class="btn btn-outline btn-sm" onclick="editSavedBill('${r.billNo}')">Edit Bill</button>
+          <button class="btn btn-outline btn-sm" onclick="editSavedReport('${r.billNo}')">Edit Report</button>
           <button class="btn btn-danger btn-sm" onclick="deleteReport('${r.billNo}')">Delete</button>
         </td>
       </tr>`).join("")}
@@ -1827,8 +1907,34 @@
     renderBalanceSheet();
   }
 
+  function editSavedBill(billNo) {
+    const r = (db.reports || []).find(x => x.billNo === billNo); if (!r) return;
+    editingBillNo = r.billNo;
+    document.getElementById("bill-form-heading").textContent = "Edit Bill: " + r.billNo;
+    document.getElementById("cancel-bill-edit-btn").classList.remove("hidden");
+    document.getElementById("bill-no").value = r.billNo;
+    document.getElementById("bill-patient").value = (r.patient || "").toUpperCase();
+    document.getElementById("bill-age").value = r.age || "";
+    document.getElementById("bill-gender").value = (r.gender || "MALE").toUpperCase();
+    document.getElementById("bill-doctor").value = (r.doctor || "SELF").toUpperCase();
+    document.getElementById("bill-discount").value = r.discount ?? 0;
+
+    selectedParamsMap = {};
+    (r.testIds || []).forEach(tid => {
+      const t = (db.tests || []).find(x => x.id === tid);
+      const chosen = r.selectedParams?.[tid] || (t ? (t.params || []).map(p => p.name) : []);
+      if (chosen.length) selectedParamsMap[tid] = new Set(chosen);
+    });
+    renderTestPicker();
+    recalcBillPrice();
+    if (r.price !== undefined) document.getElementById("bill-price").value = r.price;
+
+    showSub("bill-report", "new-bill", document.querySelectorAll("#sec-bill-report .sub-tab")[0]);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
   function openSavedReport(billNo) {
-    const r = db.reports.find(x => x.billNo === billNo); if (!r) return;
+    const r = (db.reports || []).find(x => x.billNo === billNo); if (!r) return;
     activeDraft = JSON.parse(JSON.stringify(r));
     document.getElementById("rep-sample-date").value = r.sampleDate || new Date().toISOString().split("T")[0];
     document.getElementById("rep-issue-date").value = r.issueDate || new Date().toISOString().split("T")[0];
